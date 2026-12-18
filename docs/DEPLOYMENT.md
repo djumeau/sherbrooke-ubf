@@ -33,6 +33,6 @@ The server creates MySQL tables as MyISAM by default. [config/database.php](../c
 
 - `/clear-all`: always on, signed-in users only; clears caches (`optimize:clear`).
 - `/migration-status`: always on, signed-in users only; lists migrations as Ran / Pending.
-- `/run-migrations`: in a commented-out block; runs `config:clear`, then `migrate --force`. It has **no sign-in check** yet: it was used once for the first deploy, before any user account existed. Once the login system has roles, it will be restricted to Admin users. Uncomment it only for the one deploy that needs it, then comment it out again. Its tests are skipped while it is commented out.
+- `/run-migrations`: always on, **Admin accounts only** (others get 403); runs `config:clear`, then `migrate --force`. Back up the database first (see above). It was briefly open without a sign-in check for the first deploy, before any account existed; it became admin-only once the Admin role existed (2026-12-18). An Admin is made with the `promote_site_admin` migration and `ADMIN_EMAIL` in the server's `.env`.
 
 Do not add routes that wipe data (fresh or reset migrations, seeders that replace content) to production.

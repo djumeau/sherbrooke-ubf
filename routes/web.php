@@ -1,11 +1,8 @@
 <?php
 
 use App\Http\Controllers\RedirectToLocalizedUrlController;
-use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
-use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
-use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /*
 |--------------------------------------------------------------------------
@@ -58,25 +55,15 @@ Route::middleware('auth')->group(function () {
 
         return response('<pre>'.e(Artisan::output()).'</pre>');
     })->name('maintenance.migration-status');
+
+    // Admins only. Clears the config cache first so new .env values (e.g. ADMIN_EMAIL) are read.
+    Route::get('/run-migrations', function () {
+        Artisan::call('config:clear');
+        Artisan::call('migrate', ['--force' => true]);
+
+        return response('<pre>'.e(Artisan::output()).'</pre>');
+    })->can('run-migrations')->name('maintenance.run-migrations');
 });
-
-/*
-| Run migrations -- comment out when not in use.
-|
-| First deploy only: no user account exists yet, so this route has no sign-in
-| check. Once the login system has roles, restrict it to Admin users.
-| It skips the session middleware and only runs config:clear first, because
-| the sessions and cache tables may not exist yet.
-*/
-/*
-Route::get('/run-migrations', function () {
-    Artisan::call('config:clear');
-    Artisan::call('migrate', ['--force' => true]);
-
-    return response('<pre>'.e(Artisan::output()).'</pre>');
-})->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
-    ->name('maintenance.run-migrations');
-*/
 
 // An address without a language segment (/login) goes to the same page in the visitor's language.
 Route::fallback(RedirectToLocalizedUrlController::class);

@@ -2,10 +2,12 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use App\Support\Locales;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -29,6 +31,15 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureLocales();
+        $this->configureGates();
+    }
+
+    /**
+     * What only admins may do. Used by routes through ->can('ability').
+     */
+    protected function configureGates(): void
+    {
+        Gate::define('run-migrations', fn (User $user): bool => $user->isAdmin());
     }
 
     /**
