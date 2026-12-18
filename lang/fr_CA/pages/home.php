@@ -13,7 +13,7 @@ return [
     'bibleStudyLabel' => 'Étude biblique',
     'comeAndSeeLabel' => 'Venez et voyez',
     'communityLabel' => 'Communauté',
-    'descriptionLabel' => 'Sherbrooke CBU est un ministère centré sur la Bible à Sherbrooke (Québec) : étude biblique, adoration du dimanche et vie communautaire.',
+    'descriptionLabel' => 'La communion biblique universitarie (CBU) à Sherbrooke est un ministère centré sur la Bible à Sherbrooke (Québec) : étude biblique, adoration du dimanche et vie communautaire.',
     'discipleshipLabel' => 'Formation des disciples',
     'discipleshipShortLabel' => 'Formation',
     'everyoneWelcomeLabel' => 'Tout le monde est le bienvenu.',
