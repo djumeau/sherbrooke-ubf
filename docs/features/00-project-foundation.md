@@ -355,6 +355,7 @@ When asked to work on this feature:
 | 2026-12-09 | Hosting workflow must not require SSH; use the established Git and FileZilla approach. | Confirmed at high level; exact steps pending |
 | 2026-12-09 | Default locale is `fr_CA`; `en_CA` is also supported. | Confirmed; URL and fallback behavior pending |
 | 2026-12-09 | Development proceeds one feature at a time. | Confirmed by owner |
+| 2026-12-17 | Production keeps using the existing MySQL user `mont8773_djumeau` (which also has access to the Montreal UBF database) instead of a dedicated Sherbrooke user. | Deferred by owner; exception to §3 "separate database credentials". Switch later by creating a dedicated user with privileges on `mont8773_sherbrookeubf` only and updating `DB_USERNAME`/`DB_PASSWORD` in the production `.env`; no code change needed. |
 
 ---
 
