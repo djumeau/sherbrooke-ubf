@@ -20,13 +20,13 @@ test('profile page shows the account role in the page language', function (strin
     'English' => ['en', 'Role: Admin'],
 ]);
 
-test('profile page shows a member as a member', function () {
+test('profile page shows a guest as a guest', function () {
     $this->actingAs(User::factory()->create());
 
     $response = $this->get('/en/settings/profile');
 
     $response->assertOk()
-        ->assertSee('Role: Member')
+        ->assertSee('Role: Guest')
         ->assertDontSee('Role: Admin');
 });
 

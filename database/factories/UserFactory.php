@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
 use App\Models\User;
-use App\UserRole;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -56,6 +56,26 @@ class UserFactory extends Factory
             'two_factor_secret' => encrypt('secret'),
             'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
             'two_factor_confirmed_at' => now(),
+        ]);
+    }
+
+    /**
+     * Indicate that the user is a member: a guest the ministry has accepted.
+     */
+    public function member(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => UserRole::Member,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is a ministry leader.
+     */
+    public function leader(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => UserRole::Leader,
         ]);
     }
 

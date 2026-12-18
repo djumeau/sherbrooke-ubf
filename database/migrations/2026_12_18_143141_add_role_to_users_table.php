@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            // Values from App\UserRole. Existing and new accounts start as members.
+            // Values from App\Enums\UserRole. Existing and new accounts start as members.
             $table->string('role', 20)->default('member')->after('email');
         });
     }

@@ -1,7 +1,7 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Models\User;
-use App\UserRole;
 use Illuminate\Database\Migrations\Migration;
 
 function promoteSiteAdminMigration(): Migration
@@ -12,7 +12,7 @@ function promoteSiteAdminMigration(): Migration
 test('the account with the admin email becomes an admin', function () {
     config(['app.admin_email' => 'owner@example.com']);
     $owner = User::factory()->create(['email' => 'owner@example.com']);
-    $member = User::factory()->create();
+    $member = User::factory()->member()->create();
 
     promoteSiteAdminMigration()->up();
 
@@ -28,7 +28,7 @@ test('the migration fails when no account uses the admin email yet', function ()
 
 test('the migration changes nothing when no admin email is set', function () {
     config(['app.admin_email' => null]);
-    $member = User::factory()->create();
+    $member = User::factory()->member()->create();
 
     promoteSiteAdminMigration()->up();
 

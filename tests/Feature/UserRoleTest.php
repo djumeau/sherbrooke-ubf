@@ -1,10 +1,10 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Models\User;
-use App\UserRole;
 use Laravel\Fortify\Features;
 
-test('a new registration is a member even when the form asks to be an admin', function () {
+test('a new registration is a guest even when the form asks to be an admin', function () {
     $this->skipUnlessFortifyHas(Features::registration());
 
     $this->post(route('register.store'), [
@@ -16,7 +16,7 @@ test('a new registration is a member even when the form asks to be an admin', fu
     ]);
 
     $user = User::where('email', 'jane@example.com')->firstOrFail();
-    expect($user->role)->toBe(UserRole::Member)
+    expect($user->role)->toBe(UserRole::Guest)
         ->and($user->isAdmin())->toBeFalse();
 });
 
@@ -26,8 +26,23 @@ test('an account promoted to admin is an admin', function () {
     expect($user->fresh()->isAdmin())->toBeTrue();
 });
 
-test('a member account is not an admin', function () {
-    $user = User::factory()->create();
+test('guest, member and leader accounts are not admins', function (string $role) {
+    $user = User::factory()->state(['role' => $role])->create();
 
     expect($user->fresh()->isAdmin())->toBeFalse();
-});
+})->with(['guest', 'member', 'leader']);
+
+test('each role is named in the page language', function (UserRole $role, string $french, string $english) {
+    app()->setLocale('fr_CA');
+    $frenchLabel = $role->label();
+    app()->setLocale('en_CA');
+    $englishLabel = $role->label();
+
+    expect($frenchLabel)->toBe($french)
+        ->and($englishLabel)->toBe($english);
+})->with([
+    'guest' => [UserRole::Guest, 'Invité', 'Guest'],
+    'member' => [UserRole::Member, 'Membre', 'Member'],
+    'leader' => [UserRole::Leader, 'Responsable', 'Leader'],
+    'admin' => [UserRole::Admin, 'Administrateur', 'Admin'],
+]);

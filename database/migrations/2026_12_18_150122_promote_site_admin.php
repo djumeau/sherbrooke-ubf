@@ -1,6 +1,6 @@
 <?php
 
-use App\UserRole;
+use App\Enums\UserRole;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 

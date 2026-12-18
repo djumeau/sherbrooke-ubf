@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\UserRole;
+use App\Enums\UserRole;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -38,12 +38,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
 
     /**
-     * New accounts are members; role is deliberately not fillable, so no form can make an admin.
+     * New accounts are guests; role is deliberately not fillable, so no form can raise it.
      *
      * @var array<string, mixed>
      */
     protected $attributes = [
-        'role' => 'member',
+        'role' => 'guest',
     ];
 
     /**

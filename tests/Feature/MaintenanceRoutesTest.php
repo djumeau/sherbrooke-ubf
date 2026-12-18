@@ -21,13 +21,13 @@ test('authenticated users can view migration status', function () {
     $response->assertOk()->assertSee('create_users_table');
 });
 
-test('members cannot run migrations', function () {
-    $this->actingAs(User::factory()->create());
+test('accounts below admin cannot run migrations', function (string $role) {
+    $this->actingAs(User::factory()->state(['role' => $role])->create());
 
     $response = $this->get(route('maintenance.run-migrations'));
 
     $response->assertForbidden();
-});
+})->with(['guest', 'member', 'leader']);
 
 test('admins can run migrations and see the result', function () {
     $this->actingAs(User::factory()->admin()->create());

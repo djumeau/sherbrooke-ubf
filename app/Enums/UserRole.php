@@ -1,14 +1,16 @@
 <?php
 
-namespace App;
+namespace App\Enums;
 
 /**
- * What an account may do on the site. Every new account is a Member; an Admin is promoted by hand
- * (locally with Tinker, on production in phpMyAdmin), never through a form.
+ * What an account may do on the site, from least to most access. Every new account is a Guest;
+ * other roles are given by hand, never through a form. Only Admin grants anything so far.
  */
 enum UserRole: string
 {
+    case Guest = 'guest';
     case Member = 'member';
+    case Leader = 'leader';
     case Admin = 'admin';
 
     /**
@@ -17,7 +19,9 @@ enum UserRole: string
     public function label(): string
     {
         return match ($this) {
+            self::Guest => __('Guest'),
             self::Member => __('Member'),
+            self::Leader => __('Leader'),
             self::Admin => __('Admin'),
         };
     }
