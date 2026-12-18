@@ -1,0 +1,44 @@
+# Rollback
+
+How to undo a bad deploy. Back to [Deployment](DEPLOYMENT.md).
+
+These steps follow the [deployment process](DEPLOYMENT.md) and have not been tested yet.
+
+## Before every deploy
+
+- **Database**: before a deploy that includes migrations, export the database in cPanel → **phpMyAdmin** → `mont8773_sherbrookeubf` → **Export** (Quick, SQL), and keep the file on your computer.
+- **`vendor/` or `public/build/`**: when replacing either folder, rename the old one (`vendor_old`, `build_old`) in File Manager instead of deleting it. Delete the `_old` folder only once the site has been checked.
+
+## Undoing a deploy
+
+Undo only the part that changed.
+
+### Code
+
+1. On your computer, revert the bad commit and push:
+   ```powershell
+   git revert <commit>
+   git push
+   ```
+2. In cPanel → **Git Version Control**, click **Update from Remote**.
+3. Log in, then visit `/clear-all`.
+
+`git revert` adds a new commit that undoes the old one, so the history on GitHub and on the server stays in step. Do not rewrite history (`git reset`, force-push): **Update from Remote** may then fail.
+
+### `vendor/` or `public/build/`
+
+1. In File Manager, delete the new folder.
+2. Rename `vendor_old` (or `build_old`) back to `vendor` (or `build`).
+3. Visit `/clear-all`.
+
+If the code change that needed the new folder is also being undone, revert the code first (see above).
+
+### Database
+
+There is no route for rolling back migrations, so the database is restored from the export taken before the deploy. Anything saved on the site after that export is lost.
+
+1. In phpMyAdmin, open **`mont8773_sherbrookeubf`**. Check the name: the same user can also reach `mont8773_montrealubf`, Montreal UBF's live database.
+2. **Check all** tables, then **With selected → Drop**, and confirm.
+3. Open **Import**, choose the export file, and click **Import**.
+4. Revert the code that added the migrations (see **Code**), so the next deploy does not run them again.
+5. Visit `/clear-all`, then load the home page and `/login` to check the site.

@@ -307,7 +307,7 @@ Fill in the known details before asking Claude Code to implement this feature.
 - [x] How production `.env` is protected: Not in Git, so **Update from Remote** never overwrites it; never uploaded from local.
 - [x] How production migrations are run without SSH: Same as Montreal UBF — a sign-in-only `/run-migrations` route, uncommented for the one deploy that needs it, then commented out again. For the first deploy only, the route has no sign-in check (no user exists yet) and is commented out right after; once roles exist it will be Admin-only (owner decision).
 - [x] How Laravel cache operations are run without SSH: Sign-in-only `/clear-all` route (`optimize:clear`), after each deploy.
-- [ ] Backup and rollback method: Database export via cPanel phpMyAdmin before migrations; rollback method `________________________________`
+- [x] Backup and rollback method: **Backup**: export `mont8773_sherbrookeubf` via cPanel phpMyAdmin (Export) before any deploy with migrations; when replacing `vendor/` or `public/build/`, rename the old folder (`vendor_old`, `build_old`) instead of deleting it until the site is checked. **Rollback**: code — `git revert` the bad commit locally, push, then **Update from Remote**; `vendor/` or `public/build/` — delete the new folder and rename the `_old` one back; database — restore the export via phpMyAdmin (drop the tables, then Import), since there is no rollback-migration route. Steps in [docs/ROLLBACK.md](../ROLLBACK.md). Not yet tested.
 - [x] Reference to the sanitized Montreal UBF deployment steps: [docs/DEPLOYMENT.md](../DEPLOYMENT.md) (adapted for Sherbrooke UBF)
 
 ### Localization
