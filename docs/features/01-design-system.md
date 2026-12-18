@@ -206,6 +206,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 | 2026-12-18 | Fonts changed to match the homepage design: Cinzel or Cormorant (display), Source Serif 4 (headings and body), Sacramento or Allura (script); final picks on the style guide page. Palette in §4 confirmed. Homepage illustration owned by the ministry. Footer shows no street address. | Confirmed by owner |
 | 2026-12-18 | Owner supplied the events design: numbered torn-paper event cards and a "View Full Calendar" button become design-system components. Event content naming a private home ("David & Connie's home") is shown only with their agreement and never with an address. | Confirmed by owner's design |
 | 2026-12-18 | Fonts are self-hosted from npm (Fontsource packages) and bundled by Vite; no font or icon CDN at runtime. Front-end libraries are updated periodically with npm. | Confirmed by owner; adding these npm packages is approved as part of step 2 of the plan |
+| 2026-12-18 | Font Awesome Free 7 (brands, solid and regular styles) installed from npm by the owner and imported in `resources/js/app.js`; used for brand logos (Instagram, WhatsApp) and other icons as needed. Flux components keep their built-in Heroicons. Fonts registered in `vite.config.js` through the Laravel Vite plugin's `fontsource()` provider; all five candidate fonts are bundled until the final picks. | Done by owner; build verified |
 
 ---
 
