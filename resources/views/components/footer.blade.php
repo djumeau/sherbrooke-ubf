@@ -10,7 +10,7 @@
         ['name' => 'Instagram', 'url' => config('ministry.instagram_url'), 'icon' => 'fa-instagram'],
         ['name' => 'WhatsApp', 'url' => config('ministry.whatsapp_url'), 'icon' => 'fa-whatsapp'],
     ], fn (array $link): bool => filled($link['url'])));
-    $linkClasses = 'rounded-sm underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
+    $linkClasses = 'rounded-sm text-ink hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink';
 @endphp
 <footer class="mt-16 border-t border-line bg-surface">
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-muted sm:px-6 md:grid-cols-3">
@@ -44,7 +44,7 @@
         @endif
 
         <div class="flex flex-col gap-2 md:col-start-3 md:items-end">
-            <x-language-switch class="[&_a]:rounded-sm [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-ink [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ink" />
+            <x-language-switch class="[&_a]:rounded-sm [&_a]:text-ink [&_a]:hover:text-primary-ink [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ink" />
             @auth
                 <a href="{{ route('dashboard') }}" class="{{ $linkClasses }}">{{ __('Dashboard') }}</a>
             @else

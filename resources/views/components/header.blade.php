@@ -8,7 +8,7 @@
     $navigationItems = [
         ['label' => __('Home'), 'url' => route('home'), 'current' => request()->routeIs('home')],
     ];
-    $linkClasses = 'rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[current=page]:underline aria-[current=page]:decoration-brick aria-[current=page]:decoration-2';
+    $linkClasses = 'rounded-sm underline-offset-4 hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[current=page]:underline aria-[current=page]:decoration-brick aria-[current=page]:decoration-2';
 @endphp
 <header class="relative border-b border-line">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6">
@@ -28,7 +28,7 @@
                 </ul>
             </nav>
 
-            <x-language-switch class="text-base [&_a]:rounded-sm [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-ink-soft [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ink" />
+            <x-language-switch class="text-base [&_a]:rounded-sm [&_a]:hover:text-primary-ink [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ink" />
 
             <details class="group md:hidden">
                 <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-4 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
