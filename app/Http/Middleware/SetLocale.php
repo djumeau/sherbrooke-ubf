@@ -26,7 +26,7 @@ class SetLocale
         $route = $request->route();
         $routeSegment = $route?->parameter('locale');
 
-        if (Locales::isSupportedSegment($routeSegment)) {
+        if (is_string($routeSegment) && Locales::isSupportedSegment($routeSegment)) {
             $segment = $routeSegment;
 
             if ($request->hasSession()) {

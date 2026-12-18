@@ -31,7 +31,8 @@ class LanguageSwitch extends Component
             $this->links[] = [
                 'url' => Locales::urlForSegment($request, $segment),
                 // Each language is named in its own language ("Français", "English"), so it is never translated.
-                'name' => Str::ucfirst(Locale::getDisplayLanguage($locale, $locale)),
+                // If PHP's intl data has no name for it, the locale code is shown instead.
+                'name' => Str::ucfirst(Locale::getDisplayLanguage($locale, $locale) ?: $locale),
                 'hreflang' => str_replace('_', '-', $locale),
             ];
         }
