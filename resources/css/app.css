@@ -8,8 +8,47 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Sherbrooke UBF brand tokens (docs/features/01-design-system.md, §4 and §5).
+ * Use these role names in views, never raw hex values. Contrast ratios (WCAG 2.2) are noted beside each text colour.
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Fonts: self-hosted by the Laravel Vite plugin (vite.config.js). Cormorant and Allura are the alternatives
+       shown on the style guide until the owner makes the final picks. */
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-display: 'Cinzel', 'Source Serif 4', Georgia, serif;
+    --font-display-alt: 'Cormorant', 'Source Serif 4', Georgia, serif;
+    --font-script: 'Sacramento', cursive;
+    --font-script-alt: 'Allura', cursive;
+    --default-font-family: var(--font-serif);
+
+    /* Ink and paper */
+    --color-ink: #1c1b19;                /* text, logo, main buttons: 14.7:1 on paper, 16.2:1 on surface */
+    --color-ink-soft: #3a3833;           /* hover and pressed ink: 10.0:1 on paper */
+    --color-muted: #5c5850;              /* captions, secondary text: 6.0:1 on paper, 6.7:1 on surface */
+    --color-paper: #f3ece0;              /* page background (warm ivory) */
+    --color-surface: #fbf8f2;            /* cards, event "paper" cards */
+    --color-line: #d8ccb8;               /* dividers only (decorative, 1.5:1) */
+    --color-line-strong: #857b6c;        /* form field outlines: 3.5:1 on paper, 3.9:1 on surface */
+
+    /* Sage accent */
+    --color-sage: #8a9a80;               /* decoration only (brush underline, icons): 2.6:1, never for text */
+    --color-sage-strong: #5f6f55;        /* pill button background: white text 5.4:1 */
+    --color-sage-hover: #4c5a44;         /* pill button hover: white text 7.4:1 */
+    --color-sage-ink: #55654f;           /* sage text: 5.3:1 on paper, 5.9:1 on surface */
+
+    /* Dark red and highlighter */
+    --color-brick: #8b2c2c;              /* hand-drawn ellipse, number underlines; as text 7.2:1 on paper */
+    --color-highlight: #f2e08a;          /* highlighter mark behind a word: ink on it 13.0:1 */
+
+    /* Messages */
+    --color-success: #3d6b46;            /* 5.3:1 on paper, 5.8:1 on surface */
+    --color-error: #a1352b;              /* 5.9:1 on paper, 6.5:1 on surface */
+    --color-warning: #7a5410;            /* 5.8:1 on paper, 6.4:1 on surface */
+
+    /* Shapes and spacing */
+    --shadow-paper: 0 2px 6px rgb(60 48 30 / 0.12);
+    --tracking-label: 0.24em;            /* letter-spaced small capitals: WORSHIP • DISCIPLESHIP • COMMUNITY */
 
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;
@@ -23,9 +62,10 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    /* Flux's accent (primary buttons, focus rings, links) uses the brand ink. */
+    --color-accent: var(--color-ink);
+    --color-accent-content: var(--color-ink);
+    --color-accent-foreground: var(--color-surface);
 }
 
 @layer theme {
@@ -52,7 +92,7 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply  mb-0! leading-tight!;
 }
 
 input:focus[data-flux-control],

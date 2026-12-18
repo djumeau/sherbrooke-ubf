@@ -62,8 +62,13 @@ Each colour gets a role so later pages never pick raw colours. **Proposed** valu
 | Surface | Cards, event "paper" cards | `#fbf8f2` (white paper) | Mood board |
 | Text | Body text and headings | `#1c1b19` (near-black ink) | Mood board typography |
 | Text (muted) | Captions, secondary text | `#5c5850` | Derived |
-| Border | Dividers, field outlines | `#d8ccb8` | Derived |
-| Success / Error / Warning | Messages and validation | Muted green, brick red, ochre, tuned to the palette | Derived |
+| Border | Dividers (decorative) | `#d8ccb8` | Derived |
+| Border (strong) | Form field outlines, which need 3:1 | `#857b6c` | Derived for contrast (step 3) |
+| Success / Error / Warning | Messages and validation | `#3d6b46` (muted green), `#a1352b` (brick red), `#7a5410` (ochre) | Derived for contrast (step 3) |
+
+**Tailwind names** (step 3, `resources/css/app.css`): `ink`, `ink-soft`, `muted`, `paper`, `surface`, `line`, `line-strong`, `sage`, `sage-strong`, `sage-hover` (`#4c5a44`), `sage-ink`, `brick`, `highlight`, `success`, `error`, `warning`; for example `bg-paper text-ink`, `bg-sage-strong hover:bg-sage-hover text-white`. Fonts: `font-serif` (the default for the whole site), `font-display`, `font-display-alt`, `font-script`, `font-script-alt`.
+
+**Contrast checked** (WCAG 2.2, step 3): ink 14.7:1 on paper and 16.2:1 on surface; muted 6.0:1 and 6.7:1; sage text 5.3:1 and 5.9:1; white on the sage button 5.4:1 (7.4:1 on hover); dark red as text 7.2:1; ink on the highlighter 13.0:1; strong border 3.5:1 and 3.9:1; success 5.3:1, error 5.9:1, warning 5.8:1 on paper. The light sage (2.6:1) and the light border (1.5:1) are for decoration only.
 
 Every text and background pair used together must reach WCAG AA contrast (4.5:1 for body text, 3:1 for large text and controls). The sage accent is too light for small text (white on sage is about 3:1), so white lettering on sage is limited to large display text, and sage text uses the darkened shade. If any brand colour fails, the brief records an adjusted shade for text use, approved by the owner.
 
@@ -167,7 +172,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 - [ ] Consent confirmed for photos showing identifiable people: group photo needs consent from each adult shown and from the parents of both children; background diners must be cropped or blurred: `________________________________`
 - [x] Visual direction: mood board supplied 2026-12-18 (warm ivory paper, high-contrast serif headings, sage hand-lettered accent, torn-paper event cards); see §2.
 - [x] Brand in use: the printed 2026 flyer ("Who are we? / What do we do?") shows ivory paper, bold serif headings in sentence case, a thin dark-red underline under headings, a yellow highlighter on "And MORE!", and a small letter-spaced "SHERBROOKE UBF" label. Dark red and yellow join the palette (they appear in the homepage design too; see §4).
-- [ ] Homepage illustration (watercolour of Sherbrooke): owned by the ministry and may be published (owner, 2026-12-18). Full-resolution file: `________________________________`
+- [x] Homepage illustration (watercolour of Sherbrooke): owned by the ministry and may be published (owner, 2026-12-18). Full-resolution file: `resources/images/sherbrooke-illustration.png` (2089 × 753, transparent background, supplied 2026-12-18); web versions in `public/images/sherbrooke-illustration-{800,1400,2089}.webp`.
 
 ### Decisions
 
@@ -180,7 +185,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 
 1. Consent for the group photo (each adult, and the parents of both children)?
 2. Instagram and WhatsApp addresses, and a contact email if any?
-3. Where is the full-resolution homepage illustration?
+3. ~~Where is the full-resolution homepage illustration?~~ Supplied 2026-12-18 (see §12).
 
 ## 14. Claude Code implementation instructions
 
@@ -208,6 +213,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 | 2026-12-18 | Fonts are self-hosted from npm (Fontsource packages) and bundled by Vite; no font or icon CDN at runtime. Front-end libraries are updated periodically with npm. | Confirmed by owner; adding these npm packages is approved as part of step 2 of the plan |
 | 2026-12-18 | Font Awesome Free 7 (brands, solid and regular styles) installed from npm by the owner and imported in `resources/js/app.js`; used for brand logos (Instagram, WhatsApp) and other icons as needed. Flux components keep their built-in Heroicons. Fonts registered in `vite.config.js` through the Laravel Vite plugin's `fontsource()` provider; all five candidate fonts are bundled until the final picks. | Done by owner; build verified |
 | 2026-12-18 | The favicon follows the page language like the logo: CBU on French pages, UBF on English pages (replaces "one UBF favicon"). Logo and favicons are Blade components (`<x-brand-logo />`, `<x-favicons />`). | Confirmed by owner |
+| 2026-12-18 | Owner supplied the watercolour Sherbrooke illustration (river, bridge, church, autumn trees, mountains) as the homepage hero image. Its soft transparent edges already blend into the paper, so no extra fade is needed on the sides. Served as WebP in three widths for phones, tablets and desktops; the original PNG is kept in `resources/images/`. Alt text approved: "Watercolour of Sherbrooke: a river, a bridge, a church and autumn trees" (French wording to be reviewed with the other French copy). | Confirmed by owner |
 
 ---
 
