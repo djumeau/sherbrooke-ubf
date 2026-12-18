@@ -18,7 +18,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 */
 
 Route::prefix('{locale}')->group(function () {
-    Route::view('/', 'welcome')->name('home');
+    Route::view('/', 'pages.home.index')->name('home');
 
     Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('dashboard', 'dashboard')->name('dashboard');

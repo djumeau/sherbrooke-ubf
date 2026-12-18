@@ -1,0 +1,76 @@
+<?php
+
+use App\Models\User;
+
+test('public pages show the header, navigation, language switch and footer in their language', function (string $segment, string $logo, array $texts, string $otherLanguageUrl) {
+    $response = $this->get("/{$segment}");
+
+    $response->assertOk()
+        ->assertSee("data-logo=\"{$logo}\"", false)
+        ->assertSeeInOrder($texts)
+        ->assertSee('href="'.url($otherLanguageUrl).'"', false);
+})->with([
+    'French' => ['fr', 'cbu', ['Passer au contenu principal', 'Navigation principale', 'Accueil', 'Sherbrooke (Québec)', 'Se connecter'], '/en'],
+    'English' => ['en', 'ubf', ['Skip to main content', 'Main navigation', 'Home', 'Sherbrooke, QC', 'Log in'], '/fr'],
+]);
+
+test('the current page is marked in the main navigation', function () {
+    $response = $this->get('/en');
+
+    $response->assertOk()->assertSee('aria-current="page"', false);
+});
+
+test('public pages ignore the dark mode setting while account pages follow it', function () {
+    $this->get('/en')->assertOk()->assertDontSee('flux.appearance', false);
+
+    $this->get('/en/login')->assertOk()->assertSee('flux.appearance', false);
+});
+
+test('the footer shows the Sunday worship time in the page language when it is set', function (string $segment, string $worshipLine) {
+    config(['ministry.sunday_worship_time' => '14:00']);
+
+    $response = $this->get("/{$segment}");
+
+    $response->assertOk()->assertSee($worshipLine);
+})->with([
+    'French' => ['fr', 'Culte le dimanche à 14:00'],
+    'English' => ['en', 'Sunday worship at 2:00 PM'],
+]);
+
+test('the footer shows the social links that are set', function () {
+    config([
+        'ministry.instagram_url' => 'https://www.instagram.com/example',
+        'ministry.whatsapp_url' => null,
+    ]);
+
+    $response = $this->get('/en');
+
+    $response->assertOk()
+        ->assertSee('Follow us')
+        ->assertSee('href="https://www.instagram.com/example"', false)
+        ->assertDontSee('WhatsApp');
+});
+
+test('the footer hides the worship time and social links until they are set', function () {
+    config([
+        'ministry.sunday_worship_time' => null,
+        'ministry.instagram_url' => null,
+        'ministry.whatsapp_url' => null,
+    ]);
+
+    $response = $this->get('/en');
+
+    $response->assertOk()
+        ->assertDontSee('data-worship-time', false)
+        ->assertDontSee('Follow us');
+});
+
+test('the footer links signed-in members to their dashboard', function () {
+    $this->actingAs(User::factory()->create());
+
+    $response = $this->get('/en');
+
+    $response->assertOk()
+        ->assertSee('href="'.url('/en/dashboard').'"', false)
+        ->assertDontSee('href="'.url('/en/login').'"', false);
+});
