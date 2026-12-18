@@ -22,7 +22,7 @@
             <p>{{ __('Sherbrooke, QC') }}</p>
             @if (filled($worshipTime))
                 <p data-worship-time>
-                    {{ __('Sunday worship at :time', ['time' => \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->locale(app()->getLocale())->isoFormat('LT')]) }}
+                    {{ __('Sunday worship at :time', ['time' => \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->isoFormat(__('h:mm A'))]) }}
                 </p>
             @endif
         </div>

@@ -15,12 +15,12 @@ return [
     /*
      * Sunday worship start time, 24-hour "HH:MM" (e.g. "14:00"). Shown in the visitor's language.
      */
-    'sunday_worship_time' => null,
+    'sunday_worship_time' => '09:00',
 
     /*
      * Full addresses of the ministry's public pages, e.g. "https://www.instagram.com/...".
      */
-    'instagram_url' => null,
+    'instagram_url' => 'https://www.instagram.com/sherbrookeubf',
 
     'whatsapp_url' => null,
 

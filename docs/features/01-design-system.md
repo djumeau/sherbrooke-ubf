@@ -169,7 +169,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 - [x] Brand colours: palette in §4 confirmed by the owner (2026-12-18); contrast to be checked during implementation.
 - [x] Fonts: Cinzel or Cormorant (display), Source Serif 4 (headings and body), Sacramento or Allura (script), self-hosted (owner decision, 2026-12-18; see §5).
 - [x] Photos supplied 2026-12-18 (in the conversation, not yet saved in the project): a group photo at a restaurant table (four adults, two children; other diners visible in the background), and a photo of the printed 2026 flyer.
-- [ ] Consent confirmed for photos showing identifiable people: group photo needs consent from each adult shown and from the parents of both children; background diners must be cropped or blurred: `________________________________`
+- [ ] Consent confirmed for photos showing identifiable people: **deferred** (owner decision, 2026-12-18); the group photo is not used anywhere until consent is recorded here. It needs consent from each adult shown and from the parents of both children; background diners must be cropped or blurred: `________________________________`
 - [x] Visual direction: mood board supplied 2026-12-18 (warm ivory paper, high-contrast serif headings, sage hand-lettered accent, torn-paper event cards); see §2.
 - [x] Brand in use: the printed 2026 flyer ("Who are we? / What do we do?") shows ivory paper, bold serif headings in sentence case, a thin dark-red underline under headings, a yellow highlighter on "And MORE!", and a small letter-spaced "SHERBROOKE UBF" label. Dark red and yellow join the palette (they appear in the homepage design too; see §4).
 - [x] Homepage illustration (watercolour of Sherbrooke): owned by the ministry and may be published (owner, 2026-12-18). Full-resolution file: `resources/images/sherbrooke-illustration.png` (2089 × 753, transparent background, supplied 2026-12-18); web versions in `public/images/sherbrooke-illustration-{800,1400,2089}.webp`.
@@ -179,12 +179,12 @@ Provide these before implementation. Files can be placed in a folder on your com
 - [x] UBF on English pages and CBU on French pages (§6): `Yes` (owner decision, 2026-12-18).
 - [x] Dark mode on the public site (§7): `No`, paper look only (owner decision, 2026-12-18).
 - [x] Who can see the style guide page: `Signed-in users only` (owner decision, 2026-12-18).
-- [ ] Footer content: no street address (owner decision, 2026-12-18); shows "Sherbrooke, QC", the Sunday worship time, and Instagram and WhatsApp links. Instagram and WhatsApp addresses, and a contact email if any: `________________________________`
+- [ ] Footer content: no street address (owner decision, 2026-12-18); shows "Sherbrooke, QC", the Sunday worship time, and Instagram and WhatsApp links. Instagram: `https://www.instagram.com/sherbrookeubf` (owner, 2026-12-18, set in `config/ministry.php`). Sunday worship time: 9:00 AM (owner, 2026-12-18, `sunday_worship_time` in `config/ministry.php`). WhatsApp address and contact email if any: `________________________________` (each stays hidden in the footer until set)
 
 ## 13. Questions Claude Code must ask before implementation
 
-1. Consent for the group photo (each adult, and the parents of both children)?
-2. Instagram and WhatsApp addresses, and a contact email if any?
+1. ~~Consent for the group photo (each adult, and the parents of both children)?~~ Deferred (owner, 2026-12-18): the design system does not need the photo; it stays unused until consent is recorded in §12.
+2. WhatsApp address, and a contact email if any? (Instagram and the Sunday worship time supplied 2026-12-18.)
 3. ~~Where is the full-resolution homepage illustration?~~ Supplied 2026-12-18 (see §12).
 
 ## 14. Claude Code implementation instructions
@@ -214,6 +214,9 @@ Provide these before implementation. Files can be placed in a folder on your com
 | 2026-12-18 | Font Awesome Free 7 (brands, solid and regular styles) installed from npm by the owner and imported in `resources/js/app.js`; used for brand logos (Instagram, WhatsApp) and other icons as needed. Flux components keep their built-in Heroicons. Fonts registered in `vite.config.js` through the Laravel Vite plugin's `fontsource()` provider; all five candidate fonts are bundled until the final picks. | Done by owner; build verified |
 | 2026-12-18 | The favicon follows the page language like the logo: CBU on French pages, UBF on English pages (replaces "one UBF favicon"). Logo and favicons are Blade components (`<x-brand-logo />`, `<x-favicons />`). | Confirmed by owner |
 | 2026-12-18 | Owner supplied the watercolour Sherbrooke illustration (river, bridge, church, autumn trees, mountains) as the homepage hero image. Its soft transparent edges already blend into the paper, so no extra fade is needed on the sides. Served as WebP in three widths for phones, tablets and desktops; the original PNG is kept in `resources/images/`. Alt text approved: "Watercolour of Sherbrooke: a river, a bridge, a church and autumn trees" (French wording to be reviewed with the other French copy). | Confirmed by owner |
+| 2026-12-18 | Consent for the group photo deferred; it does not block Feature 01. The photo is not used on the site until consent from each adult and the parents of both children is recorded in §12. | Deferred by owner |
+| 2026-12-18 | Instagram address supplied: `https://www.instagram.com/sherbrookeubf`, shown in the footer's "Follow us" column. WhatsApp stays hidden until its address is supplied. | Confirmed by owner |
+| 2026-12-18 | Sunday worship is at 9:00 AM; the footer shows it in the page language ("Adoration le dimanche à 9h00" / "Sunday worship at 9:00 AM"; owner wording for the French). Times use the translatable format `__('h:mm A')`: `H[h]mm` in French (9h00, 14h00), `h:mm A` in English. | Confirmed by owner |
 
 ---
 

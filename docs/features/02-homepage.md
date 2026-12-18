@@ -50,7 +50,7 @@ Build the public homepage of Sherbrooke UBF in French and English, assembled onl
 2. Which events appear in "What we do" until Feature 03, and do the hosts of any private home agree to be named?
 3. Where should "View Full Calendar" point before Feature 03 exists: hidden, or a placeholder?
 4. Which word gets the yellow highlighter, in each language?
-5. Will the group photo be used (consent still pending in Feature 01 §12)?
+5. Will the group photo be used? Consent was deferred (Feature 01 §12); it must be recorded before the photo appears.
 
 ## 6. Decision log
 

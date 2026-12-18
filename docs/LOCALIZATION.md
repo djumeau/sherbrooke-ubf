@@ -35,6 +35,8 @@ Put its route inside the `Route::prefix('{locale}')` group in [routes/web.php](.
 
 French is the fallback language, so a string missing from `en_CA.json` would show **in French** on English pages. The tests in [tests/Feature/LocalizationTest.php](../tests/Feature/LocalizationTest.php) fail when a string used in `app/` or `resources/views/` has no French translation, or when the two files list different strings.
 
+Times of day use one translatable format, so French shows `9h00` and English `9:00 AM`: `$time->isoFormat(__('h:mm A'))` (`"h:mm A": "H[h]mm"` in `fr_CA.json`). Use it for every time shown on the site.
+
 Laravel's own messages (validation errors, login errors, password reset, pagination) are in `lang/fr_CA/*.php` and `lang/en_CA/*.php`; keep both sets of files in step the same way. Form field names used in validation messages are in the `attributes` list at the end of each `validation.php`.
 
 Ministry, theological and event content is not translated automatically: each translation is reviewed before it is published.

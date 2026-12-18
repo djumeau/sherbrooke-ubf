@@ -27,14 +27,14 @@ test('public pages ignore the dark mode setting while account pages follow it', 
 });
 
 test('the footer shows the Sunday worship time in the page language when it is set', function (string $segment, string $worshipLine) {
-    config(['ministry.sunday_worship_time' => '14:00']);
+    config(['ministry.sunday_worship_time' => '09:00']);
 
     $response = $this->get("/{$segment}");
 
     $response->assertOk()->assertSee($worshipLine);
 })->with([
-    'French' => ['fr', 'Culte le dimanche à 14:00'],
-    'English' => ['en', 'Sunday worship at 2:00 PM'],
+    'French' => ['fr', 'Adoration le dimanche à 9h00'],
+    'English' => ['en', 'Sunday worship at 9:00 AM'],
 ]);
 
 test('the footer shows the social links that are set', function () {
