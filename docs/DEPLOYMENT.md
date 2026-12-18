@@ -39,7 +39,7 @@ The server creates MySQL tables as MyISAM by default. [config/database.php](../c
 The server has no shell, so Artisan runs from the **Maintenance** page: `/fr/maintenance` or `/en/maintenance`, linked in the dashboard sidebar under **Admin**. Only Admin accounts can open it or use its buttons (others get 403). An Admin is made with the `promote_site_admin` migration and `ADMIN_EMAIL` in the server's `.env`.
 
 - **Clear caches**: runs `optimize:clear`; the page reloads and shows the result.
-- **Run migrations**: asks for confirmation, then runs `config:clear` and `migrate --force`. Back up the database first (see above).
+- **Run migrations**: active only when a migration file has not been run yet; the page then lists the waiting files. It asks for confirmation, then runs `config:clear` and `migrate --force`. Back up the database first (see above). When every migration has run, the button is greyed out with a note that it becomes active once a new migration file is deployed.
 - **Migration status**: always shown on the page, listing migrations as Ran / Pending.
 
 The buttons send a form request with a CSRF token, so a link alone cannot run them. They replace the `/clear-all`, `/migration-status` and `/run-migrations` links (2026-12-18), which now return 404. The page is defined in [resources/views/pages/admin/⚡maintenance.blade.php](../resources/views/pages/admin/⚡maintenance.blade.php).

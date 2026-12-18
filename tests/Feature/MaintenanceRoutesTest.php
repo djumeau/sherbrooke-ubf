@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
 use Livewire\Livewire;
 
 test('visitors who are not signed in are sent to the login page', function () {
@@ -67,14 +69,75 @@ test('the maintenance page shows the result carried over from the last action', 
         ->assertSee('Caches cleared successfully.');
 });
 
-test('admins can run migrations and see the result', function () {
+test('run migrations is disabled, with a note, when every migration has run', function () {
     $this->actingAs(User::factory()->admin()->create());
+    app()->setLocale('en_CA');
 
-    Livewire::test('pages::admin.maintenance')
-        ->call('runMigrations')
-        ->assertOk()
-        ->assertSee('Nothing to migrate');
+    $component = Livewire::test('pages::admin.maintenance')
+        ->assertSee('All migrations have been run. Run migrations becomes active when a new migration file is deployed.')
+        ->assertDontSee('Migrations waiting to run:');
+
+    expect(runMigrationsButton($component->html()))->toContain('disabled');
+
+    $component->call('runMigrations')
+        ->assertSet('output', 'No migrations to run.');
 });
+
+test('run migrations is active and lists the files when a migration is pending, then runs it', function () {
+    $this->actingAs(User::factory()->admin()->create());
+    app()->setLocale('en_CA');
+
+    $directory = storage_path('framework/testing/pending-migrations');
+    File::ensureDirectoryExists($directory);
+    File::put($directory.'/2099_01_01_000000_create_maintenance_test_items_table.php', <<<'PHP'
+        <?php
+
+        use Illuminate\Database\Migrations\Migration;
+        use Illuminate\Database\Schema\Blueprint;
+        use Illuminate\Support\Facades\Schema;
+
+        return new class extends Migration
+        {
+            public function up(): void
+            {
+                Schema::create('maintenance_test_items', function (Blueprint $table) {
+                    $table->id();
+                });
+            }
+        };
+        PHP);
+    app('migrator')->path($directory);
+
+    try {
+        $component = Livewire::test('pages::admin.maintenance')
+            ->assertSee('Migrations waiting to run:')
+            ->assertSee('2099_01_01_000000_create_maintenance_test_items_table')
+            ->assertDontSee('All migrations have been run.');
+
+        expect(runMigrationsButton($component->html()))->not->toContain('disabled');
+
+        $component->call('runMigrations')
+            ->assertSee('2099_01_01_000000_create_maintenance_test_items_table')
+            ->assertSee('All migrations have been run.');
+
+        expect(Schema::hasTable('maintenance_test_items'))->toBeTrue();
+    } finally {
+        File::deleteDirectory($directory);
+    }
+});
+
+/**
+ * The opening tag of the Run migrations button without its class list (Flux's classes include
+ * "disabled:" variants), to check whether it carries the disabled attribute.
+ */
+function runMigrationsButton(string $html): string
+{
+    preg_match('/<button[^>]*data-test="run-migrations-button"[^>]*>/', $html, $matches);
+
+    $tag = $matches[0] ?? throw new RuntimeException('Run migrations button not found.');
+
+    return (string) preg_replace('/\sclass="[^"]*"/', '', $tag);
+}
 
 test('only admins see the maintenance link in the sidebar', function (string $role, bool $seesLink) {
     $this->actingAs(User::factory()->state(['role' => $role])->create());

@@ -84,5 +84,7 @@ test('the footer links signed-in members to their dashboard', function () {
 
     $response->assertOk()
         ->assertSee('href="'.url('/en/dashboard').'"', false)
+        ->assertSee('fa-gear', false)
+        ->assertSee('<span class="sr-only">Dashboard</span>', false)
         ->assertDontSee('href="'.url('/en/login').'"', false);
 });

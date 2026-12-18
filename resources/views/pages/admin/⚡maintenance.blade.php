@@ -43,19 +43,44 @@ new #[Title('Maintenance')] class extends Component {
     {
         Gate::authorize('use-maintenance-routes');
 
+        // The button is disabled when nothing is pending; this also covers a stale page.
+        if ($this->pendingMigrations() === []) {
+            $this->output = __('No migrations to run.');
+
+            return;
+        }
+
         Artisan::call('config:clear');
         Artisan::call('migrate', ['--force' => true]);
         $this->output = Artisan::output();
     }
 
     /**
-     * @return array{migrationStatus: string}
+     * @return array{migrationStatus: string, pendingMigrations: list<string>}
      */
     public function with(): array
     {
         Artisan::call('migrate:status');
 
-        return ['migrationStatus' => Artisan::output()];
+        return [
+            'migrationStatus' => Artisan::output(),
+            'pendingMigrations' => $this->pendingMigrations(),
+        ];
+    }
+
+    /**
+     * Migration files not yet run, found the same way as `migrate` finds them.
+     *
+     * @return list<string>
+     */
+    protected function pendingMigrations(): array
+    {
+        $migrator = app('migrator');
+
+        $files = $migrator->getMigrationFiles([...$migrator->paths(), database_path('migrations')]);
+        $ran = $migrator->repositoryExists() ? $migrator->getRepository()->getRan() : [];
+
+        return array_values(array_diff(array_keys($files), $ran));
     }
 }; ?>
 
@@ -65,20 +90,38 @@ new #[Title('Maintenance')] class extends Component {
         <flux:subheading>{{ __('Run after a deploy. Back up the database before running migrations.') }}</flux:subheading>
     </div>
 
-    <div class="flex flex-wrap gap-3">
-        <flux:button wire:click="clearCaches" icon="arrow-path" data-test="clear-caches-button">
-            {{ __('Clear caches') }}
-        </flux:button>
+    <div class="flex flex-col gap-3">
+        <div class="flex flex-wrap gap-3">
+            <flux:button wire:click="clearCaches" icon="arrow-path" data-test="clear-caches-button">
+                {{ __('Clear caches') }}
+            </flux:button>
 
-        <flux:button
-            wire:click="runMigrations"
-            wire:confirm="{{ __('Run the pending migrations? Back up the database first.') }}"
-            variant="primary"
-            icon="circle-stack"
-            data-test="run-migrations-button"
-        >
-            {{ __('Run migrations') }}
-        </flux:button>
+            <flux:button
+                wire:click="runMigrations"
+                wire:confirm="{{ __('Run the pending migrations? Back up the database first.') }}"
+                variant="primary"
+                icon="circle-stack"
+                :disabled="$pendingMigrations === []"
+                data-test="run-migrations-button"
+            >
+                {{ __('Run migrations') }}
+            </flux:button>
+        </div>
+
+        @if ($pendingMigrations === [])
+            <flux:text data-test="no-pending-migrations">
+                {{ __('All migrations have been run. Run migrations becomes active when a new migration file is deployed.') }}
+            </flux:text>
+        @else
+            <div data-test="pending-migrations">
+                <flux:text>{{ __('Migrations waiting to run:') }}</flux:text>
+                <ul class="mt-1 text-sm">
+                    @foreach ($pendingMigrations as $migration)
+                        <li wire:key="pending-{{ $migration }}"><code>{{ $migration }}</code></li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
     </div>
 
     @if ($output !== '')

@@ -46,7 +46,10 @@
         <div class="flex flex-col gap-2 md:col-start-3 md:items-end">
             <x-language-switch compact class="text-ink" />
             @auth
-                <a href="{{ route('dashboard') }}" class="{{ $linkClasses }}">{{ __('Dashboard') }}</a>
+                <a href="{{ route('dashboard') }}" class="{{ $linkClasses }}" title="{{ __('Dashboard') }}">
+                    <i class="fa-solid fa-gear text-lg" aria-hidden="true"></i>
+                    <span class="sr-only">{{ __('Dashboard') }}</span>
+                </a>
             @else
                 <a href="{{ route('login') }}" class="{{ $linkClasses }}">{{ __('Log in') }}</a>
             @endauth
