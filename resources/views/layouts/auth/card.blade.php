@@ -6,7 +6,7 @@
                     <x-brand-logo :decorative="true" class="h-9 text-black dark:text-white" />
                 </span>
 
-                <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
+                <span class="sr-only">{{ __('siteTitle') }}</span>
             </a>
 
             <div class="flex flex-col gap-6">

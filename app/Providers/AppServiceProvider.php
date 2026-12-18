@@ -5,13 +5,19 @@ namespace App\Providers;
 use App\Models\User;
 use App\Support\Locales;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Mail\Events\MessageSending;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Symfony\Component\Mime\Address;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureLocales();
         $this->configureGates();
+        $this->configureMail();
     }
 
     /**
@@ -40,6 +47,65 @@ class AppServiceProvider extends ServiceProvider
     protected function configureGates(): void
     {
         Gate::define('use-maintenance-routes', fn (User $user): bool => $user->isAdmin());
+    }
+
+    /**
+     * Emails sent from the site's own address carry the site title in the email's language as the sender
+     * name ("Sherbrooke CBU" in French, "Sherbrooke UBF" in English) instead of MAIL_FROM_NAME.
+     */
+    protected function configureMail(): void
+    {
+        Event::listen(function (MessageSending $event): void {
+            $siteAddress = config('mail.from.address');
+
+            $senders = array_map(
+                fn (Address $sender): Address => $sender->getAddress() === $siteAddress
+                    ? new Address($sender->getAddress(), __('siteTitle'))
+                    : $sender,
+                $event->message->getFrom(),
+            );
+
+            $event->message->from(...$senders);
+        });
+
+        $this->configureVerificationEmail();
+        $this->configurePasswordResetEmail();
+    }
+
+    /**
+     * The password-reset email, built here so its text uses the site's own keys (reset…, noResetRequested).
+     * Otherwise identical to Laravel's, including the reset link.
+     */
+    protected function configurePasswordResetEmail(): void
+    {
+        ResetPassword::toMailUsing(function (User $notifiable, string $token): MailMessage {
+            $resetUrl = url(route('password.reset', [
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ], false));
+
+            return (new MailMessage)
+                ->subject(__('resetEmailSubject'))
+                ->line(__('resetRequestReceived'))
+                ->action(__('resetPasswordButton'), $resetUrl)
+                ->line(__('resetLinkExpiry', [
+                    'count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire'),
+                ]))
+                ->line(__('noResetRequested'));
+        });
+    }
+
+    /**
+     * The email-verification email, built here so its text uses the site's own keys (verifyEmail…,
+     * noActionRequired). Otherwise identical to Laravel's.
+     */
+    protected function configureVerificationEmail(): void
+    {
+        VerifyEmail::toMailUsing(fn (object $notifiable, string $verificationUrl): MailMessage => (new MailMessage)
+            ->subject(__('verifyEmailSubject'))
+            ->line(__('verifyEmailInstructions'))
+            ->action(__('verifyEmailButton'), $verificationUrl)
+            ->line(__('noActionRequired')));
     }
 
     /**

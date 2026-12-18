@@ -28,14 +28,22 @@ Put its route inside the `Route::prefix('{locale}')` group in [routes/web.php](.
 
 ## Adding interface text
 
-1. Write the English text in the view with `__()`: `{{ __('Upcoming events') }}`.
-2. Add the string to **both** files (each kept in alphabetical order):
-   - [lang/fr_CA.json](../lang/fr_CA.json): `"Upcoming events": "Activités à venir"`
-   - [lang/en_CA.json](../lang/en_CA.json): `"Upcoming events": "Upcoming events"`
+Keys are camelCase, one to four words, with no spaces. For a short label, the key is the label (`upcomingEvents`); for a sentence or a paragraph, name what the text is (`ministryIntroduction`, `loginDescription`). Each key goes in one of two places, always in **both** languages, with the full text as the value:
 
-French is the fallback language, so a string missing from `en_CA.json` would show **in French** on English pages. The tests in [tests/Feature/LocalizationTest.php](../tests/Feature/LocalizationTest.php) fail when a string used in `app/` or `resources/views/` has no French translation, or when the two files list different strings.
+1. **Text used on one page only** goes in that page's file, which mirrors the page's folder in `resources/views/pages`: the homepage's text is in `lang/fr_CA/pages/home.php` and `lang/en_CA/pages/home.php`, the login page's in `lang/*/pages/auth/login.php`. Use it with the file's path: `{{ __('pages/home.ministryIntroductionLabel') }}`, `#[Title('pages/settings/profile.titleLabel')]`. Dialogs and sections that belong to one page use that page's file (the delete-account dialog uses `pages/settings/profile.php`). Keys in a page file don't repeat the page name and end in `Label` (`titleLabel`, `headingLabel`, `rememberMeLabel`), except a short text that explains a label, which ends in `Description` (`bibleStudyDescription`, `deleteAccountDescription`).
+   ```php
+   // lang/fr_CA/pages/home.php
+   'ministryIntroductionLabel' => 'La Communion biblique universitaire (CBU) est…',
+   ```
+2. **Text used on several pages**, or by a shared component, a layout or an email template, goes in [lang/fr_CA.json](../lang/fr_CA.json) and [lang/en_CA.json](../lang/en_CA.json) (each kept in alphabetical order), without a prefix: `{{ __('seeWhatWeDo') }}`, `"seeWhatWeDo": "Voir nos activités"`. When text from a page file starts being used on a second page, move it to the JSON files.
 
-Times of day use one translatable format, so French shows `9h00` and English `9:00 AM`: `$time->isoFormat(__('h:mm A'))` (`"h:mm A": "H[h]mm"` in `fr_CA.json`). Use it for every time shown on the site.
+Exception: Laravel and its packages (Fortify, passkeys, MCP) look some messages up by their full English text, such as `"The provided password was incorrect."`, the password-rule messages or `"Cancel"`. Keep those keys exactly as they are in the JSON files, or the message loses its translation.
+
+French is the fallback language, so a string missing in English would show **in French** on English pages. The tests in [tests/Feature/LocalizationTest.php](../tests/Feature/LocalizationTest.php) fail when a key used in `app/` or `resources/views/` is missing in either language, when the two JSON files or two matching page files list different keys, or when a page file exists in only one language.
+
+Times of day use one translatable format, so French shows `9h00` and English `9:00 AM`: `$time->isoFormat(__('timeFormat'))` (`"timeFormat": "H[h]mm"` in `fr_CA.json`, `"h:mm A"` in `en_CA.json`). Use it for every time shown on the site.
+
+Emails are written in the language of the page they were requested from. Their layout (greeting, sign-off, footer, sender name) uses the site title and the `email…` keys, from the templates published in `resources/views/vendor/mail` and `resources/views/vendor/notifications`. The password-reset and verification emails are built in `App\Providers\AppServiceProvider` so their text uses the site's own keys too (`resetEmailSubject`, `verifyEmailButton`, …).
 
 Laravel's own messages (validation errors, login errors, password reset, pagination) are in `lang/fr_CA/*.php` and `lang/en_CA/*.php`; keep both sets of files in step the same way. Form field names used in validation messages are in the `attributes` list at the end of each `validation.php`.
 

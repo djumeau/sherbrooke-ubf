@@ -19,17 +19,17 @@
                 <x-brand-logo :decorative="true" class="h-8" />
                 <span class="text-xl font-semibold tracking-wide">Sherbrooke</span>
             </a>
-            <p>{{ __('Sherbrooke, QC') }}</p>
+            <p>{{ __('cityAndProvince') }}</p>
             @if (filled($worshipTime))
                 <p data-worship-time>
-                    {{ __('Sunday worship at :time', ['time' => \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->isoFormat(__('h:mm A'))]) }}
+                    {{ __('sundayWorshipTime', ['time' => \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->isoFormat(__('timeFormat'))]) }}
                 </p>
             @endif
         </div>
 
         @if ($socialLinks !== [])
             <div class="flex flex-col gap-2">
-                <h2 class="font-semibold text-ink">{{ __('Follow us') }}</h2>
+                <h2 class="font-semibold text-ink">{{ __('followUs') }}</h2>
                 <ul class="flex flex-col gap-2">
                     @foreach ($socialLinks as $link)
                         <li>
@@ -46,12 +46,12 @@
         <div class="flex flex-col gap-2 md:col-start-3 md:items-end">
             <x-language-switch compact class="text-ink" />
             @auth
-                <a href="{{ route('dashboard') }}" class="{{ $linkClasses }}" title="{{ __('Dashboard') }}">
+                <a href="{{ route('dashboard') }}" class="{{ $linkClasses }}" title="{{ __('dashboard') }}">
                     <i class="fa-solid fa-gear text-lg" aria-hidden="true"></i>
-                    <span class="sr-only">{{ __('Dashboard') }}</span>
+                    <span class="sr-only">{{ __('dashboard') }}</span>
                 </a>
             @else
-                <a href="{{ route('login') }}" class="{{ $linkClasses }}">{{ __('Log in') }}</a>
+                <a href="{{ route('login') }}" class="{{ $linkClasses }}">{{ __('logIn') }}</a>
             @endauth
         </div>
     </div>

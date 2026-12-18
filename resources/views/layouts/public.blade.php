@@ -2,13 +2,21 @@
     The layout of every public page: header, main content and footer, on the ivory paper background.
     Built on <x-layout>, with no dark mode (docs/features/01-design-system.md, §7).
     Usage: <x-layouts::public :title="…">…</x-layouts::public>, with a translated title like the account pages.
+    Optional, passed on to <x-layout>: :description (search and social-sharing summary), :image (sharing picture)
+    and noindex (keep the page out of search engines).
 --}}
-<x-layout :title="$title ?? null" :follows-appearance-setting="false" class="flex min-h-screen flex-col bg-paper font-serif text-ink antialiased">
+<x-layout
+    :title="$title ?? null"
+    :description="$description ?? null"
+    :image="$image ?? null"
+    :noindex="$noindex ?? false"
+    :follows-appearance-setting="false"
+    class="flex min-h-screen flex-col bg-paper font-serif text-ink antialiased">
     <a
         href="#main-content"
         class="sr-only rounded-sm bg-ink px-4 py-2 text-surface focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
     >
-        {{ __('Skip to main content') }}
+        {{ __('skipToMainContent') }}
     </a>
 
     <x-header />

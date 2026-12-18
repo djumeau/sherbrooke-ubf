@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('{locale}')->group(function () {
     Route::view('/', 'pages.home.index')->name('home');
 
+    // Placeholder until the events calendar (Feature 03); see docs/features/02-homepage.md.
+    Route::view('calendar', 'pages.calendar.index')->name('calendar');
+
     Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('dashboard', 'pages.dashboard.index')->name('dashboard');
     });

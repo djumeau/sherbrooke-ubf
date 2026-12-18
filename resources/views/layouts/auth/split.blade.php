@@ -6,7 +6,7 @@
                 <span class="flex h-10 items-center justify-center rounded-md">
                     <x-brand-logo :decorative="true" class="me-2 h-7 text-white" />
                 </span>
-                {{ config('app.name', 'Laravel') }}
+                {{ __('siteTitle') }}
             </a>
 
             @php
@@ -27,7 +27,7 @@
                         <x-brand-logo :decorative="true" class="h-9 text-black dark:text-white" />
                     </span>
 
-                    <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
+                    <span class="sr-only">{{ __('siteTitle') }}</span>
                 </a>
                 {{ $slot }}
             </div>

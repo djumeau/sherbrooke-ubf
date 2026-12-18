@@ -1,8 +1,8 @@
-<x-layouts::auth :title="__('Confirm password')">
+<x-layouts::auth :title="__('confirmPassword')">
     <div class="flex flex-col gap-6">
         <x-auth-header
-            :title="__('Confirm password')"
-            :description="__('This is a secure area of the application. Please confirm your password before continuing.')"
+            :title="__('confirmPassword')"
+            :description="__('pages/auth/confirm-password.descriptionLabel')"
         />
 
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -10,9 +10,9 @@
         <x-passkey-verify
             options-route="passkey.confirm-options"
             submit-route="passkey.confirm"
-            :label="__('Confirm with passkey')"
-            :loading-label="__('Confirming...')"
-            :separator="__('Or confirm with password')"
+            :label="__('pages/auth/confirm-password.confirmWithPasskeyLabel')"
+            :loading-label="__('pages/auth/confirm-password.confirmingLabel')"
+            :separator="__('pages/auth/confirm-password.orConfirmWithPasswordLabel')"
         />
 
         <form method="POST" action="{{ route('password.confirm.store') }}" class="flex flex-col gap-6">
@@ -20,16 +20,16 @@
 
             <flux:input
                 name="password"
-                :label="__('Password')"
+                :label="__('password')"
                 type="password"
                 required
                 autocomplete="current-password"
-                :placeholder="__('Password')"
+                :placeholder="__('password')"
                 viewable
             />
 
             <flux:button variant="primary" type="submit" class="w-full" data-test="confirm-password-button">
-                {{ __('Confirm') }}
+                {{ __('confirm') }}
             </flux:button>
         </form>
     </div>

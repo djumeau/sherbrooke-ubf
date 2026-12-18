@@ -12,7 +12,7 @@ use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-new #[Title('Profile settings')] class extends Component {
+new #[Title('pages/settings/profile.titleLabel')] class extends Component {
     use ProfileValidationRules;
 
     public string $name = '';
@@ -48,7 +48,7 @@ new #[Title('Profile settings')] class extends Component {
 
         $user->save();
 
-        Flux::toast(variant: 'success', text: __('Profile updated.'));
+        Flux::toast(variant: 'success', text: __('pages/settings/profile.updatedLabel'));
     }
 
     /* @chisel-email-verification */
@@ -88,31 +88,31 @@ new #[Title('Profile settings')] class extends Component {
 <section class="w-full">
     <x-settings-heading />
 
-    <flux:heading level="2" class="sr-only">{{ __('Profile settings') }}</flux:heading>
+    <flux:heading level="2" class="sr-only">{{ __('pages/settings/profile.titleLabel') }}</flux:heading>
 
-    <x-pages::settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
+    <x-pages::settings.layout :heading="__('profile')" :subheading="__('pages/settings/profile.descriptionLabel')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
             {{-- The badge shows the account's role; it is not editable here. Flux hides badges from screen readers, so the role is repeated for them. --}}
-            <flux:input wire:model="name" :label="__('Name')" :badge="Auth::user()->role->label()" type="text" required autofocus autocomplete="name" />
-            <p class="sr-only">{{ __('Role: :role', ['role' => Auth::user()->role->label()]) }}</p>
+            <flux:input wire:model="name" :label="__('name')" :badge="Auth::user()->role->label()" type="text" required autofocus autocomplete="name" />
+            <p class="sr-only">{{ __('pages/settings/profile.roleLabel', ['role' => Auth::user()->role->label()]) }}</p>
 
             <div>
-                <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
+                <flux:input wire:model="email" :label="__('email')" type="email" required autocomplete="email" />
 
                 {{-- @chisel-email-verification --}}
                 @if ($this->hasUnverifiedEmail)
                     <div>
                         <flux:text class="mt-4">
-                            {{ __('Your email address is unverified.') }}
+                            {{ __('pages/settings/profile.emailUnverifiedLabel') }}
 
                             <flux:link class="text-sm cursor-pointer" wire:click.prevent="resendVerificationNotification">
-                                {{ __('Click here to re-send the verification email.') }}
+                                {{ __('pages/settings/profile.resendVerificationPromptLabel') }}
                             </flux:link>
                         </flux:text>
 
                         @if (session('status') === 'verification-link-sent')
                             <flux:text class="mt-2 font-medium !dark:text-green-400 text-green-600!">
-                                {{ __('A new verification link has been sent to your email address.') }}
+                                {{ __('pages/settings/profile.verificationLinkSentLabel') }}
                             </flux:text>
                         @endif
                     </div>
@@ -123,7 +123,7 @@ new #[Title('Profile settings')] class extends Component {
             <div class="flex items-center gap-4">
                 <div class="flex items-center justify-end">
                     <flux:button variant="primary" type="submit" class="w-full" data-test="update-profile-button">
-                        {{ __('Save') }}
+                        {{ __('save') }}
                     </flux:button>
                 </div>
 

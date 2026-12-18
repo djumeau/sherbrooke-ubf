@@ -1,9 +1,9 @@
 # Feature 02 — Homepage
 
-> **Status:** Draft outline — not started; owner decisions required (see §5)
+> **Status:** Built (first draft) — owner review of the text and look pending (see §5)
 > **Feature type:** Public page
 > **Depends on:** Feature 01 (design system)
-> **Implementation rule:** Do not begin application changes until Feature 01 is accepted, the owner has made the decisions in §5, and the implementation plan is approved.
+> **Implementation rule:** Started before Feature 01's acceptance, by owner decision (2026-12-18): the homepage is built from the design-system components as they stand, and Feature 01 is finished afterwards.
 
 ## 1. Purpose
 
@@ -46,17 +46,21 @@ Build the public homepage of Sherbrooke UBF in French and English, assembled onl
 
 ## 5. Questions for the owner
 
-1. The final French and English text for each section (from the flyer?).
-2. Which events appear in "What we do" until Feature 03, and do the hosts of any private home agree to be named?
-3. Where should "View Full Calendar" point before Feature 03 exists: hidden, or a placeholder?
-4. Which word gets the yellow highlighter, in each language?
-5. Will the group photo be used? Consent was deferred (Feature 01 §12); it must be recorded before the photo appears.
+1. The final French and English text for each section (from the flyer?). **Open:** the page has drafted text, all in the translation files, for the owner to review and replace.
+2. ~~Which events appear in "What we do" until Feature 03?~~ The events from the owner's events design, without naming any private home (owner, 2026-12-18). **Open:** the exact titles, days and times; the page shows two drafted cards (Sunday worship, Wednesday Bible study "in a member's home").
+3. ~~Where should "View Full Calendar" point before Feature 03 exists?~~ A placeholder page (owner, 2026-12-18).
+4. ~~Which word gets the yellow highlighter?~~ Discipleship / Discipolat (owner, 2026-12-18).
+5. Will the group photo be used? Consent was deferred (Feature 01 §12); it must be recorded before the photo appears. **Open;** the page does not use the photo.
 
 ## 6. Decision log
 
 | Date | Decision | Status / notes |
 |---|---|---|
 | 2026-12-18 | Homepage is Feature 02, as stated in Feature 01. | Numbering from Feature 01 |
+| 2026-12-18 | Feature 02 starts before Feature 01 is accepted: the homepage is built from the design-system components as they stand, and Feature 01 (style guide page, account pages, owner acceptance) is finished afterwards. | Owner decision |
+| 2026-12-18 | "View Full Calendar" links to a placeholder page (`/fr/calendar`, `/en/calendar`, kept out of search engines) until Feature 03. "Discipleship" / "Discipolat" gets the highlighter. "What we do" shows the events from the owner's design, without naming any private home. | Owner decisions |
+| 2026-12-18 | Homepage built (`resources/views/pages/home/index.blade.php`): hero (ellipse title, tagline, values line, illustration), "About Our Ministry" with three icon columns and a button to "What we do", two event cards and "View Full Calendar", and a closing invitation with the Sunday worship time and the Instagram link. Pages can now pass a description (meta description, Open Graph tags, hreflang links to both languages), a sharing image and `noindex` to the public layout. The sharing image is the 1400 px illustration WebP until Feature 01 supplies a dedicated one. All text is drafted and awaits owner review. | Built; owner review pending |
+| 2026-12-18 | French pages use CBU (Communion biblique universitaire): the homepage title is "Sherbrooke CBU", and the French introduction and description name CBU. English pages keep UBF. | Owner decision |
 
 ---
 

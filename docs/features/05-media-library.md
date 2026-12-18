@@ -13,6 +13,7 @@ Let Admins upload, organize and reuse images and files (photos, PDFs) for the si
 
 | Area | Decision | Source |
 |---|---|---|
+| Prerequisite | Test the rollback steps once before this feature goes live (deferred in Feature 00): swap a copy of `public/build`, and restore a phpMyAdmin export into a scratch database, never the live one. | Feature 00 decision log, docs/ROLLBACK.md |
 | Storage | Storage permissions and the public storage link were deferred until a feature adds uploads: this one. They must work without SSH. | Feature 00 §14, decision log |
 | Deployment | `storage/app/` is not in Git and must never be overwritten or deleted by a code deploy. | Feature 00 §9, docs/DEPLOYMENT.md |
 | Backups | File backups are set up before real content or personal information is stored. | Feature 00 §11 |

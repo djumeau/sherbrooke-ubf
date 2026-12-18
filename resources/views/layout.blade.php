@@ -13,8 +13,34 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         <title>
-            {{ filled($title) ? __($title).' - '.config('app.name', 'Laravel') : config('app.name', 'Laravel') }}
+            {{ $fullTitle() }}
         </title>
+
+        @if ($noindex)
+            <meta name="robots" content="noindex" />
+        @endif
+
+        @if (filled($description))
+            <meta name="description" content="{{ $description }}" />
+
+            @foreach ($alternateUrls() as $hreflang => $url)
+                <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $url }}" />
+            @endforeach
+
+            <meta property="og:type" content="website" />
+            <meta property="og:site_name" content="{{ __('siteTitle') }}" />
+            <meta property="og:title" content="{{ $fullTitle() }}" />
+            <meta property="og:description" content="{{ $description }}" />
+            <meta property="og:url" content="{{ url()->current() }}" />
+            <meta property="og:locale" content="{{ app()->getLocale() }}" />
+            @foreach (array_diff(\App\Support\Locales::supported(), [app()->getLocale()]) as $otherLocale)
+                <meta property="og:locale:alternate" content="{{ $otherLocale }}" />
+            @endforeach
+            @if (filled($image))
+                <meta property="og:image" content="{{ $image }}" />
+                <meta name="twitter:card" content="summary_large_image" />
+            @endif
+        @endif
 
         <x-favicons />
 

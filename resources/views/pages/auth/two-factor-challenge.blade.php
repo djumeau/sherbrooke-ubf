@@ -1,4 +1,4 @@
-<x-layouts::auth :title="__('Two-factor authentication')">
+<x-layouts::auth :title="__('twoFactorAuthentication')">
     <div class="flex flex-col gap-6">
         <div
             class="relative w-full h-auto"
@@ -31,15 +31,15 @@
         >
             <div x-show="!showRecoveryInput">
                 <x-auth-header
-                    :title="__('Authentication code')"
-                    :description="__('Enter the authentication code provided by your authenticator application.')"
+                    :title="__('pages/auth/two-factor-challenge.authenticationCodeLabel')"
+                    :description="__('pages/auth/two-factor-challenge.authenticationCodePromptLabel')"
                 />
             </div>
 
             <div x-show="showRecoveryInput">
                 <x-auth-header
-                    :title="__('Recovery code')"
-                    :description="__('Please confirm access to your account by entering one of your emergency recovery codes.')"
+                    :title="__('pages/auth/two-factor-challenge.recoveryCodeLabel')"
+                    :description="__('pages/auth/two-factor-challenge.recoveryCodePromptLabel')"
                 />
             </div>
 
@@ -84,15 +84,15 @@
                         type="submit"
                         class="w-full"
                     >
-                        {{ __('Continue') }}
+                        {{ __('continue') }}
                     </flux:button>
                 </div>
 
                 <div class="mt-5 space-x-0.5 text-sm leading-5 text-center">
-                    <span class="opacity-50">{{ __('or you can') }}</span>
+                    <span class="opacity-50">{{ __('pages/auth/two-factor-challenge.orYouCanLabel') }}</span>
                     <div class="inline font-medium underline cursor-pointer opacity-80">
-                        <span x-show="!showRecoveryInput" @click="toggleInput()">{{ __('login using a recovery code') }}</span>
-                        <span x-show="showRecoveryInput" @click="toggleInput()">{{ __('login using an authentication code') }}</span>
+                        <span x-show="!showRecoveryInput" @click="toggleInput()">{{ __('pages/auth/two-factor-challenge.useRecoveryCodeLabel') }}</span>
+                        <span x-show="showRecoveryInput" @click="toggleInput()">{{ __('pages/auth/two-factor-challenge.useAuthenticationCodeLabel') }}</span>
                     </div>
                 </div>
             </form>

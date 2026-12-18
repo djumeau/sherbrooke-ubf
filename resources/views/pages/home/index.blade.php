@@ -1,6 +1,114 @@
-{{-- Placeholder home page: the real homepage is built in Feature 02 (docs/features/01-design-system.md, §3). --}}
-<x-layouts::public :title="__('Welcome')">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h1 class="font-display text-4xl tracking-wide sm:text-5xl">{{ __('Welcome') }}</h1>
-    </div>
+{{--
+    Homepage (docs/features/02-homepage.md), assembled from the design-system components in components/ui.
+    The "What we do" cards are written here by hand until the events calendar (Feature 03) supplies them.
+    They never name a private home or give its address (Feature 02, §2).
+--}}
+@php
+    $worshipTime = config('ministry.sunday_worship_time');
+    $formattedWorshipTime = filled($worshipTime)
+        ? \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->isoFormat(__('timeFormat'))
+        : null;
+    $instagramUrl = config('ministry.instagram_url');
+
+    /** @var list<array{title: string, timing: string, details: list<string>}> $events */
+    $events = [
+        [
+            'title' => __('pages/home.sundayWorshipLabel'),
+            'timing' => __('pages/home.everySundayLabel'),
+            'details' => array_values(array_filter([$formattedWorshipTime])),
+        ],
+        [
+            'title' => __('pages/home.bibleStudyLabel'),
+            'timing' => __('pages/home.everyWednesdayLabel'),
+            'details' => [__('pages/home.inMembersHomeLabel')],
+        ],
+    ];
+@endphp
+
+<x-layouts::public
+    :description="__('pages/home.descriptionLabel')"
+    :image="asset('images/sherbrooke-illustration-1400.webp')"
+>
+    {{-- Hero --}}
+    <section class="px-4 pt-12 text-center sm:px-6 sm:pt-16">
+        <x-ui.heading :level="1" class="font-display! text-5xl! tracking-wide uppercase sm:text-7xl!">
+            <x-ui.ellipse>{{ __('siteTitle') }}</x-ui.ellipse>
+        </x-ui.heading>
+
+        <x-ui.tagline class="mt-4">{{ __('pages/home.bibleCenteredMinistryLabel') }}</x-ui.tagline>
+
+        <x-ui.label
+            class="mt-6"
+            :items="[__('pages/home.worshipLabel'), __('pages/home.discipleshipLabel'), __('pages/home.communityLabel')]"
+            :highlight="__('pages/home.discipleshipLabel')"
+        />
+    </section>
+
+    <x-ui.illustration-band loading="eager" class="mt-8" />
+
+    {{-- About Our Ministry --}}
+    <section aria-labelledby="about-heading" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div class="text-center">
+            <x-ui.heading id="about-heading" underline="brush">{{ __('pages/home.aboutOurMinistryLabel') }}</x-ui.heading>
+            <x-ui.prose class="mx-auto mt-6">
+                <p>{{ __('pages/home.ministryIntroductionLabel') }}</p>
+            </x-ui.prose>
+        </div>
+
+        <x-ui.feature-columns class="mt-10">
+            <x-ui.feature-column icon="book-open" :title="__('pages/home.bibleStudyLabel')">
+                {{ __('pages/home.bibleStudyDescription') }}
+            </x-ui.feature-column>
+            <x-ui.feature-column icon="user-group" :title="__('pages/home.fellowshipLabel')">
+                {{ __('pages/home.fellowshipDescription') }}
+            </x-ui.feature-column>
+            <x-ui.feature-column :title="__('pages/home.growthLabel')">
+                <x-slot:icon><x-ui.icon-sprout /></x-slot:icon>
+                {{ __('pages/home.growthDescription') }}
+            </x-ui.feature-column>
+        </x-ui.feature-columns>
+
+        <div class="mt-10 text-center">
+            <x-ui.button href="#what-we-do" arrow>{{ __('seeWhatWeDo') }}</x-ui.button>
+        </div>
+    </section>
+
+    {{-- What we do --}}
+    <section id="what-we-do" aria-labelledby="what-we-do-heading" class="mx-auto max-w-4xl scroll-mt-8 px-4 py-8 sm:px-6">
+        <x-ui.heading id="what-we-do-heading" underline="line">{{ __('pages/home.whatWeDoLabel') }}</x-ui.heading>
+
+        <div class="mt-8 flex flex-col gap-6">
+            @foreach ($events as $event)
+                <x-ui.event-card
+                    :number="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
+                    :title="$event['title']"
+                    :timing="$event['timing']"
+                    :details="$event['details']"
+                />
+            @endforeach
+        </div>
+
+        <div class="mt-10 text-center">
+            <x-ui.button :href="route('calendar')" icon="fa-regular fa-calendar" arrow>{{ __('pages/home.viewFullCalendarLabel') }}</x-ui.button>
+        </div>
+    </section>
+
+    {{-- Invitation --}}
+    <section aria-labelledby="visit-heading" class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
+        <x-ui.heading id="visit-heading">{{ __('pages/home.comeAndSeeLabel') }}</x-ui.heading>
+        <x-ui.prose class="mx-auto mt-4">
+            <p>
+                @if (filled($formattedWorshipTime))
+                    {{ __('pages/home.invitationWithTimeLabel', ['time' => $formattedWorshipTime]) }}
+                @else
+                    {{ __('pages/home.everyoneWelcomeLabel') }}
+                @endif
+            </p>
+        </x-ui.prose>
+        @if (filled($instagramUrl))
+            <div class="mt-8">
+                <x-ui.button variant="secondary" :href="$instagramUrl" icon="fa-brands fa-instagram" rel="noopener">{{ __('pages/home.followUsOnInstagramLabel') }}</x-ui.button>
+            </div>
+        @endif
+    </section>
 </x-layouts::public>

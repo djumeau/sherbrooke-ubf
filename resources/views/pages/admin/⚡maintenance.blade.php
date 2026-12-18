@@ -10,7 +10,7 @@ use Livewire\Component;
  * Actions are Livewire requests (POST with CSRF), so a link alone cannot trigger them.
  * See docs/DEPLOYMENT.md.
  */
-new #[Title('Maintenance')] class extends Component {
+new #[Title('maintenance')] class extends Component {
     /**
      * Output of the last action, shown under the buttons.
      */
@@ -45,7 +45,7 @@ new #[Title('Maintenance')] class extends Component {
 
         // The button is disabled when nothing is pending; this also covers a stale page.
         if ($this->pendingMigrations() === []) {
-            $this->output = __('No migrations to run.');
+            $this->output = __('pages/admin/maintenance.noMigrationsToRunLabel');
 
             return;
         }
@@ -86,35 +86,35 @@ new #[Title('Maintenance')] class extends Component {
 
 <section class="flex w-full flex-col gap-8">
     <div>
-        <flux:heading size="xl" level="1">{{ __('Maintenance') }}</flux:heading>
-        <flux:subheading>{{ __('Run after a deploy. Back up the database before running migrations.') }}</flux:subheading>
+        <flux:heading size="xl" level="1">{{ __('maintenance') }}</flux:heading>
+        <flux:subheading>{{ __('pages/admin/maintenance.descriptionLabel') }}</flux:subheading>
     </div>
 
     <div class="flex flex-col gap-3">
         <div class="flex flex-wrap gap-3">
             <flux:button wire:click="clearCaches" icon="arrow-path" data-test="clear-caches-button">
-                {{ __('Clear caches') }}
+                {{ __('pages/admin/maintenance.clearCachesLabel') }}
             </flux:button>
 
             <flux:button
                 wire:click="runMigrations"
-                wire:confirm="{{ __('Run the pending migrations? Back up the database first.') }}"
+                wire:confirm="{{ __('pages/admin/maintenance.confirmPendingMigrationsLabel') }}"
                 variant="primary"
                 icon="circle-stack"
                 :disabled="$pendingMigrations === []"
                 data-test="run-migrations-button"
             >
-                {{ __('Run migrations') }}
+                {{ __('pages/admin/maintenance.runMigrationsLabel') }}
             </flux:button>
         </div>
 
         @if ($pendingMigrations === [])
             <flux:text data-test="no-pending-migrations">
-                {{ __('All migrations have been run. Run migrations becomes active when a new migration file is deployed.') }}
+                {{ __('pages/admin/maintenance.migrationsUpToDateLabel') }}
             </flux:text>
         @else
             <div data-test="pending-migrations">
-                <flux:text>{{ __('Migrations waiting to run:') }}</flux:text>
+                <flux:text>{{ __('pages/admin/maintenance.migrationsWaitingToRunLabel') }}</flux:text>
                 <ul class="mt-1 text-sm">
                     @foreach ($pendingMigrations as $migration)
                         <li wire:key="pending-{{ $migration }}"><code>{{ $migration }}</code></li>
@@ -126,13 +126,13 @@ new #[Title('Maintenance')] class extends Component {
 
     @if ($output !== '')
         <div class="flex flex-col gap-2">
-            <flux:heading level="2">{{ __('Result') }}</flux:heading>
+            <flux:heading level="2">{{ __('pages/admin/maintenance.resultLabel') }}</flux:heading>
             <pre class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-700 dark:bg-zinc-900" data-test="maintenance-output">{{ $output }}</pre>
         </div>
     @endif
 
     <div class="flex flex-col gap-2">
-        <flux:heading level="2">{{ __('Migration status') }}</flux:heading>
+        <flux:heading level="2">{{ __('pages/admin/maintenance.migrationStatusLabel') }}</flux:heading>
         <pre class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-700 dark:bg-zinc-900">{{ $migrationStatus }}</pre>
     </div>
 </section>

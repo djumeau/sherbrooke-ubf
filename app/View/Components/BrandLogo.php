@@ -34,7 +34,7 @@ class BrandLogo extends Component
     {
         $this->variant = $variant ?? self::variantForLocale(App::getLocale());
 
-        $this->label = $this->variant === self::FRENCH ? __('CBU logo') : __('UBF logo');
+        $this->label = $this->variant === self::FRENCH ? __('cbuLogo') : __('ubfLogo');
     }
 
     /**

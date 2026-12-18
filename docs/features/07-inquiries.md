@@ -13,6 +13,7 @@ Let visitors contact Sherbrooke UBF through a form in French and English, and pu
 
 | Area | Decision | Source |
 |---|---|---|
+| Prerequisite | Test the rollback steps once before this feature goes live (deferred in Feature 00): swap a copy of `public/build`, and restore a phpMyAdmin export into a scratch database, never the live one. | Feature 00 decision log, docs/ROLLBACK.md |
 | Listed feature | Inquiries are a later feature. | Feature 00 §4 |
 | Security | CSRF protection and secure session cookies when user-facing forms exist. | Feature 00 §11 |
 | Privacy | Privacy notices are specified in their own brief; Quebec's privacy law (Law 25) applies to personal information. | Feature 00 §11, Feature 01 §6 |

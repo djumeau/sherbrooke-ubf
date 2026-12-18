@@ -5,8 +5,10 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Lang;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Number;
+use Symfony\Component\Mime\Email;
 
 test('the site root redirects to the French home page', function () {
     $response = $this->get('/');
@@ -25,13 +27,36 @@ test('pages render in the language of their URL segment', function (string $segm
     'English' => ['en', 'en-CA', 'Log in'],
 ]);
 
-test('page titles are in the language of the page', function () {
+test('page titles and the site title are in the language of the page', function (string $segment, string $profileTitle, string $siteTitle) {
     $this->actingAs(User::factory()->create());
 
-    $response = $this->get('/fr/settings/profile');
+    $this->get("/{$segment}/settings/profile")
+        ->assertOk()
+        ->assertSee("<title>\n            {$profileTitle} - {$siteTitle}\n        </title>", false);
 
-    $response->assertOk()->assertSee('Paramètres du profil - '.config('app.name'));
-});
+    $this->get("/{$segment}")
+        ->assertOk()
+        ->assertSee("<title>\n            {$siteTitle}\n        </title>", false)
+        ->assertSee("<meta property=\"og:site_name\" content=\"{$siteTitle}\" />", false);
+})->with([
+    'French' => ['fr', 'Paramètres du profil', 'Sherbrooke CBU'],
+    'English' => ['en', 'Profile settings', 'Sherbrooke UBF'],
+]);
+
+test('the sign-in page and the account sidebar name the site in the language of the page', function (string $segment, string $siteTitle) {
+    $this->get("/{$segment}/login")
+        ->assertOk()
+        ->assertSee("<span class=\"sr-only\">{$siteTitle}</span>", false);
+
+    $this->actingAs(User::factory()->create())
+        ->get("/{$segment}/dashboard")
+        ->assertOk()
+        ->assertSee($siteTitle)
+        ->assertDontSee(config('app.name'));
+})->with([
+    'French' => ['fr', 'Sherbrooke CBU'],
+    'English' => ['en', 'Sherbrooke UBF'],
+]);
 
 test('an unsupported language segment returns 404', function () {
     $response = $this->get('/de/login');
@@ -122,6 +147,49 @@ test('the password reset link keeps the language it was requested in', function 
     });
 });
 
+test('emails carry the site title in their language as sender name and in their text', function (string $segment, string $siteTitle) {
+    $user = User::factory()->create();
+
+    $this->post("/{$segment}/forgot-password", ['email' => $user->email]);
+
+    $sentMessages = app('mailer')->getSymfonyTransport()->messages();
+    expect($sentMessages)->toHaveCount(1);
+
+    /** @var Email $email */
+    $email = $sentMessages->first()->getOriginalMessage();
+
+    expect($email->getFrom()[0]->getName())->toBe($siteTitle)
+        ->and($email->getFrom()[0]->getAddress())->toBe(config('mail.from.address'))
+        ->and($email->getHtmlBody())->toContain($siteTitle)->not->toContain(config('app.name'))
+        ->and($email->getTextBody())->toContain($siteTitle)->not->toContain(config('app.name'));
+})->with([
+    'French' => ['fr', 'Sherbrooke CBU'],
+    'English' => ['en', 'Sherbrooke UBF'],
+]);
+
+test('the password reset and verification emails are written in the language they were requested in', function (string $segment, string $resetSubject, string $verifySubject, array $texts, string $resetClosingLine, string $verifyClosingLine) {
+    $this->post("/{$segment}/forgot-password", ['email' => User::factory()->create()->email]);
+
+    $this->actingAs(User::factory()->unverified()->create())
+        ->post("/{$segment}/email/verification-notification");
+
+    $emails = app('mailer')->getSymfonyTransport()->messages()
+        ->map(fn ($sentMessage): Email => $sentMessage->getOriginalMessage());
+
+    expect($emails->map(fn (Email $email): ?string => $email->getSubject())->all())->toBe([$resetSubject, $verifySubject]);
+
+    foreach ($emails as $email) {
+        expect($email->getHtmlBody())->toContain(...$texts)
+            ->and($email->getTextBody())->toContain(...$texts);
+    }
+
+    expect($emails->first()->getTextBody())->toContain($resetClosingLine)
+        ->and($emails->last()->getTextBody())->toContain($verifyClosingLine);
+})->with([
+    'French' => ['fr', 'Réinitialisez votre mot de passe', 'Confirmez votre adresse courriel', ['Bonjour,', 'Cordialement,', 'ne fonctionne pas', 'Tous droits réservés.'], 'Si vous n’avez pas demandé de réinitialisation, vous n’avez rien à faire.', 'Si vous n’avez pas créé de compte, vous n’avez rien à faire.'],
+    'English' => ['en', 'Reset your password', 'Verify your email address', ['Hello!', 'Regards,', 'having trouble clicking', 'All rights reserved.'], 'If you did not request a password reset, no further action is required.', 'If you did not create an account, no further action is required.'],
+]);
+
 test('numbers are formatted for the page language', function () {
     $this->get('/fr/login');
 
@@ -151,22 +219,48 @@ test('the French and English interface strings list the same keys', function () 
     expect(array_keys($english))->toEqualCanonicalizing(array_keys($french));
 });
 
-test('every interface string used in the code has a French translation', function () {
-    $french = json_decode(File::get(lang_path('fr_CA.json')), true);
+test('every interface string used in the code is translated in French and English', function () {
     $usedKeys = collect(File::allFiles([app_path(), resource_path('views')]))
         ->flatMap(function (SplFileInfo $file): array {
-            preg_match_all("/__\\('((?:[^'\\\\]|\\\\.)*)'/", File::get($file->getPathname()), $matches);
+            // __('key') and @lang('key') calls, and Livewire #[Title('key')] page titles, which the layout translates.
+            // Keys are in lang/*.json, or in a page file for text used on one page only: __('pages/home.key').
+            preg_match_all("/(?:__|@lang|#\\[Title)\\(\\s*'((?:[^'\\\\]|\\\\.)*)'/", File::get($file->getPathname()), $matches);
 
             return array_map(stripslashes(...), $matches[1]);
         })
         ->unique();
 
-    expect($usedKeys->diff(array_keys($french))->values()->all())->toBe([]);
+    $untranslated = $usedKeys
+        ->reject(fn (string $key): bool => Lang::hasForLocale($key, 'fr_CA') && Lang::hasForLocale($key, 'en_CA'))
+        ->values()
+        ->all();
+
+    expect($untranslated)->toBe([]);
 });
 
-test('the French and English message files list the same keys', function (string $file) {
+test('the French and English message and page files list the same keys', function (string $file) {
     $french = require lang_path("fr_CA/{$file}");
     $english = require lang_path("en_CA/{$file}");
 
     expect(array_keys(Arr::dot($english)))->toEqualCanonicalizing(array_keys(Arr::dot($french)));
-})->with(['auth.php', 'pagination.php', 'passwords.php', 'validation.php']);
+})->with(function (): array {
+    // Datasets are built before the application boots, so the files are listed without lang_path().
+    $englishDirectory = dirname(__DIR__, 2).'/lang/en_CA';
+    $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($englishDirectory, FilesystemIterator::SKIP_DOTS));
+
+    return collect(iterator_to_array($files))
+        ->map(fn (SplFileInfo $file): string => str_replace('\\', '/', substr($file->getPathname(), strlen($englishDirectory) + 1)))
+        ->sort()
+        ->values()
+        ->all();
+});
+
+test('French and English have the same message and page files', function () {
+    $files = fn (string $locale): array => collect(File::allFiles(lang_path($locale)))
+        ->map(fn (SplFileInfo $file): string => str_replace('\\', '/', $file->getRelativePathname()))
+        ->sort()
+        ->values()
+        ->all();
+
+    expect($files('en_CA'))->toBe($files('fr_CA'));
+});

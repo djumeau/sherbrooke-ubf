@@ -6,7 +6,7 @@
 @php
     /** @var list<array{label: string, url: string, current: bool}> $navigationItems */
     $navigationItems = [
-        ['label' => __('Home'), 'url' => route('home'), 'current' => request()->routeIs('home')],
+        ['label' => __('home'), 'url' => route('home'), 'current' => request()->routeIs('home')],
     ];
     $linkClasses = 'rounded-sm underline-offset-4 hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[current=page]:underline aria-[current=page]:decoration-brick aria-[current=page]:decoration-2';
 @endphp
@@ -18,7 +18,7 @@
         </a>
 
         <div class="flex items-center gap-4 sm:gap-6">
-            <nav aria-label="{{ __('Main navigation') }}" class="hidden md:block">
+            <nav aria-label="{{ __('mainNavigation') }}" class="hidden md:block">
                 <ul class="flex items-center gap-6 text-lg">
                     @foreach ($navigationItems as $item)
                         <li>
@@ -34,9 +34,9 @@
                 <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-4 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
                     <i class="fa-solid fa-bars group-open:hidden" aria-hidden="true"></i>
                     <i class="fa-solid fa-xmark hidden group-open:inline" aria-hidden="true"></i>
-                    {{ __('Menu') }}
+                    {{ __('menu') }}
                 </summary>
-                <nav aria-label="{{ __('Main navigation') }}" class="absolute inset-x-0 z-40 mt-4 border-y border-line bg-surface shadow-paper">
+                <nav aria-label="{{ __('mainNavigation') }}" class="absolute inset-x-0 z-40 mt-4 border-y border-line bg-surface shadow-paper">
                     <ul class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-lg sm:px-6">
                         @foreach ($navigationItems as $item)
                             <li>

@@ -3,20 +3,20 @@
 use Livewire\Component;
 use Livewire\Attributes\Title;
 
-new #[Title('Appearance settings')] class extends Component {
+new #[Title('pages/settings/appearance.titleLabel')] class extends Component {
     //
 }; ?>
 
 <section class="w-full">
     <x-settings-heading />
 
-    <flux:heading level="2" class="sr-only">{{ __('Appearance settings') }}</flux:heading>
+    <flux:heading level="2" class="sr-only">{{ __('pages/settings/appearance.titleLabel') }}</flux:heading>
 
-    <x-pages::settings.layout :heading="__('Appearance')" :subheading="__('Update the appearance settings for your account')">
+    <x-pages::settings.layout :heading="__('appearance')" :subheading="__('pages/settings/appearance.descriptionLabel')">
         <flux:radio.group x-data variant="segmented" x-model="$flux.appearance">
-            <flux:radio value="light" icon="sun">{{ __('Light') }}</flux:radio>
-            <flux:radio value="dark" icon="moon">{{ __('Dark') }}</flux:radio>
-            <flux:radio value="system" icon="computer-desktop">{{ __('System') }}</flux:radio>
+            <flux:radio value="light" icon="sun">{{ __('pages/settings/appearance.lightLabel') }}</flux:radio>
+            <flux:radio value="dark" icon="moon">{{ __('pages/settings/appearance.darkLabel') }}</flux:radio>
+            <flux:radio value="system" icon="computer-desktop">{{ __('pages/settings/appearance.systemLabel') }}</flux:radio>
         </flux:radio.group>
     </x-pages::settings.layout>
 </section>

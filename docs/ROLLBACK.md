@@ -2,7 +2,7 @@
 
 How to undo a bad deploy. Back to [Deployment](DEPLOYMENT.md).
 
-These steps follow the [deployment process](DEPLOYMENT.md) and have not been tested yet.
+These steps follow the [deployment process](DEPLOYMENT.md) and have not been tested yet. The test is deferred until before Feature 05 or Feature 07 (see the [Feature 00 brief](features/00-project-foundation.md), decision log).
 
 ## Before every deploy
 
