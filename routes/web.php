@@ -68,7 +68,7 @@ Route::middleware('auth')->group(function () {
 | It skips the session middleware and only runs config:clear first, because
 | the sessions and cache tables may not exist yet.
 */
-/*
+
 Route::get('/run-migrations', function () {
     Artisan::call('config:clear');
     Artisan::call('migrate', ['--force' => true]);
@@ -76,7 +76,7 @@ Route::get('/run-migrations', function () {
     return response('<pre>'.e(Artisan::output()).'</pre>');
 })->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
     ->name('maintenance.run-migrations');
-*/
+
 
 // An address without a language segment (/login) goes to the same page in the visitor's language.
 Route::fallback(RedirectToLocalizedUrlController::class);
