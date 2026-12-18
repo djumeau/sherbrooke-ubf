@@ -25,3 +25,11 @@ test('run migrations reports the migration result', function () {
     $response = $this->get(route('maintenance.run-migrations'));
     $response->assertOk()->assertSee('Nothing to migrate');
 });
+
+test('run migrations works before the sessions table exists', function () {
+    config(['session.driver' => 'database']);
+    Schema::drop('sessions');
+
+    $response = $this->get(route('maintenance.run-migrations'));
+    $response->assertOk();
+});

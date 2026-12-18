@@ -1,7 +1,10 @@
 <?php
 
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 Route::view('/', 'welcome')->name('home');
 
@@ -40,11 +43,13 @@ Route::middleware('auth')->group(function () {
 |
 | First deploy only: no user account exists yet, so this route has no sign-in
 | check. Once the login system has roles, restrict it to Admin users.
-| Only config:clear runs first: the cache table may not exist yet.
+| It skips the session middleware and only runs config:clear first, because
+| the sessions and cache tables may not exist yet.
 */
 Route::get('/run-migrations', function () {
     Artisan::call('config:clear');
     Artisan::call('migrate', ['--force' => true]);
 
     return response('<pre>'.e(Artisan::output()).'</pre>');
-})->name('maintenance.run-migrations');
+})->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
+    ->name('maintenance.run-migrations');
