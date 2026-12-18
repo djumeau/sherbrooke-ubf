@@ -15,6 +15,9 @@
                 <div class="flex flex-col gap-6">
                     {{ $slot }}
                 </div>
+
+                <x-language-switch class="text-center text-sm" />
+
             </div>
         </div>
 

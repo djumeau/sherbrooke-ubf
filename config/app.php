@@ -78,11 +78,28 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'fr_CA'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'fr_CA'),
 
-    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'faker_locale' => env('APP_FAKER_LOCALE', 'fr_CA'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Supported Locales
+    |--------------------------------------------------------------------------
+    |
+    | Every locale the site is available in, keyed by the URL segment that
+    | selects it (/fr/..., /en/...). This is the only place locale codes
+    | are listed. The first entry is the site's default and should match
+    | the default locale above.
+    |
+    */
+
+    'supported_locales' => [
+        'fr' => 'fr_CA',
+        'en' => 'en_CA',
+    ],
 
     /*
     |--------------------------------------------------------------------------

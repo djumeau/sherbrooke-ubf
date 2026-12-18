@@ -1,18 +1,40 @@
 <?php
 
+use App\Http\Controllers\RedirectToLocalizedUrlController;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
-Route::view('/', 'welcome')->name('home');
+/*
+|--------------------------------------------------------------------------
+| Pages
+|--------------------------------------------------------------------------
+|
+| Every page sits under its language segment (/fr/..., /en/...); Fortify's
+| pages get the same prefix from config/fortify.php. See App\Support\Locales.
+|
+*/
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+Route::prefix('{locale}')->group(function () {
+    Route::view('/', 'welcome')->name('home');
+
+    Route::middleware(['auth', 'verified'])->group(function () {
+        Route::view('dashboard', 'dashboard')->name('dashboard');
+    });
+
+    require __DIR__.'/settings.php';
 });
 
-require __DIR__.'/settings.php';
+Route::get('/', fn () => redirect()->route('home'))->name('root');
+
+Route::get('.well-known/passkey-endpoints', function () {
+    return response()->json([
+        'enroll' => route('security.edit'),
+        'manage' => route('security.edit'),
+    ]);
+})->name('well-known.passkeys');
 
 /*
 |--------------------------------------------------------------------------
@@ -55,3 +77,6 @@ Route::get('/run-migrations', function () {
 })->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class])
     ->name('maintenance.run-migrations');
 */
+
+// An address without a language segment (/login) goes to the same page in the visitor's language.
+Route::fallback(RedirectToLocalizedUrlController::class);

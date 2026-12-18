@@ -22,7 +22,7 @@ test('security settings page can be rendered', function () {
 
     $response = $this->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->get(route('security.edit'));
+        ->get(route('security.edit', ['locale' => 'en']));
 
     $response->assertOk();
 
@@ -48,7 +48,7 @@ test('security settings page renders without two factor when feature is disabled
 
     $this->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->get(route('security.edit'))
+        ->get(route('security.edit', ['locale' => 'en']))
         ->assertOk()
         ->assertSee('Update password')
         ->assertDontSee('Manage your passkeys for passwordless sign-in')

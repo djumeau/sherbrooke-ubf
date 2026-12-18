@@ -86,7 +86,8 @@ return [
     |
     */
 
-    'prefix' => '',
+    // Every Fortify page sits under the language segment (/fr/login, /en/login); see App\Http\Middleware\SetLocale.
+    'prefix' => '{locale}',
 
     'domain' => null,
 
