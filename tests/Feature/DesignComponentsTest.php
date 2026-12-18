@@ -83,6 +83,15 @@ test('the letter-spaced label hides its separators from screen readers and highl
     expect(substr_count((string) $view, 'aria-hidden="true">•</span>'))->toBe(2);
 });
 
+test('a label word with a short form shows the short form on phones and the full one from 640 px', function () {
+    $view = $this->blade(
+        '<x-ui.label :items="[\'Adoration\', [\'label\' => \'Formation des disciples\', \'short\' => \'Formation\'], \'Communauté\']" />'
+    );
+
+    $view->assertSee('<span><span class="sm:hidden">Formation</span><span class="hidden sm:inline">Formation des disciples</span></span>', false)
+        ->assertSeeInOrder(['Adoration', 'Formation des disciples', 'Communauté']);
+});
+
 test('decorative strokes are hidden from screen readers', function (string $component) {
     $this->blade("<x-ui.{$component}>Sherbrooke UBF</x-ui.{$component}>")
         ->assertSee('Sherbrooke UBF')

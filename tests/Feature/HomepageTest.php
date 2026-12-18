@@ -23,7 +23,7 @@ test('the homepage highlights Discipleship in the values line', function (string
 
     $response->assertOk()->assertSee("<mark class=\"highlighter bg-transparent text-[inherit]\">{$word}</mark>", false);
 })->with([
-    'French' => ['fr', 'Discipolat'],
+    'French, short on phones' => ['fr', '<span class="sm:hidden">Formation</span><span class="hidden sm:inline">Formation des disciples</span>'],
     'English' => ['en', 'Discipleship'],
 ]);
 

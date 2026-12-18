@@ -31,7 +31,8 @@
 >
     {{-- Hero --}}
     <section class="px-4 pt-12 text-center sm:px-6 sm:pt-16">
-        <x-ui.heading :level="1" class="font-display! text-5xl! tracking-wide uppercase sm:text-7xl!">
+        {{-- The size follows the screen width so "SHERBROOKE" and its ellipse fit a 320 px phone. --}}
+        <x-ui.heading :level="1" class="font-display! text-[clamp(1.75rem,9vw,4.5rem)]! tracking-wide uppercase">
             <x-ui.ellipse>{{ __('siteTitle') }}</x-ui.ellipse>
         </x-ui.heading>
 
@@ -39,7 +40,11 @@
 
         <x-ui.label
             class="mt-6"
-            :items="[__('pages/home.worshipLabel'), __('pages/home.discipleshipLabel'), __('pages/home.communityLabel')]"
+            :items="[
+                __('pages/home.worshipLabel'),
+                ['label' => __('pages/home.discipleshipLabel'), 'short' => __('pages/home.discipleshipShortLabel')],
+                __('pages/home.communityLabel'),
+            ]"
             :highlight="__('pages/home.discipleshipLabel')"
         />
     </section>
