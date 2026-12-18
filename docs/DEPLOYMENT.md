@@ -23,6 +23,8 @@ Before a deploy that includes migrations, back up the production database (cPane
 
 Migrations are run through a maintenance route, the same way as for Montreal UBF (see below). Migrations must also work on MySQL 8.4: local development uses PostgreSQL, so avoid engine-specific SQL.
 
+The server creates MySQL tables as MyISAM by default. [config/database.php](../config/database.php) forces InnoDB for the `mysql` connection; tables showing **MyISAM** in phpMyAdmin were created without it.
+
 ## Maintenance routes
 
 [routes/web.php](../routes/web.php) has a few helper routes that run Artisan over HTTP, since the server has no shell:
