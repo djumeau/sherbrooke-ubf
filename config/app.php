@@ -103,6 +103,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Site Administrator
+    |--------------------------------------------------------------------------
+    |
+    | The email of the account the promote_site_admin migration makes an
+    | Admin. Set it in the server's .env only, so the address stays out of
+    | Git; leave it empty where no promotion is wanted.
+    |
+    */
+
+    'admin_email' => env('ADMIN_EMAIL'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Encryption Key
     |--------------------------------------------------------------------------
     |
