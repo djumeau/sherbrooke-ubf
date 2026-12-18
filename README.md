@@ -19,13 +19,21 @@ This is an independent Laravel application, separate from Montreal UBF's applica
 All project documentation lives in [`docs/`](docs/).
 
 - [`docs/features/`](docs/features/) has the feature briefs, implemented one at a time in numerical order.
-  - [00 — Project Foundation and Hosting](docs/features/00-project-foundation.md)
+  - [00 — Project Foundation and Hosting](docs/features/00-project-foundation.md) — accepted
+  - [01 — Design System](docs/features/01-design-system.md) — in progress
+  - [02 — Homepage](docs/features/02-homepage.md) — draft outline
+  - [03 — Events and Calendar](docs/features/03-events-calendar.md) — draft outline
+  - [04 — Bible Studies](docs/features/04-bible-studies.md) — draft outline
+  - [05 — Media Library](docs/features/05-media-library.md) — draft outline
+  - [06 — Resources](docs/features/06-resources.md) — draft outline
+  - [07 — Inquiries and Privacy Notice](docs/features/07-inquiries.md) — draft outline
+  - [08 — Admin Dashboard](docs/features/08-admin-dashboard.md) — draft outline
 - [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md): French and English pages and text.
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and [`docs/ROLLBACK.md`](docs/ROLLBACK.md): updating the live site, and undoing a bad deploy.
 
 ## Status
 
-The project is in the foundation phase. Setup and deployment instructions will be added to `docs/` once Feature 00 is approved and implemented.
+Feature 00 (foundation) is accepted, and the site is live with it. Feature 01 (design system) is being implemented. Features 02–08 are draft outlines awaiting the owner's decisions. Deployment instructions are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## License
 
