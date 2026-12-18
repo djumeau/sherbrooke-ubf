@@ -6,6 +6,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Laravel\Passkeys\Exceptions\InvalidPasskeyException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -28,4 +29,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // The passkeys package looks up its messages by their English text; swap them for our short keys.
+        $exceptions->map(function (InvalidPasskeyException $exception): InvalidPasskeyException {
+            $keys = [
+                'Unable to register passkey. Please try again.' => 'unableRegisterPasskey',
+            ];
+
+            $key = $keys[$exception->errors()['credential'][0] ?? ''] ?? null;
+
+            return $key === null ? $exception : InvalidPasskeyException::make(__($key));
+        });
     })->create();

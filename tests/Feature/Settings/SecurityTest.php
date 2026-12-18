@@ -1,8 +1,12 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\Features;
+use Laravel\Passkeys\Exceptions\InvalidPasskeyException;
 use Livewire\Livewire;
 
 beforeEach(function () {
@@ -147,4 +151,37 @@ test('correct password must be provided to update password', function () {
         ->call('updatePassword');
 
     $response->assertHasErrors(['current_password']);
+});
+
+test('a wrong code when confirming two factor setup is reported in the page language', function () {
+    $user = User::factory()->create();
+    $user->forceFill([
+        'two_factor_secret' => encrypt(app(TwoFactorAuthenticationProvider::class)->generateSecretKey()),
+        'two_factor_recovery_codes' => encrypt(json_encode(['code1'])),
+    ])->save();
+
+    app()->setLocale('fr_CA');
+    $this->actingAs($user);
+
+    Livewire::test('pages::settings.two-factor-setup-modal', ['requiresConfirmation' => true])
+        ->set('code', '000000')
+        ->call('confirmTwoFactor')
+        ->assertHasErrors(['code' => __('authenticationCodeInvalid', locale: 'fr_CA')]);
+
+    expect($user->refresh()->two_factor_confirmed_at)->toBeNull();
+});
+
+test('a failed passkey registration is reported in the page language', function () {
+    $packageMessage = 'Unable to register passkey. Please try again.';
+
+    expect(file_get_contents(base_path('vendor/laravel/passkeys/src/Actions/StorePasskey.php')))
+        ->toContain("__('{$packageMessage}')");
+
+    app()->setLocale('fr_CA');
+    $request = Request::create('/fr/user/passkeys', 'POST', server: ['HTTP_ACCEPT' => 'application/json']);
+
+    $response = app(ExceptionHandler::class)->render($request, InvalidPasskeyException::make(__($packageMessage)));
+
+    expect($response->getStatusCode())->toBe(422)
+        ->and($response->getData(true)['errors']['credential'][0])->toBe(__('unableRegisterPasskey', locale: 'fr_CA'));
 });

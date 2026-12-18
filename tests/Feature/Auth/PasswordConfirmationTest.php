@@ -9,3 +9,19 @@ test('confirm password screen can be rendered', function () {
 
     $response->assertOk();
 });
+
+test('a wrong password on the confirm password page is reported in the page language', function (string $segment, string $locale) {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)
+        ->from("/{$segment}/user/confirm-password")
+        ->post("/{$segment}/user/confirm-password", ['password' => 'not-the-password']);
+
+    $response->assertRedirect("/{$segment}/user/confirm-password")
+        ->assertSessionHasErrors(['password' => __('passwordIncorrect', locale: $locale)]);
+
+    expect(__('passwordIncorrect', locale: 'fr_CA'))->not->toBe(__('passwordIncorrect', locale: 'en_CA'));
+})->with([
+    'French' => ['fr', 'fr_CA'],
+    'English' => ['en', 'en_CA'],
+]);

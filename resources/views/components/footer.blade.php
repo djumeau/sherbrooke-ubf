@@ -43,10 +43,11 @@
             </div>
         @endif
 
-        <div class="flex flex-col gap-2 md:col-start-3 md:items-end">
+        {{-- One row: the language button, then the settings cog (or "Log in"), centred on the same line. --}}
+        <div class="flex items-center gap-3 self-start md:col-start-3 md:justify-self-end">
             <x-language-switch compact class="text-ink" />
             @auth
-                <a href="{{ route('dashboard') }}" class="{{ $linkClasses }}" title="{{ __('dashboard') }}">
+                <a href="{{ route('dashboard') }}" class="inline-flex size-10 items-center justify-center {{ $linkClasses }}" title="{{ __('dashboard') }}">
                     <i class="fa-solid fa-gear text-lg" aria-hidden="true"></i>
                     <span class="sr-only">{{ __('dashboard') }}</span>
                 </a>

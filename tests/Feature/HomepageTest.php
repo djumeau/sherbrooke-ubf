@@ -1,21 +1,34 @@
 <?php
 
-test('the homepage shows its sections in the page language', function (string $segment, array $texts) {
+// The expected text is read from the language files, so wording changes there don't break these tests;
+// what they check is that each page shows its own language's text.
+test('the homepage shows its sections in the page language', function (string $segment, string $locale) {
     $response = $this->get("/{$segment}");
 
-    $response->assertOk()->assertSeeInOrder($texts);
+    $response->assertOk()->assertSeeInOrder([
+        __('siteTitle', locale: $locale),
+        __('pages/home.bibleCenteredMinistryLabel', locale: $locale),
+        __('pages/home.aboutOurMinistryLabel', locale: $locale),
+        __('pages/home.whatWeDoLabel', locale: $locale),
+        __('pages/home.comeAndSeeLabel', locale: $locale),
+    ]);
 })->with([
-    'French' => ['fr', ['Sherbrooke CBU', 'Un ministère centré sur la Bible', 'À propos de notre ministère', 'Nos activités', 'Venez et voyez']],
-    'English' => ['en', ['Sherbrooke UBF', 'A Bible-Centered Ministry', 'About Our Ministry', 'What we do', 'Come and see']],
+    'French' => ['fr', 'fr_CA'],
+    'English' => ['en', 'en_CA'],
 ]);
 
 test('the French homepage names the ministry CBU in its title and introduction', function () {
-    $response = $this->get('/fr');
+    $siteTitle = __('siteTitle', locale: 'fr_CA');
+    $introduction = __('pages/home.ministryIntroductionLabel', locale: 'fr_CA');
 
-    $response->assertOk()
-        ->assertSee('<span class="relative">Sherbrooke CBU</span>', false)
-        ->assertSee('La Communion biblique universitaire (CBU)')
-        ->assertDontSee('University Bible Fellowship');
+    expect($siteTitle)->toContain('CBU')->not->toContain('UBF')
+        ->and($introduction)->toContain('(CBU)');
+
+    $this->get('/fr')
+        ->assertOk()
+        ->assertSee('<span class="relative">'.e($siteTitle).'</span>', false)
+        ->assertSee($introduction)
+        ->assertDontSee(__('pages/home.ministryIntroductionLabel', locale: 'en_CA'));
 });
 
 test('the homepage highlights Discipleship in the values line', function (string $segment, string $word) {
@@ -50,7 +63,7 @@ test('the homepage has a description and social-sharing tags in its language, wi
     $response = $this->get('/fr');
 
     $response->assertOk()
-        ->assertSee('<meta name="description" content="Sherbrooke CBU est un ministère centré sur la Bible', false)
+        ->assertSee('<meta name="description" content="'.e(__('pages/home.descriptionLabel', locale: 'fr_CA')).'" />', false)
         ->assertSee('<meta property="og:locale" content="fr_CA" />', false)
         ->assertSee('<meta property="og:locale:alternate" content="en_CA" />', false)
         ->assertSee('<meta property="og:image" content="'.asset('images/sherbrooke-illustration-1400.webp').'" />', false)

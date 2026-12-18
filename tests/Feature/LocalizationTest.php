@@ -27,7 +27,10 @@ test('pages render in the language of their URL segment', function (string $segm
     'English' => ['en', 'en-CA', 'Log in'],
 ]);
 
-test('page titles and the site title are in the language of the page', function (string $segment, string $profileTitle, string $siteTitle) {
+// Expected titles are read from the language files, so wording changes there don't break these tests.
+test('page titles and the site title are in the language of the page', function (string $segment, string $locale) {
+    $profileTitle = e(__('pages/settings/profile.titleLabel', locale: $locale));
+    $siteTitle = e(__('siteTitle', locale: $locale));
     $this->actingAs(User::factory()->create());
 
     $this->get("/{$segment}/settings/profile")
@@ -39,11 +42,12 @@ test('page titles and the site title are in the language of the page', function 
         ->assertSee("<title>\n            {$siteTitle}\n        </title>", false)
         ->assertSee("<meta property=\"og:site_name\" content=\"{$siteTitle}\" />", false);
 })->with([
-    'French' => ['fr', 'Paramètres du profil', 'Sherbrooke CBU'],
-    'English' => ['en', 'Profile settings', 'Sherbrooke UBF'],
+    'French' => ['fr', 'fr_CA'],
+    'English' => ['en', 'en_CA'],
 ]);
 
-test('the sign-in page and the account sidebar name the site in the language of the page', function (string $segment, string $siteTitle) {
+test('the sign-in page and the account sidebar name the site in the language of the page', function (string $segment, string $locale) {
+    $siteTitle = __('siteTitle', locale: $locale);
     $this->get("/{$segment}/login")
         ->assertOk()
         ->assertSee("<span class=\"sr-only\">{$siteTitle}</span>", false);
@@ -54,8 +58,8 @@ test('the sign-in page and the account sidebar name the site in the language of 
         ->assertSee($siteTitle)
         ->assertDontSee(config('app.name'));
 })->with([
-    'French' => ['fr', 'Sherbrooke CBU'],
-    'English' => ['en', 'Sherbrooke UBF'],
+    'French' => ['fr', 'fr_CA'],
+    'English' => ['en', 'en_CA'],
 ]);
 
 test('an unsupported language segment returns 404', function () {
@@ -147,7 +151,8 @@ test('the password reset link keeps the language it was requested in', function 
     });
 });
 
-test('emails carry the site title in their language as sender name and in their text', function (string $segment, string $siteTitle) {
+test('emails carry the site title in their language as sender name and in their text', function (string $segment, string $locale) {
+    $siteTitle = __('siteTitle', locale: $locale);
     $user = User::factory()->create();
 
     $this->post("/{$segment}/forgot-password", ['email' => $user->email]);
@@ -163,8 +168,8 @@ test('emails carry the site title in their language as sender name and in their 
         ->and($email->getHtmlBody())->toContain($siteTitle)->not->toContain(config('app.name'))
         ->and($email->getTextBody())->toContain($siteTitle)->not->toContain(config('app.name'));
 })->with([
-    'French' => ['fr', 'Sherbrooke CBU'],
-    'English' => ['en', 'Sherbrooke UBF'],
+    'French' => ['fr', 'fr_CA'],
+    'English' => ['en', 'en_CA'],
 ]);
 
 test('the password reset and verification emails are written in the language they were requested in', function (string $segment, string $resetSubject, string $verifySubject, array $texts, string $resetClosingLine, string $verifyClosingLine) {
