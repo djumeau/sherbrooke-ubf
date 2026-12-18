@@ -100,7 +100,7 @@ Supplied logo files (SVG, 2026-12-18):
 
 - **Black logo and favicon** (owner decision, 2026-12-18), to suit the beige paper background. A black favicon would disappear on a dark browser tab, so the SVG favicon switches itself to the ivory colour when the visitor's browser is in dark mode; the PNG fallbacks (Apple touch icon, older browsers) get an ivory background.
 
-- **Logo by language** (owner decision, 2026-12-18): CBU, the French name, on French pages; UBF on English pages. One favicon for the whole site (the UBF mark, already cropped for icons), since browsers keep a single icon per site. A white UBF version is needed only if English pages use dark or photo backgrounds.
+- **Logo by language** (owner decision, 2026-12-18): CBU, the French name, on French pages; UBF on English pages. The favicon follows the page language too (owner decision, 2026-12-18, replacing the earlier single UBF favicon): CBU icons on French pages, UBF icons on English pages, in `public/favicons/`. The root `/favicon.ico` and `/apple-touch-icon.png` are copies of the CBU icons for browsers that request them directly. Some browsers keep the first icon they saw for a site in tabs and bookmarks, so a visitor may still see the other mark there. A white UBF version is needed only if English pages use dark or photo backgrounds.
 - The 512 × 512 logo files contain a transparent square around the mark; implementation crops them to the mark's own bounds for the header.
 - The site name next to the logo ("Sherbrooke") is set in the heading font, in the page language.
 
@@ -159,7 +159,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 
 ### Brand assets
 
-- [x] Logo file(s): `logo_ubf_blue.svg`, `logo_cbu_blue.svg`, `logo_cbu_white.svg`, `logo_ubf_favicon.svg`, `favicon.svg` (supplied 2026-12-18; see §6). Location on disk: `________________________________`
+- [x] Logo file(s): `logo_ubf_blue.svg`, `logo_cbu_blue.svg`, `logo_cbu_white.svg`, `logo_ubf_favicon.svg`, `favicon.svg` (supplied 2026-12-18; see §6). Location on disk: CBU artwork from `montreal-ubf/public/images/icons/logo_cbu_white.svg`, UBF artwork from `franco2026/public/icons/logo_ubf_blue.svg` and `montreal-ubf/public/logo_ubf_favicon.svg` (recoloured to ink in this project)
 - [x] Logo and favicon colour: black (ink `#1c1b19`) on the paper background (owner decision, 2026-12-18).
 - [x] Brand colours: palette in §4 confirmed by the owner (2026-12-18); contrast to be checked during implementation.
 - [x] Fonts: Cinzel or Cormorant (display), Source Serif 4 (headings and body), Sacramento or Allura (script), self-hosted (owner decision, 2026-12-18; see §5).
@@ -207,6 +207,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 | 2026-12-18 | Owner supplied the events design: numbered torn-paper event cards and a "View Full Calendar" button become design-system components. Event content naming a private home ("David & Connie's home") is shown only with their agreement and never with an address. | Confirmed by owner's design |
 | 2026-12-18 | Fonts are self-hosted from npm (Fontsource packages) and bundled by Vite; no font or icon CDN at runtime. Front-end libraries are updated periodically with npm. | Confirmed by owner; adding these npm packages is approved as part of step 2 of the plan |
 | 2026-12-18 | Font Awesome Free 7 (brands, solid and regular styles) installed from npm by the owner and imported in `resources/js/app.js`; used for brand logos (Instagram, WhatsApp) and other icons as needed. Flux components keep their built-in Heroicons. Fonts registered in `vite.config.js` through the Laravel Vite plugin's `fontsource()` provider; all five candidate fonts are bundled until the final picks. | Done by owner; build verified |
+| 2026-12-18 | The favicon follows the page language like the logo: CBU on French pages, UBF on English pages (replaces "one UBF favicon"). Logo and favicons are Blade components (`<x-brand-logo />`, `<x-favicons />`). | Confirmed by owner |
 
 ---
 
