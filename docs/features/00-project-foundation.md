@@ -313,8 +313,8 @@ Fill in the known details before asking Claude Code to implement this feature.
 ### Localization
 
 - [x] URL strategy: `Locale prefix`
-- [ ] Behavior when a page translation is missing: `________________________________`
-- [ ] Fallback locale for missing interface translation keys: `________________________________`
+- [x] Behavior when a page translation is missing: Show the available language with a short notice that the page is not yet available in the requested language.
+- [x] Fallback locale for missing interface translation keys: `fr_CA`
 
 ## 15. Questions Claude Code must ask before implementation
 
