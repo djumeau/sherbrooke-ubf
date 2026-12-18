@@ -23,7 +23,7 @@
 
         <flux:spacer />
 
-        <x-language-switch class="px-3 text-sm" />
+        <x-language-switch compact class="px-3" />
 
         <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
     </flux:sidebar>

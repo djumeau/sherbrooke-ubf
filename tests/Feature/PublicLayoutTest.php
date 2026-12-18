@@ -26,6 +26,16 @@ test('the header and footer show the other language as a two-letter button named
     'English page' => ['en', 'FR', 'Français'],
 ]);
 
+test('the account sidebar shows the other language as a two-letter button', function () {
+    $this->actingAs(User::factory()->create());
+
+    $response = $this->get('/fr/dashboard');
+
+    $response->assertOk()
+        ->assertSee('<span aria-hidden="true">EN</span>', false)
+        ->assertSee('<span class="sr-only">English</span>', false);
+});
+
 test('the current page is marked in the main navigation', function () {
     $response = $this->get('/en');
 
