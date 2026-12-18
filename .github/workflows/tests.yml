@@ -33,6 +33,10 @@ jobs:
 
       - name: Setup Application
         run: composer setup
+        env:
+          # .env.example defaults to PostgreSQL, which CI does not run.
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
 
       - name: Run CI Checks
         run: composer ci:check

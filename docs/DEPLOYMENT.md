@@ -11,6 +11,13 @@ Production runs on HostPapa shared cPanel hosting (PHP 8.5, MySQL 8.4) with no S
    - after a dependency change: run `herd composer install --no-dev --optimize-autoloader`, zip `vendor/`, then run `herd composer install` to restore the dev tools locally;
    - after any CSS/JS or Blade class change: `npm run build`, then zip `public/build/`.
    - Zip with `tar -a -cf name.zip *` from **inside** the folder, and extract the zip **inside** the matching folder on the server.
+   - Server folders, under the project root `/home/mont8773/sherbrooke.university-bible-fellowship.ca` (where **Update from Remote** writes the code, next to `artisan` and the production `.env`):
+
+     | Local folder | Server folder |
+     |---|---|
+     | `vendor/` | `/home/mont8773/sherbrooke.university-bible-fellowship.ca/vendor` |
+     | `public/build/` | `/home/mont8773/sherbrooke.university-bible-fellowship.ca/public/build` |
+     | `storage/app/` | `/home/mont8773/sherbrooke.university-bible-fellowship.ca/storage/app` |
 3. Log in with an Admin account, then visit `/clear-all` to clear Laravel's caches.
 
 Use `herd composer` and `herd php`, not plain `composer` and `php`: Herd runs this site on PHP 8.5 (to match production) while its global default is 8.4.
