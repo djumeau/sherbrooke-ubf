@@ -293,7 +293,7 @@ Fill in the known details before asking Claude Code to implement this feature.
 - [x] Production MySQL/MariaDB product and version: `8.4.13-cll-lve - MySQL Community Server - GPL`
 - [x] Required PHP extensions confirmed: `Yes` — all extensions required by the locked dependencies are enabled (ctype, date, dom, fileinfo, filter, hash, iconv, json, libxml, mbstring, openssl, pcre, session, tokenizer), plus pdo, intl, bcmath, gd, zip and opcache. The MySQL drivers are `nd_pdo_mysql` / `nd_mysqli`; leave `pdo_mysql` / `mysqli` unchecked, as enabling both variants conflicts.
 - [x] Sherbrooke subdomain created: `Yes`
-- [ ] Document root/path: `________________________________`
+- [x] Document root/path: `/home/mont8773/sherbrooke.university-bible-fellowship.ca/public` (Laravel project root, holding `artisan` and the production `.env`: `/home/mont8773/sherbrooke.university-bible-fellowship.ca`)
 - [x] HTTPS certificate available: `Yes`
 - [ ] Storage and writable-directory requirements: `storage/app/` uploaded via File Manager (not in Git); writable permissions and public storage link `________________________________`
 
