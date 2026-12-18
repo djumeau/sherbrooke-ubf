@@ -1,7 +1,7 @@
 # Feature 00 — Project Foundation and Hosting
 
-> **Status:** Draft — owner decisions and hosting details still required  
-> **Feature type:** Technical foundation  
+> **Status:** Draft — owner decisions and hosting details still required
+> **Feature type:** Technical foundation
 > **Implementation rule:** Do not begin application changes until the owner has reviewed this brief, completed the open decisions that affect implementation, and approved the implementation plan.
 
 ## 1. Purpose
@@ -277,42 +277,42 @@ Fill in the known details before asking Claude Code to implement this feature.
 
 ### Local machine
 
-- [ ] Operating system: `________________________________`
-- [ ] Local PHP version: `________________________________`
-- [ ] Composer version: `________________________________`
-- [ ] Local Laravel development environment/path: `________________________________`
-- [ ] PostgreSQL version: `________________________________`
-- [ ] Local project directory: `________________________________`
-- [ ] Is local MySQL available for compatibility testing? `Yes / No / To investigate`
+- [x] Operating system: `Windows-11-10.0.26300-SP0`
+- [x] Local PHP version: `8.5.14` — Herd site isolated to PHP 8.5 to match production (Herd's global default stays 8.4 for other sites). Run CLI commands in this project with `herd php artisan …` and `herd composer …`; plain `php`/`composer` use 8.4.
+- [x] Composer version: `2.9.5`
+- [x] Local Laravel development environment/path: Laravel Herd, `http://sherbrooke-ubf.test`, `C:\Users\djume\Herd\sherbrooke-ubf`
+- [x] PostgreSQL version: `18.4` (database `sherbrooke_ubf`; connection and initial migrations verified)
+- [x] Local project directory: `C:\Users\djume\Herd\sherbrooke-ubf`
+- [x] Is local MySQL available for compatibility testing? `No`
 
 ### Hosting
 
-- [ ] Hosting provider and plan: `________________________________`
-- [ ] Hosting control panel: `________________________________`
-- [ ] Production PHP version: `________________________________`
-- [ ] Production MySQL/MariaDB product and version: `________________________________`
-- [ ] Required PHP extensions confirmed: `Yes / No / To investigate`
-- [ ] Sherbrooke subdomain created: `Yes / No`
+- [x] Hosting provider and plan: `HostPapa.ca`
+- [x] Hosting control panel: `cPanel`
+- [x] Production PHP version: `8.5` (cPanel PHP Selector)
+- [x] Production MySQL/MariaDB product and version: `8.4.13-cll-lve - MySQL Community Server - GPL`
+- [x] Required PHP extensions confirmed: `Yes` — all extensions required by the locked dependencies are enabled (ctype, date, dom, fileinfo, filter, hash, iconv, json, libxml, mbstring, openssl, pcre, session, tokenizer), plus pdo, intl, bcmath, gd, zip and opcache. The MySQL drivers are `nd_pdo_mysql` / `nd_mysqli`; leave `pdo_mysql` / `mysqli` unchecked, as enabling both variants conflicts.
+- [x] Sherbrooke subdomain created: `Yes`
 - [ ] Document root/path: `________________________________`
-- [ ] HTTPS certificate available: `Yes / No / To investigate`
-- [ ] Storage and writable-directory requirements: `________________________________`
+- [x] HTTPS certificate available: `Yes`
+- [ ] Storage and writable-directory requirements: `storage/app/` uploaded via File Manager (not in Git); writable permissions and public storage link `________________________________`
 
 ### Git, Composer, and FileZilla
 
-- [ ] Git hosting provider/repository location: `________________________________`
-- [ ] Hosting Git integration available: `Yes / No / Unknown`
-- [ ] Where Composer is run: `________________________________`
-- [ ] How `vendor/` is deployed: `________________________________`
-- [ ] FileZilla deployment source and destination paths: `________________________________`
-- [ ] How production `.env` is protected: `________________________________`
-- [ ] How production migrations are run without SSH: `________________________________`
-- [ ] How Laravel cache operations are run without SSH: `________________________________`
-- [ ] Backup and rollback method: `________________________________`
-- [ ] Reference to the sanitized Montreal UBF deployment steps: `________________________________`
+- [x] Git hosting provider/repository location: `https://github.com/djumeau/sherbrooke-ubf`
+- [x] Hosting Git integration available: `Yes`
+- [x] Where Composer is run: `Local`
+- [x] How `vendor/` is deployed: `zip`
+- [x] FileZilla deployment source and destination paths: Code via cPanel Git Version Control (**Update from Remote**); `vendor/`, `public/build/` and `storage/app/` zipped locally and extracted inside the matching server folder with cPanel File Manager. Exact server paths: `________________________________`
+- [x] How production `.env` is protected: Not in Git, so **Update from Remote** never overwrites it; never uploaded from local.
+- [x] How production migrations are run without SSH: Same as Montreal UBF — a sign-in-only `/run-migrations` route, uncommented for the one deploy that needs it, then commented out again. For the first deploy only, the route has no sign-in check (no user exists yet) and is commented out right after; once roles exist it will be Admin-only (owner decision).
+- [x] How Laravel cache operations are run without SSH: Sign-in-only `/clear-all` route (`optimize:clear`), after each deploy.
+- [ ] Backup and rollback method: Database export via cPanel phpMyAdmin before migrations; rollback method `________________________________`
+- [x] Reference to the sanitized Montreal UBF deployment steps: [docs/DEPLOYMENT.md](../DEPLOYMENT.md) (adapted for Sherbrooke UBF)
 
 ### Localization
 
-- [ ] URL strategy: `Locale prefix / Session or cookie / Other: __________`
+- [x] URL strategy: `Locale prefix`
 - [ ] Behavior when a page translation is missing: `________________________________`
 - [ ] Fallback locale for missing interface translation keys: `________________________________`
 

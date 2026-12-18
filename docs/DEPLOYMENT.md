@@ -1,0 +1,34 @@
+# Deployment
+
+How the live site is updated. Back to the [README](../README.md).
+
+Production runs on HostPapa shared cPanel hosting (PHP 8.5, MySQL 8.4) with no SSH access. The process is the same one used for Montreal UBF; the two sites share no files, database or accounts.
+
+## Updating the site
+
+1. Push to GitHub, then in cPanel → **Git Version Control**, click **Update from Remote**.
+2. `vendor/`, `public/build/` and `storage/app/` are not in Git, so upload them through cPanel's File Manager when they change:
+   - after a dependency change: run `herd composer install --no-dev --optimize-autoloader`, zip `vendor/`, then run `herd composer install` to restore the dev tools locally;
+   - after any CSS/JS or Blade class change: `npm run build`, then zip `public/build/`.
+   - Zip with `tar -a -cf name.zip *` from **inside** the folder, and extract the zip **inside** the matching folder on the server.
+3. Log in, then visit `/clear-all` to clear Laravel's caches.
+
+Use `herd composer` and `herd php`, not plain `composer` and `php`: Herd runs this site on PHP 8.5 (to match production) while its global default is 8.4.
+
+The production `.env` is not in Git, so **Update from Remote** never touches it. Never upload a local `.env` to the server.
+
+## Database changes
+
+Before a deploy that includes migrations, back up the production database (cPanel → **phpMyAdmin** → Export).
+
+Migrations are run through a maintenance route, the same way as for Montreal UBF (see below). Migrations must also work on MySQL 8.4: local development uses PostgreSQL, so avoid engine-specific SQL.
+
+## Maintenance routes
+
+[routes/web.php](../routes/web.php) has a few helper routes that run Artisan over HTTP, since the server has no shell:
+
+- `/clear-all`: always on, signed-in users only; clears caches (`optimize:clear`).
+- `/migration-status`: always on, signed-in users only; lists migrations as Ran / Pending.
+- `/run-migrations`: runs `config:clear`, then `migrate --force`. It is active for the first deploy and has **no sign-in check**, because no user account exists yet. Comment it out (and deploy that change) as soon as the first migration has run. Once the login system has roles, it will be restricted to Admin users; uncomment it only for the one deploy that needs it, then comment it out again.
+
+Do not add routes that wipe data (fresh or reset migrations, seeders that replace content) to production.
