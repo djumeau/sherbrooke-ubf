@@ -14,6 +14,18 @@ test('public pages show the header, navigation, language switch and footer in th
     'English' => ['en', 'ubf', ['Skip to main content', 'Main navigation', 'Home', 'Sherbrooke, QC', 'Log in'], '/fr'],
 ]);
 
+test('the header and footer show the other language as a two-letter button named for screen readers', function (string $segment, string $code, string $name) {
+    $response = $this->get("/{$segment}");
+
+    $content = $response->assertOk()->getContent();
+
+    expect(substr_count($content, "<span aria-hidden=\"true\">{$code}</span>"))->toBe(2)
+        ->and(substr_count($content, "<span class=\"sr-only\">{$name}</span>"))->toBe(2);
+})->with([
+    'French page' => ['fr', 'EN', 'English'],
+    'English page' => ['en', 'FR', 'Français'],
+]);
+
 test('the current page is marked in the main navigation', function () {
     $response = $this->get('/en');
 

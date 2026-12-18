@@ -17,11 +17,14 @@ use Locale;
 class LanguageSwitch extends Component
 {
     /**
-     * @var list<array{url: string, name: string, hreflang: string}>
+     * @var list<array{url: string, name: string, code: string, hreflang: string}>
      */
     public array $links = [];
 
-    public function __construct(Request $request)
+    /**
+     * @param  bool  $compact  Show each language as an outlined two-letter button ("EN", "FR") instead of its name.
+     */
+    public function __construct(Request $request, public bool $compact = false)
     {
         foreach (Locales::supported() as $segment => $locale) {
             if ($locale === App::getLocale()) {
@@ -33,6 +36,7 @@ class LanguageSwitch extends Component
                 // Each language is named in its own language ("Français", "English"), so it is never translated.
                 // If PHP's intl data has no name for it, the locale code is shown instead.
                 'name' => Str::ucfirst(Locale::getDisplayLanguage($locale, $locale) ?: $locale),
+                'code' => Str::upper($segment),
                 'hreflang' => str_replace('_', '-', $locale),
             ];
         }

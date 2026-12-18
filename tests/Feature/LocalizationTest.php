@@ -62,9 +62,9 @@ test('an address without a language segment that matches no page returns 404', f
 test('routes without a language segment use the visitor\'s last language', function () {
     $this->get('/en/login');
 
-    $response = $this->get(route('maintenance.migration-status'));
+    $response = $this->get(route('well-known.passkeys'));
 
-    $response->assertRedirect('/en/login');
+    $response->assertOk()->assertJson(['manage' => url('/en/settings/security')]);
 });
 
 test('the language switch links to the same page in the other language', function () {

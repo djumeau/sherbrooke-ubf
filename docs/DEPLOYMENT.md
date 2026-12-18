@@ -18,7 +18,7 @@ Production runs on HostPapa shared cPanel hosting (PHP 8.5, MySQL 8.4) with no S
      | `vendor/` | `/home/mont8773/sherbrooke.university-bible-fellowship.ca/vendor` |
      | `public/build/` | `/home/mont8773/sherbrooke.university-bible-fellowship.ca/public/build` |
      | `storage/app/` | `/home/mont8773/sherbrooke.university-bible-fellowship.ca/storage/app` |
-3. Log in with an Admin account, then visit `/clear-all` to clear Laravel's caches.
+3. Log in with an Admin account, open **Maintenance** in the dashboard sidebar (`/fr/maintenance`), and click **Clear caches** (**Vider les caches**).
 
 Use `herd composer` and `herd php`, not plain `composer` and `php`: Herd runs this site on PHP 8.5 (to match production) while its global default is 8.4.
 
@@ -30,16 +30,20 @@ When replacing `vendor/` or `public/build/`, rename the old folder (`vendor_old`
 
 Before a deploy that includes migrations, back up the production database (cPanel → **phpMyAdmin** → Export).
 
-Migrations are run through a maintenance route, the same way as for Montreal UBF (see below). Migrations must also work on MySQL 8.4: local development uses PostgreSQL, so avoid engine-specific SQL.
+Migrations are run from the Maintenance page (see below). Migrations must also work on MySQL 8.4: local development uses PostgreSQL, so avoid engine-specific SQL.
 
 The server creates MySQL tables as MyISAM by default. [config/database.php](../config/database.php) forces InnoDB for the `mysql` connection; tables showing **MyISAM** in phpMyAdmin were created without it.
 
-## Maintenance routes
+## Maintenance page
 
-[routes/web.php](../routes/web.php) has a few helper routes that run Artisan over HTTP, since the server has no shell:
+The server has no shell, so Artisan runs from the **Maintenance** page: `/fr/maintenance` or `/en/maintenance`, linked in the dashboard sidebar under **Admin**. Only Admin accounts can open it or use its buttons (others get 403). An Admin is made with the `promote_site_admin` migration and `ADMIN_EMAIL` in the server's `.env`.
 
-- `/clear-all`: always on, **Admin accounts only** (others get 403); clears caches (`optimize:clear`).
-- `/migration-status`: always on, **Admin accounts only** (others get 403); lists migrations as Ran / Pending.
-- `/run-migrations`: always on, **Admin accounts only** (others get 403); runs `config:clear`, then `migrate --force`. Back up the database first (see above). It was briefly open without a sign-in check for the first deploy, before any account existed; it became admin-only once the Admin role existed (2026-12-18). An Admin is made with the `promote_site_admin` migration and `ADMIN_EMAIL` in the server's `.env`.
+- **Clear caches**: runs `optimize:clear`; the page reloads and shows the result.
+- **Run migrations**: asks for confirmation, then runs `config:clear` and `migrate --force`. Back up the database first (see above).
+- **Migration status**: always shown on the page, listing migrations as Ran / Pending.
 
-Do not add routes that wipe data (fresh or reset migrations, seeders that replace content) to production.
+The buttons send a form request with a CSRF token, so a link alone cannot run them. They replace the `/clear-all`, `/migration-status` and `/run-migrations` links (2026-12-18), which now return 404. The page is defined in [resources/views/pages/admin/⚡maintenance.blade.php](../resources/views/pages/admin/⚡maintenance.blade.php).
+
+If a deploy breaks the dashboard itself so that the page cannot open, use [ROLLBACK.md](ROLLBACK.md).
+
+Do not add actions or routes that wipe data (fresh or reset migrations, seeders that replace content) to production.

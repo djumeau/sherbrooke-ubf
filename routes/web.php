@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\RedirectToLocalizedUrlController;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +20,11 @@ Route::prefix('{locale}')->group(function () {
         Route::view('dashboard', 'pages.dashboard.index')->name('dashboard');
     });
 
+    // The production host has no SSH, so Artisan runs from this Admin-only page. See docs/DEPLOYMENT.md.
+    Route::livewire('maintenance', 'pages::admin.maintenance')
+        ->middleware(['auth', 'can:use-maintenance-routes'])
+        ->name('maintenance');
+
     require __DIR__.'/settings.php';
 });
 
@@ -32,38 +36,6 @@ Route::get('.well-known/passkey-endpoints', function () {
         'manage' => route('security.edit'),
     ]);
 })->name('well-known.passkeys');
-
-/*
-|--------------------------------------------------------------------------
-| Maintenance routes
-|--------------------------------------------------------------------------
-|
-| The production host has no SSH access, so these run Artisan over HTTP.
-| Admin accounts only. See docs/DEPLOYMENT.md.
-|
-*/
-
-Route::middleware(['auth', 'can:use-maintenance-routes'])->group(function () {
-    Route::get('/clear-all', function () {
-        Artisan::call('optimize:clear');
-
-        return response('<pre>'.e(Artisan::output()).'</pre>');
-    })->name('maintenance.clear-all');
-
-    Route::get('/migration-status', function () {
-        Artisan::call('migrate:status');
-
-        return response('<pre>'.e(Artisan::output()).'</pre>');
-    })->name('maintenance.migration-status');
-
-    // Clears the config cache first so new .env values (e.g. ADMIN_EMAIL) are read.
-    Route::get('/run-migrations', function () {
-        Artisan::call('config:clear');
-        Artisan::call('migrate', ['--force' => true]);
-
-        return response('<pre>'.e(Artisan::output()).'</pre>');
-    })->name('maintenance.run-migrations');
-});
 
 // An address without a language segment (/login) goes to the same page in the visitor's language.
 Route::fallback(RedirectToLocalizedUrlController::class);

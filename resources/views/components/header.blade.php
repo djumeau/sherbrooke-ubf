@@ -28,7 +28,7 @@
                 </ul>
             </nav>
 
-            <x-language-switch class="text-base [&_a]:rounded-sm [&_a]:hover:text-primary-ink [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ink" />
+            <x-language-switch compact />
 
             <details class="group md:hidden">
                 <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line-strong px-4 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">

@@ -11,7 +11,7 @@ Every page has its language at the start of its address: `/fr/login`, `/en/login
 - `/` goes to `/fr`.
 - An address without a language segment, such as `/login`, goes to the same page in the visitor's last language (French for a first visit). If no such page exists, it returns 404.
 - An unsupported segment, such as `/de/login`, returns 404.
-- A few addresses have no language segment: `/up`, `/.well-known/passkey-endpoints`, Livewire's background requests (`/livewire/...`) and the maintenance routes (`/clear-all`, `/migration-status`, `/run-migrations`). They use the visitor's last language.
+- A few addresses have no language segment: `/up`, `/.well-known/passkey-endpoints` and Livewire's background requests (`/livewire/...`). They use the visitor's last language.
 
 [App\Http\Middleware\SetLocale](../app/Http/Middleware/SetLocale.php) applies the language on every request: interface text, dates and number formatting. It also makes `route()` add the current language, so links never need to pass it:
 

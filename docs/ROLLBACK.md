@@ -21,7 +21,7 @@ Undo only the part that changed.
    git push
    ```
 2. In cPanel → **Git Version Control**, click **Update from Remote**.
-3. Log in with an Admin account, then visit `/clear-all`.
+3. Log in with an Admin account, open **Maintenance** (`/fr/maintenance`), and click **Clear caches**.
 
 `git revert` adds a new commit that undoes the old one, so the history on GitHub and on the server stays in step. Do not rewrite history (`git reset`, force-push): **Update from Remote** may then fail.
 
@@ -29,7 +29,7 @@ Undo only the part that changed.
 
 1. In File Manager, delete the new folder.
 2. Rename `vendor_old` (or `build_old`) back to `vendor` (or `build`).
-3. Visit `/clear-all`.
+3. On the **Maintenance** page, click **Clear caches**.
 
 If the code change that needed the new folder is also being undone, revert the code first (see above).
 
@@ -41,4 +41,4 @@ There is no route for rolling back migrations, so the database is restored from 
 2. **Check all** tables, then **With selected → Drop**, and confirm.
 3. Open **Import**, choose the export file, and click **Import**.
 4. Revert the code that added the migrations (see **Code**), so the next deploy does not run them again.
-5. Visit `/clear-all`, then load the home page and `/login` to check the site.
+5. On the **Maintenance** page, click **Clear caches**, then load the home page and `/login` to check the site.

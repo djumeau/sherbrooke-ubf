@@ -44,7 +44,7 @@
         @endif
 
         <div class="flex flex-col gap-2 md:col-start-3 md:items-end">
-            <x-language-switch class="[&_a]:rounded-sm [&_a]:text-ink [&_a]:hover:text-primary-ink [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-offset-2 [&_a]:focus-visible:outline-ink" />
+            <x-language-switch compact class="text-ink" />
             @auth
                 <a href="{{ route('dashboard') }}" class="{{ $linkClasses }}">{{ __('Dashboard') }}</a>
             @else

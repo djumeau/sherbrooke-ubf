@@ -217,6 +217,7 @@ Provide these before implementation. Files can be placed in a folder on your com
 | 2026-12-18 | Consent for the group photo deferred; it does not block Feature 01. The photo is not used on the site until consent from each adult and the parents of both children is recorded in §12. | Deferred by owner |
 | 2026-12-18 | Instagram address supplied: `https://www.instagram.com/sherbrookeubf`, shown in the footer's "Follow us" column. WhatsApp stays hidden until its address is supplied. | Confirmed by owner |
 | 2026-12-18 | Sunday worship is at 9:00 AM; the footer shows it in the page language ("Adoration le dimanche à 9h00" / "Sunday worship at 9:00 AM"; owner wording for the French). Times use the translatable format `__('h:mm A')`: `H[h]mm` in French (9h00, 14h00), `h:mm A` in English. | Confirmed by owner |
+| 2026-12-18 | In the public header and footer, the language switch is an outlined two-letter button: **EN** on French pages, **FR** on English pages (`<x-language-switch compact />`). Screen readers hear the full name ("English", "Français"). The account pages' sidebar and sign-in pages keep the full name. | Confirmed by owner |
 
 ---
 
