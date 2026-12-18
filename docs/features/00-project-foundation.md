@@ -1,6 +1,6 @@
 # Feature 00 — Project Foundation and Hosting
 
-> **Status:** Draft — owner decisions and hosting details still required
+> **Status:** Accepted by the owner on 2026-12-18. Deferred items are noted in the checklists and the decision log.
 > **Feature type:** Technical foundation
 > **Implementation rule:** Do not begin application changes until the owner has reviewed this brief, completed the open decisions that affect implementation, and approved the implementation plan.
 
@@ -228,34 +228,34 @@ Before this foundation feature is considered complete, verify the following to t
 
 ### Local checks
 
-- [ ] Laravel 13 application boots successfully.
-- [ ] Required PHP version and extensions are documented.
-- [ ] Composer dependencies install successfully using the agreed local workflow.
-- [ ] Local PostgreSQL connection works.
-- [ ] A clean migration run succeeds on PostgreSQL.
-- [ ] Application locale defaults to `fr_CA`.
-- [ ] `en_CA` is registered as a supported locale.
-- [ ] Environment secrets are excluded from source control.
-- [ ] Automated baseline tests pass.
+- [x] Laravel 13 application boots successfully.
+- [x] Required PHP version and extensions are documented.
+- [x] Composer dependencies install successfully using the agreed local workflow.
+- [x] Local PostgreSQL connection works.
+- [x] A clean migration run succeeds on PostgreSQL.
+- [x] Application locale defaults to `fr_CA`.
+- [x] `en_CA` is registered as a supported locale.
+- [x] Environment secrets are excluded from source control.
+- [x] Automated baseline tests pass.
 
 ### MySQL compatibility checks
 
-- [ ] Exact production MySQL/MariaDB product and version are recorded.
-- [ ] A safe MySQL test method is available.
-- [ ] Migrations succeed against the target MySQL version.
-- [ ] Any database-specific differences are documented and tested.
+- [x] Exact production MySQL/MariaDB product and version are recorded.
+- [ ] A safe MySQL test method is available. Deferred: no local MySQL; migrations are checked on production after a phpMyAdmin backup (see docs/ROLLBACK.md).
+- [x] Migrations succeed against the target MySQL version.
+- [x] Any database-specific differences are documented and tested. The host defaults to MyISAM; `config/database.php` forces InnoDB (docs/DEPLOYMENT.md).
 
 ### Hosting and deployment checks
 
-- [ ] Production PHP version and required extensions are confirmed.
-- [ ] Canonical subdomain and HTTPS are working.
-- [ ] Public document root is configured safely.
-- [ ] Git and FileZilla responsibilities are documented.
-- [ ] Composer dependency deployment method is verified.
-- [ ] Production `.env` is protected from overwrite and public access.
-- [ ] Production migration/Artisan operation method is verified.
-- [ ] Backup and rollback procedures are documented.
-- [ ] A deployment can be completed without SSH.
+- [x] Production PHP version and required extensions are confirmed.
+- [x] Canonical subdomain and HTTPS are working.
+- [x] Public document root is configured safely.
+- [x] Git and FileZilla responsibilities are documented.
+- [x] Composer dependency deployment method is verified.
+- [x] Production `.env` is protected from overwrite and public access.
+- [x] Production migration/Artisan operation method is verified.
+- [x] Backup and rollback procedures are documented.
+- [x] A deployment can be completed without SSH.
 
 ## 13. Acceptance criteria
 
@@ -295,7 +295,7 @@ Fill in the known details before asking Claude Code to implement this feature.
 - [x] Sherbrooke subdomain created: `Yes`
 - [x] Document root/path: `/home/mont8773/sherbrooke.university-bible-fellowship.ca/public` (Laravel project root, holding `artisan` and the production `.env`: `/home/mont8773/sherbrooke.university-bible-fellowship.ca`)
 - [x] HTTPS certificate available: `Yes`
-- [ ] Storage and writable-directory requirements: `storage/app/` uploaded via File Manager (not in Git); writable permissions and public storage link `________________________________`
+- [ ] Storage and writable-directory requirements: `storage/app/` uploaded via File Manager (not in Git). Writable permissions and the public storage link are deferred until a feature adds file uploads.
 
 ### Git, Composer, and FileZilla
 
@@ -352,10 +352,14 @@ When asked to work on this feature:
 |---|---|---|
 | 2026-12-09 | Sherbrooke UBF will have an independent Laravel 13 installation and database, separate from Montreal UBF. | Confirmed by owner |
 | 2026-12-09 | Production database is MySQL; local development database is PostgreSQL managed with pgAdmin 4. | Confirmed by owner |
-| 2026-12-09 | Hosting workflow must not require SSH; use the established Git and FileZilla approach. | Confirmed at high level; exact steps pending |
-| 2026-12-09 | Default locale is `fr_CA`; `en_CA` is also supported. | Confirmed; URL and fallback behavior pending |
+| 2026-12-09 | Hosting workflow must not require SSH; use the established Git and FileZilla approach. | Confirmed; steps documented in docs/DEPLOYMENT.md and docs/ROLLBACK.md |
+| 2026-12-09 | Default locale is `fr_CA`; `en_CA` is also supported. | Confirmed; URL and fallback behavior decided 2026-12-17 (see below) |
 | 2026-12-09 | Development proceeds one feature at a time. | Confirmed by owner |
 | 2026-12-17 | Production keeps using the existing MySQL user `mont8773_djumeau` (which also has access to the Montreal UBF database) instead of a dedicated Sherbrooke user. | Deferred by owner; exception to §3 "separate database credentials". Switch later by creating a dedicated user with privileges on `mont8773_sherbrookeubf` only and updating `DB_USERNAME`/`DB_PASSWORD` in the production `.env`; no code change needed. |
+| 2026-12-17 | Locale URL strategy: every page is prefixed (`/fr/...`, `/en/...`), including Fortify's account pages. A page missing a translation shows the available language with a notice; the fallback locale for missing interface strings is `fr_CA`. | Confirmed by owner; implemented (see docs/LOCALIZATION.md) |
+| 2026-12-17 | Production migrations run through the Montreal UBF-style `/run-migrations` route, kept commented out between uses. It has no sign-in check because it was needed before any user existed; it will be restricted to Admin users once roles exist. | Confirmed by owner; exception to §9/§10 "no unauthenticated Artisan endpoint" |
+| 2026-12-18 | The French interface translations (`lang/fr_CA.json`, `lang/fr_CA/`) were drafted by Claude Code. | Accepted with the foundation; owner review of the wording still to do |
+| 2026-12-18 | Feature 00 accepted. Deferred: a safe MySQL test method (migrations are checked on production after a phpMyAdmin backup), and storage permissions and the public storage link (until a feature adds uploads). | Accepted by owner |
 
 ---
 
