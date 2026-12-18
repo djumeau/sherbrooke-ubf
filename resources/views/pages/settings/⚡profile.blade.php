@@ -92,7 +92,9 @@ new #[Title('Profile settings')] class extends Component {
 
     <x-pages::settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
-            <flux:input wire:model="name" :label="__('Name')" type="text" required autofocus autocomplete="name" />
+            {{-- The badge shows the account's role; it is not editable here. Flux hides badges from screen readers, so the role is repeated for them. --}}
+            <flux:input wire:model="name" :label="__('Name')" :badge="Auth::user()->role->label()" type="text" required autofocus autocomplete="name" />
+            <p class="sr-only">{{ __('Role: :role', ['role' => Auth::user()->role->label()]) }}</p>
 
             <div>
                 <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />

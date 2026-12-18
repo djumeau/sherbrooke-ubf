@@ -9,6 +9,27 @@ test('profile page is displayed', function () {
     $this->get(route('profile.edit'))->assertOk();
 });
 
+test('profile page shows the account role in the page language', function (string $segment, string $roleLabel) {
+    $this->actingAs(User::factory()->admin()->create());
+
+    $response = $this->get("/{$segment}/settings/profile");
+
+    $response->assertOk()->assertSee($roleLabel);
+})->with([
+    'French' => ['fr', 'Rôle : Administrateur'],
+    'English' => ['en', 'Role: Admin'],
+]);
+
+test('profile page shows a member as a member', function () {
+    $this->actingAs(User::factory()->create());
+
+    $response = $this->get('/en/settings/profile');
+
+    $response->assertOk()
+        ->assertSee('Role: Member')
+        ->assertDontSee('Role: Admin');
+});
+
 test('profile information can be updated', function () {
     $user = User::factory()->create();
 
