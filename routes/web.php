@@ -39,11 +39,11 @@ Route::get('.well-known/passkey-endpoints', function () {
 |--------------------------------------------------------------------------
 |
 | The production host has no SSH access, so these run Artisan over HTTP.
-| See docs/DEPLOYMENT.md.
+| Admin accounts only. See docs/DEPLOYMENT.md.
 |
 */
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'can:use-maintenance-routes'])->group(function () {
     Route::get('/clear-all', function () {
         Artisan::call('optimize:clear');
 
@@ -56,13 +56,13 @@ Route::middleware('auth')->group(function () {
         return response('<pre>'.e(Artisan::output()).'</pre>');
     })->name('maintenance.migration-status');
 
-    // Admins only. Clears the config cache first so new .env values (e.g. ADMIN_EMAIL) are read.
+    // Clears the config cache first so new .env values (e.g. ADMIN_EMAIL) are read.
     Route::get('/run-migrations', function () {
         Artisan::call('config:clear');
         Artisan::call('migrate', ['--force' => true]);
 
         return response('<pre>'.e(Artisan::output()).'</pre>');
-    })->can('run-migrations')->name('maintenance.run-migrations');
+    })->name('maintenance.run-migrations');
 });
 
 // An address without a language segment (/login) goes to the same page in the visitor's language.

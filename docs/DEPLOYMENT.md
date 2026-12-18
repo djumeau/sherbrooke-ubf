@@ -11,7 +11,7 @@ Production runs on HostPapa shared cPanel hosting (PHP 8.5, MySQL 8.4) with no S
    - after a dependency change: run `herd composer install --no-dev --optimize-autoloader`, zip `vendor/`, then run `herd composer install` to restore the dev tools locally;
    - after any CSS/JS or Blade class change: `npm run build`, then zip `public/build/`.
    - Zip with `tar -a -cf name.zip *` from **inside** the folder, and extract the zip **inside** the matching folder on the server.
-3. Log in, then visit `/clear-all` to clear Laravel's caches.
+3. Log in with an Admin account, then visit `/clear-all` to clear Laravel's caches.
 
 Use `herd composer` and `herd php`, not plain `composer` and `php`: Herd runs this site on PHP 8.5 (to match production) while its global default is 8.4.
 
@@ -31,8 +31,8 @@ The server creates MySQL tables as MyISAM by default. [config/database.php](../c
 
 [routes/web.php](../routes/web.php) has a few helper routes that run Artisan over HTTP, since the server has no shell:
 
-- `/clear-all`: always on, signed-in users only; clears caches (`optimize:clear`).
-- `/migration-status`: always on, signed-in users only; lists migrations as Ran / Pending.
+- `/clear-all`: always on, **Admin accounts only** (others get 403); clears caches (`optimize:clear`).
+- `/migration-status`: always on, **Admin accounts only** (others get 403); lists migrations as Ran / Pending.
 - `/run-migrations`: always on, **Admin accounts only** (others get 403); runs `config:clear`, then `migrate --force`. Back up the database first (see above). It was briefly open without a sign-in check for the first deploy, before any account existed; it became admin-only once the Admin role existed (2026-12-18). An Admin is made with the `promote_site_admin` migration and `ADMIN_EMAIL` in the server's `.env`.
 
 Do not add routes that wipe data (fresh or reset migrations, seeders that replace content) to production.

@@ -39,7 +39,7 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureGates(): void
     {
-        Gate::define('run-migrations', fn (User $user): bool => $user->isAdmin());
+        Gate::define('use-maintenance-routes', fn (User $user): bool => $user->isAdmin());
     }
 
     /**

@@ -21,7 +21,7 @@ Undo only the part that changed.
    git push
    ```
 2. In cPanel → **Git Version Control**, click **Update from Remote**.
-3. Log in, then visit `/clear-all`.
+3. Log in with an Admin account, then visit `/clear-all`.
 
 `git revert` adds a new commit that undoes the old one, so the history on GitHub and on the server stays in step. Do not rewrite history (`git reset`, force-push): **Update from Remote** may then fail.
 
