@@ -21,7 +21,7 @@ Route::prefix('{locale}')->group(function () {
     Route::view('/', 'pages.home.index')->name('home');
 
     Route::middleware(['auth', 'verified'])->group(function () {
-        Route::view('dashboard', 'dashboard')->name('dashboard');
+        Route::view('dashboard', 'pages.dashboard.index')->name('dashboard');
     });
 
     require __DIR__.'/settings.php';

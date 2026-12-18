@@ -46,6 +46,14 @@
     --color-error: #a1352b;              /* 5.9:1 on paper, 6.5:1 on surface */
     --color-warning: #7a5410;            /* 5.8:1 on paper, 6.4:1 on surface */
 
+    /* Primary and secondary: aliases of the colours above (owner decision). Primary is sage, the main buttons
+       and accents; secondary is ink, for text, links and outline buttons. */
+    --color-primary: var(--color-sage-strong);         /* white text on it: 5.4:1 */
+    --color-primary-hover: var(--color-sage-hover);    /* white text on it: 7.4:1 */
+    --color-primary-ink: var(--color-sage-ink);        /* primary as text: 5.3:1 on paper */
+    --color-secondary: var(--color-ink);
+    --color-secondary-hover: var(--color-ink-soft);
+
     /* Shapes and spacing */
     --shadow-paper: 0 2px 6px rgb(60 48 30 / 0.12);
     --tracking-label: 0.24em;            /* letter-spaced small capitals: WORSHIP • DISCIPLESHIP • COMMUNITY */
