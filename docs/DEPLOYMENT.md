@@ -31,6 +31,6 @@ The server creates MySQL tables as MyISAM by default. [config/database.php](../c
 
 - `/clear-all`: always on, signed-in users only; clears caches (`optimize:clear`).
 - `/migration-status`: always on, signed-in users only; lists migrations as Ran / Pending.
-- `/run-migrations`: runs `config:clear`, then `migrate --force`. It is active for the first deploy and has **no sign-in check**, because no user account exists yet. Comment it out (and deploy that change) as soon as the first migration has run. Once the login system has roles, it will be restricted to Admin users; uncomment it only for the one deploy that needs it, then comment it out again.
+- `/run-migrations`: in a commented-out block; runs `config:clear`, then `migrate --force`. It has **no sign-in check** yet: it was used once for the first deploy, before any user account existed. Once the login system has roles, it will be restricted to Admin users. Uncomment it only for the one deploy that needs it, then comment it out again. Its tests are skipped while it is commented out.
 
 Do not add routes that wipe data (fresh or reset migrations, seeders that replace content) to production.

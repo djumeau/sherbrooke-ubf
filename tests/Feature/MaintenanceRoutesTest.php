@@ -21,10 +21,15 @@ test('authenticated users can view migration status', function () {
     $response->assertOk()->assertSee('create_users_table');
 });
 
+/**
+ * The run-migrations route is commented out between deploys that need it.
+ */
+$runMigrationsRouteIsDisabled = fn (): bool => ! Route::has('maintenance.run-migrations');
+
 test('run migrations reports the migration result', function () {
     $response = $this->get(route('maintenance.run-migrations'));
     $response->assertOk()->assertSee('Nothing to migrate');
-});
+})->skip($runMigrationsRouteIsDisabled, 'The run-migrations route is commented out.');
 
 test('run migrations works before the sessions table exists', function () {
     config(['session.driver' => 'database']);
@@ -32,4 +37,4 @@ test('run migrations works before the sessions table exists', function () {
 
     $response = $this->get(route('maintenance.run-migrations'));
     $response->assertOk();
-});
+})->skip($runMigrationsRouteIsDisabled, 'The run-migrations route is commented out.');
