@@ -1,7 +1,7 @@
 {{--
     Sunday worship details, in the page language: the day and times, then the venue and its address.
     Each line comes from config/ministry.php and stays hidden until it is filled in; the list itself
-    is hidden when nothing is set. Used by the footer and the contact page; extra classes go on the list.
+    is hidden when nothing is set. Used by the contact page; extra classes go on the list.
 --}}
 @php
     $formatTime = fn (?string $time): ?string => filled($time)

@@ -1,6 +1,8 @@
 {{--
     Homepage (docs/features/02-homepage.md), assembled from the design-system components in components/ui.
-    The "What we do" cards are written here by hand until the events calendar (Feature 03) supplies them.
+    The "What we do" cards and the dated "Events" are written here by hand until the events calendar (Feature 03)
+    supplies them. An event is shown until the end of its day in Sherbrooke, then disappears; the section goes with
+    the last one.
     They never name a private home or give its address (Feature 02, §2).
 --}}
 @php
@@ -37,6 +39,31 @@
             'details' => [['text' => __('pages/home.inMembersHomeLabel'), 'icon' => 'fa-solid fa-location-dot']],
         ],
     ];
+
+    $timeRange = fn (string $start, string $end): string => __('timeRangeLabel', ['start' => $formatTime($start), 'end' => $formatTime($end)]);
+    $sherbrookeToday = now('America/Toronto')->startOfDay();
+    $christmasDay = \Illuminate\Support\Carbon::parse('2026-12-20', 'America/Toronto');
+
+    /** @var list<array{title: string, date: \Illuminate\Support\Carbon, details: list<array{text: string, icon: ?string}>}> $specialEvents */
+    $specialEvents = array_values(array_filter([
+        [
+            'title' => __('pages/home.christmasWorshipLabel'),
+            'date' => $christmasDay,
+            'details' => array_values(array_filter([
+                ['text' => $timeRange('09:00', '12:00'), 'icon' => 'fa-regular fa-clock'],
+                filled($worshipVenue) ? ['text' => $worshipVenue, 'icon' => 'fa-solid fa-location-dot'] : null,
+                filled($worshipAddress) ? ['text' => $worshipAddress, 'icon' => filled($worshipVenue) ? null : 'fa-solid fa-location-dot'] : null,
+            ])),
+        ],
+        [
+            'title' => __('pages/home.christmasDinnerLabel'),
+            'date' => $christmasDay,
+            'details' => [
+                ['text' => $timeRange('17:00', '20:00'), 'icon' => 'fa-regular fa-clock'],
+                ['text' => __('pages/home.inMembersHomeLabel'), 'icon' => 'fa-solid fa-location-dot'],
+            ],
+        ],
+    ], fn (array $event): bool => $event['date']->gte($sherbrookeToday)));
 @endphp
 
 <x-layouts::public
@@ -111,6 +138,44 @@
             <x-ui.button :href="route('calendar')" icon="fa-regular fa-calendar" arrow>{{ __('pages/home.viewFullCalendarLabel') }}</x-ui.button>
         </div>
     </section>
+
+    {{-- Events: dated, one-off gatherings, from the owner's flyers --}}
+    @if ($specialEvents !== [])
+        <section id="events" aria-labelledby="events-heading" class="mx-auto max-w-4xl scroll-mt-8 px-4 py-16 sm:px-6" data-events>
+            <x-ui.heading id="events-heading" underline="line">{{ __('pages/home.eventsLabel') }}</x-ui.heading>
+
+            {{-- Nativity drawing from the owner's Christmas flyer, cut out onto a transparent background. --}}
+            <img
+                src="{{ asset('images/nativity.webp') }}"
+                width="601"
+                height="264"
+                loading="lazy"
+                decoding="async"
+                alt="{{ __('pages/home.nativityAltLabel') }}"
+                class="mx-auto mt-8 h-auto w-full max-w-[30rem]"
+            >
+
+            <figure class="mt-6 text-center">
+                <blockquote>
+                    <x-ui.tagline>{{ __('pages/home.saviorBornVerseLabel') }}</x-ui.tagline>
+                </blockquote>
+                <figcaption class="mt-1 text-sm tracking-[0.3em] text-muted uppercase">{{ __('pages/home.saviorBornReferenceLabel') }}</figcaption>
+            </figure>
+
+            <div class="mt-8 flex flex-col gap-6">
+                @foreach ($specialEvents as $event)
+                    <x-ui.event-card
+                        :number="str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT)"
+                        :title="$event['title']"
+                        :timing="\Illuminate\Support\Str::ucfirst($event['date']->isoFormat(__('longDateFormat')))"
+                        :details="$event['details']"
+                    />
+                @endforeach
+            </div>
+
+            <p class="mt-8 text-center text-lg text-primary-ink italic">{{ __('pages/home.ridesFromBishopsLabel') }}</p>
+        </section>
+    @endif
 
     {{-- Invitation --}}
     <section aria-labelledby="visit-heading" class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">

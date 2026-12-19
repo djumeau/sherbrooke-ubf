@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Carbon;
+
 // The expected text is read from the language files, so wording changes there don't break these tests;
 // what they check is that each page shows its own language's text.
 test('the homepage shows its sections in the page language', function (string $segment, string $locale) {
@@ -36,7 +38,7 @@ test('the homepage highlights Discipleship in the values line', function (string
 
     $response->assertOk()->assertSee("<mark class=\"highlighter bg-transparent text-[inherit]\">{$word}</mark>", false);
 })->with([
-    'French, short on phones' => ['fr', '<span class="sm:hidden">Formation</span><span class="hidden sm:inline">Formation des disciples</span>'],
+    'French, short on phones' => ['fr', '<span class="sm:hidden">La formation</span><span class="hidden sm:inline">La formation des disciples</span>'],
     'English' => ['en', 'Discipleship'],
 ]);
 
@@ -101,6 +103,8 @@ test('the Sunday worship card gives the worship hours, venue and address in the 
 ]);
 
 test('the Sunday worship card gives only the start time when no end time is set', function () {
+    $this->travelTo(Carbon::parse('2027-01-10', 'America/Toronto'));
+
     config([
         'ministry.sunday_worship_time' => '09:00',
         'ministry.sunday_worship_end_time' => null,
@@ -111,4 +115,26 @@ test('the Sunday worship card gives only the start time when no end time is set'
     $response->assertOk()
         ->assertSee('9:00 AM')
         ->assertDontSee('9:00 AM to');
+});
+
+test('the homepage lists the Christmas events in the page language until Christmas Sunday has passed in Sherbrooke', function (string $segment, array $texts) {
+    $this->travelTo(Carbon::parse('2026-12-20 23:30', 'America/Toronto'));
+
+    $response = $this->get("/{$segment}");
+
+    $response->assertOk()->assertSeeInOrder($texts);
+})->with([
+    'French' => ['fr', ['Événements', 'images/nativity.webp', 'Il vous est né un Sauveur.', 'Luc 2.11', 'Adoration de Noël', 'Dimanche 20 décembre 2026', '9h00 à 12h00', 'Souper de Noël', '17h00 à 20h00', 'Chez David et Connie', 'Transport offert depuis l’Université Bishop’s']],
+    'English' => ['en', ['Events', 'images/nativity.webp', 'A Savior has been born to you.', 'Luke 2:11', 'Christmas worship service', 'Sunday, December 20, 2026', '9:00 AM to 12:00 PM', 'Christmas dinner', '5:00 PM to 8:00 PM', 'At David and Connie’s home', 'Rides from Bishop’s University']],
+]);
+
+test('the homepage drops the events section once the last event day has passed in Sherbrooke', function () {
+    $this->travelTo(Carbon::parse('2026-12-21 00:30', 'America/Toronto'));
+
+    $response = $this->get('/en');
+
+    $response->assertOk()
+        ->assertDontSee('data-events', false)
+        ->assertDontSee('Christmas dinner')
+        ->assertDontSee('nativity.webp', false);
 });

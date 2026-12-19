@@ -1,4 +1,4 @@
-# Feature 01 — Design System
+****# Feature 01 — Design System
 
 > **Status:** Draft — owner assets and decisions required (see §12)
 > **Feature type:** Visual foundation

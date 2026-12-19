@@ -48,32 +48,28 @@ test('public pages ignore the dark mode setting while account pages follow it', 
     $this->get('/en/login')->assertOk()->assertSee('flux.appearance', false);
 });
 
-test('the footer shows the Sunday worship times, venue and address in the page language', function (string $segment, array $texts) {
-    config([
-        'ministry.sunday_worship_time' => '09:00',
-        'ministry.sunday_worship_end_time' => '11:30',
-        'ministry.sunday_worship_venue' => 'Caffucino',
-        'ministry.sunday_worship_street_address' => '1700 Rue King Ouest',
-        'ministry.sunday_worship_postal_code' => 'J1J 2C9',
-    ]);
+test('the footer lists the same page links as the header, in the page language', function (string $segment, string $navigationName, array $links) {
+    $response = $this->get("/{$segment}/contact");
 
-    $response = $this->get("/{$segment}");
+    $response->assertOk()->assertSee("<nav aria-label=\"{$navigationName}\">", false);
 
-    $response->assertOk()->assertSeeInOrder($texts);
+    $footer = str($response->getContent())->after('<footer')->toString();
+    foreach ($links as $path => $label) {
+        expect($footer)->toContain('href="'.url($path).'"')->toContain(">{$label}</a>");
+    }
+    expect($footer)->toMatch('#href="'.preg_quote(url("/{$segment}/contact"), '#').'"\s+aria-current="page"#');
 })->with([
-    'French' => ['fr', ['Adoration du dimanche', 'Chaque dimanche, de 9h00 à 11h30', 'Caffucino', '1700 Rue King Ouest, Sherbrooke (Québec) J1J 2C9']],
-    'English' => ['en', ['Sunday worship', 'Every Sunday, 9:00 AM to 11:30 AM', 'Caffucino', '1700 Rue King Ouest, Sherbrooke, QC J1J 2C9']],
+    'French' => ['fr', 'Navigation du pied de page', ['/fr' => 'Accueil', '/fr/contact' => 'Contactez-nous']],
+    'English' => ['en', 'Footer navigation', ['/en' => 'Home', '/en/contact' => 'Contact']],
 ]);
 
-test('the footer shows only the Sunday worship start time when no end time is set', function () {
-    config([
-        'ministry.sunday_worship_time' => '09:00',
-        'ministry.sunday_worship_end_time' => null,
-    ]);
+test('the footer leaves the Sunday worship details to the homepage and contact page', function () {
+    config(['ministry.sunday_worship_venue' => 'Caffucino']);
 
-    $response = $this->get('/en');
+    $footer = str($this->get('/en/contact')->assertOk()->getContent())->after('<footer')->toString();
 
-    $response->assertOk()->assertSee('Every Sunday at 9:00 AM');
+    expect($footer)->not->toContain('data-worship-time')
+        ->not->toContain('Caffucino');
 });
 
 test('the footer shows the social links that are set', function () {
@@ -90,23 +86,28 @@ test('the footer shows the social links that are set', function () {
         ->assertDontSee('WhatsApp');
 });
 
-test('the footer hides the worship details and social links until they are set', function () {
+test('the footer hides the social links until they are set', function () {
     config([
-        'ministry.sunday_worship_time' => null,
-        'ministry.sunday_worship_venue' => null,
-        'ministry.sunday_worship_street_address' => null,
         'ministry.instagram_url' => null,
         'ministry.whatsapp_url' => null,
     ]);
 
     $response = $this->get('/en');
 
-    $response->assertOk()
-        ->assertDontSee('data-worship-time', false)
-        ->assertDontSee('data-worship-venue', false)
-        ->assertDontSee('<h2 class="font-semibold text-ink">Sunday worship</h2>', false)
-        ->assertDontSee('Follow us');
+    $response->assertOk()->assertDontSee('Follow us');
 });
+
+test('the footer shows visitors a cog that leads to the sign-in page, named in the page language', function (string $segment, string $label) {
+    $response = $this->get("/{$segment}");
+
+    $response->assertOk()
+        ->assertSee('href="'.url("/{$segment}/login").'" class="inline-flex size-10', false)
+        ->assertSee("title=\"{$label}\"", false)
+        ->assertSee("<span class=\"sr-only\">{$label}</span>", false);
+})->with([
+    'French' => ['fr', 'Se connecter'],
+    'English' => ['en', 'Log in'],
+]);
 
 test('the footer links signed-in members to their dashboard', function () {
     $this->actingAs(User::factory()->create());

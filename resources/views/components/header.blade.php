@@ -1,14 +1,13 @@
 {{--
     Public header: logo, main navigation and language switch. On phones the navigation folds into a menu button
     (a <details> element, so it works without JavaScript); the language switch stays visible.
-    The navigation is a placeholder until the site map is decided (docs/features/01-design-system.md, §3).
+    The navigation is a placeholder until the site map is decided (docs/features/01-design-system.md, §3); its
+    pages come from App\Support\Navigation, which the footer also uses.
 --}}
 @php
     /** @var list<array{label: string, url: string, current: bool}> $navigationItems */
-    $navigationItems = [
-        ['label' => __('homeLabel'), 'url' => route('home'), 'current' => request()->routeIs('home')],
-        ['label' => __('contactLabel'), 'url' => route('contact'), 'current' => request()->routeIs('contact')],
-    ];
+    $navigationItems = \App\Support\Navigation::items();
+
     $linkClasses = 'rounded-sm underline-offset-4 hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[current=page]:underline aria-[current=page]:decoration-brick aria-[current=page]:decoration-2';
 @endphp
 <header class="relative border-b border-line">
