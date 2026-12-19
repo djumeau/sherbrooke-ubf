@@ -37,6 +37,9 @@ return Application::configure(basePath: dirname(__DIR__))
                 'Unable to verify passkey. Please try again.' => 'unableVerifyPasskey',
                 'Passkey registration session expired. Please try again.' => 'passkeyRegistrationExpired',
                 'Passkey verification session expired. Please try again.' => 'passkeyVerificationExpired',
+                'Passkey not recognized. It may have been removed from your account.' => 'passkeyNotRecognized',
+                'Unable to register this passkey.' => 'unableRegisterThisPasskey',
+                'Unable to sign in with this account.' => 'unableSignInAccount',
             ];
 
             $key = $keys[$exception->errors()['credential'][0] ?? ''] ?? null;

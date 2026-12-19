@@ -183,10 +183,13 @@ test('passkey errors are reported in the page language', function (string $packa
     $response = app(ExceptionHandler::class)->render($request, $exceptionClass::withMessages(['credential' => __($packageMessage)]));
 
     expect($response->getStatusCode())->toBe(422)
-        ->and($response->getData(true)['errors']['credential'][0])->toBe(__($key, locale: 'fr_CA'));
+        ->and(json_decode($response->getContent(), true)['errors']['credential'][0])->toBe(__($key, locale: 'fr_CA'));
 })->with([
     'registration failed' => ['Actions/StorePasskey.php', 'Unable to register passkey. Please try again.', 'unableRegisterPasskey', InvalidPasskeyException::class],
     'verification failed' => ['Actions/VerifyPasskey.php', 'Unable to verify passkey. Please try again.', 'unableVerifyPasskey', InvalidPasskeyException::class],
     'registration session expired' => ['Http/Requests/PasskeyRegistrationRequest.php', 'Passkey registration session expired. Please try again.', 'passkeyRegistrationExpired', ValidationException::class],
     'verification session expired' => ['Http/Requests/PasskeyVerificationRequest.php', 'Passkey verification session expired. Please try again.', 'passkeyVerificationExpired', ValidationException::class],
+    'passkey not recognized' => ['Actions/VerifyPasskey.php', 'Passkey not recognized. It may have been removed from your account.', 'passkeyNotRecognized', InvalidPasskeyException::class],
+    'passkey already registered' => ['Actions/StorePasskey.php', 'Unable to register this passkey.', 'unableRegisterThisPasskey', InvalidPasskeyException::class],
+    'account cannot sign in' => ['Http/Controllers/PasskeyLoginController.php', 'Unable to sign in with this account.', 'unableSignInAccount', InvalidPasskeyException::class],
 ]);

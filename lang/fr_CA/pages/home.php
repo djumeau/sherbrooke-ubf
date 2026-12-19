@@ -24,7 +24,7 @@ return [
     'followUsOnInstagramLabel' => 'Suivez-nous sur Instagram',
     'growthDescription' => 'Nous nous aidons les uns les autres à grandir comme disciples de Jésus.',
     'growthLabel' => 'Croissance',
-    'inMembersHomeLabel' => 'Chez un membre',
+    'inMembersHomeLabel' => 'Chez David et Connie',
     'invitationWithTimeLabel' => 'Tout le monde est le bienvenu. Joignez-vous à nous pour l’adoration du dimanche à :time.',
     'ministryIntroductionLabel' => 'La Communion biblique universitaire (CBU) est un ministère chrétien international. À Sherbrooke, nous étudions la Bible, nous adorons Dieu ensemble et nous nous aidons les uns les autres à grandir comme disciples de Jésus.',
     'sundayWorshipLabel' => 'Adoration du dimanche',

@@ -24,7 +24,7 @@ return [
     'followUsOnInstagramLabel' => 'Follow us on Instagram',
     'growthDescription' => 'We help one another grow as disciples of Jesus.',
     'growthLabel' => 'Growth',
-    'inMembersHomeLabel' => 'In a member’s home',
+    'inMembersHomeLabel' => 'At David and Connie’s home',
     'invitationWithTimeLabel' => 'Everyone is welcome. Join us for Sunday worship at :time.',
     'ministryIntroductionLabel' => 'University Bible Fellowship (UBF) is an international Christian ministry in Sherbrooke, Quebec. We study the Bible together, worship together and help one another grow as disciples of Jesus.',
     'sundayWorshipLabel' => 'Sunday worship',
