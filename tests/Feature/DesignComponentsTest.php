@@ -135,11 +135,11 @@ test('the illustration band offers three widths and alt text in the page languag
     app()->setLocale($locale);
 
     $this->blade('<x-ui.illustration-band loading="eager" />')
-        ->assertSee('sherbrooke-illustration-800.webp 800w', false)
-        ->assertSee('sherbrooke-illustration-2089.webp 2089w', false)
+        ->assertSee('sherbrooke-illustration-christmas-800.webp 800w', false)
+        ->assertSee('sherbrooke-illustration-christmas-1774.webp 1774w', false)
         ->assertSee('loading="eager"', false)
         ->assertSee("alt=\"{$alt}\"", false);
 })->with([
-    'French' => ['fr_CA', 'Aquarelle de Sherbrooke : une rivière, un pont, une église et des arbres d’automne'],
-    'English' => ['en_CA', 'Watercolour of Sherbrooke: a river, a bridge, a church and autumn trees'],
+    'French' => ['fr_CA', 'Aquarelle de Sherbrooke en hiver : une rivière, un pont illuminé pour Noël, une église et un sapin décoré dans la neige'],
+    'English' => ['en_CA', 'Watercolour of Sherbrooke in winter: a river, a bridge with Christmas lights, a church and a decorated Christmas tree in the snow'],
 ]);
