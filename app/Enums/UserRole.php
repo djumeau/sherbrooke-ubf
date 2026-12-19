@@ -19,10 +19,10 @@ enum UserRole: string
     public function label(): string
     {
         return match ($this) {
-            self::Guest => __('guest'),
-            self::Member => __('member'),
-            self::Leader => __('leader'),
-            self::Admin => __('admin'),
+            self::Guest => __('guestLabel'),
+            self::Member => __('memberLabel'),
+            self::Leader => __('leaderLabel'),
+            self::Admin => __('adminLabel'),
         };
     }
 }

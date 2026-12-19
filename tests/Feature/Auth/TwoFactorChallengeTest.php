@@ -41,8 +41,8 @@ test('a wrong code on the two factor challenge is reported in the page language'
         ->assertRedirect("/{$segment}/two-factor-challenge")
         ->assertSessionHasErrors([$field => __($messageKey, locale: $locale)]);
 })->with([
-    'French, authentication code' => ['fr', 'fr_CA', 'code', 'authenticationCodeInvalid'],
-    'English, authentication code' => ['en', 'en_CA', 'code', 'authenticationCodeInvalid'],
-    'French, recovery code' => ['fr', 'fr_CA', 'recovery_code', 'recoveryCodeInvalid'],
-    'English, recovery code' => ['en', 'en_CA', 'recovery_code', 'recoveryCodeInvalid'],
+    'French, authentication code' => ['fr', 'fr_CA', 'code', 'authenticationCodeInvalidLabel'],
+    'English, authentication code' => ['en', 'en_CA', 'code', 'authenticationCodeInvalidLabel'],
+    'French, recovery code' => ['fr', 'fr_CA', 'recovery_code', 'recoveryCodeInvalidLabel'],
+    'English, recovery code' => ['en', 'en_CA', 'recovery_code', 'recoveryCodeInvalidLabel'],
 ]);

@@ -90,14 +90,14 @@ new #[Title('pages/settings/profile.titleLabel')] class extends Component {
 
     <flux:heading level="2" class="sr-only">{{ __('pages/settings/profile.titleLabel') }}</flux:heading>
 
-    <x-pages::settings.layout :heading="__('profile')" :subheading="__('pages/settings/profile.descriptionLabel')">
+    <x-pages::settings.layout :heading="__('profileLabel')" :subheading="__('pages/settings/profile.descriptionLabel')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
             {{-- The badge shows the account's role; it is not editable here. Flux hides badges from screen readers, so the role is repeated for them. --}}
-            <flux:input wire:model="name" :label="__('name')" :badge="Auth::user()->role->label()" type="text" required autofocus autocomplete="name" />
+            <flux:input wire:model="name" :label="__('nameLabel')" :badge="Auth::user()->role->label()" type="text" required autofocus autocomplete="name" />
             <p class="sr-only">{{ __('pages/settings/profile.roleLabel', ['role' => Auth::user()->role->label()]) }}</p>
 
             <div>
-                <flux:input wire:model="email" :label="__('email')" type="email" required autocomplete="email" />
+                <flux:input wire:model="email" :label="__('emailLabel')" type="email" required autocomplete="email" />
 
                 {{-- @chisel-email-verification --}}
                 @if ($this->hasUnverifiedEmail)
@@ -123,7 +123,7 @@ new #[Title('pages/settings/profile.titleLabel')] class extends Component {
             <div class="flex items-center gap-4">
                 <div class="flex items-center justify-end">
                     <flux:button variant="primary" type="submit" class="w-full" data-test="update-profile-button">
-                        {{ __('save') }}
+                        {{ __('saveLabel') }}
                     </flux:button>
                 </div>
 

@@ -22,8 +22,8 @@ class FailedTwoFactorLoginResponse implements FailedTwoFactorLoginResponseContra
     public function toResponse($request): RedirectResponse
     {
         [$field, $message] = $request->filled('recovery_code')
-            ? ['recovery_code', __('recoveryCodeInvalid')]
-            : ['code', __('authenticationCodeInvalid')];
+            ? ['recovery_code', __('recoveryCodeInvalidLabel')]
+            : ['code', __('authenticationCodeInvalidLabel')];
 
         if ($request->wantsJson()) {
             throw ValidationException::withMessages([

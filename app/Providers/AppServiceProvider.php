@@ -85,13 +85,13 @@ class AppServiceProvider extends ServiceProvider
             ], false));
 
             return (new MailMessage)
-                ->subject(__('resetEmailSubject'))
-                ->line(__('resetRequestReceived'))
-                ->action(__('resetPasswordButton'), $resetUrl)
-                ->line(__('resetLinkExpiry', [
+                ->subject(__('resetEmailSubjectLabel'))
+                ->line(__('resetRequestReceivedLabel'))
+                ->action(__('resetPasswordButtonLabel'), $resetUrl)
+                ->line(__('resetLinkExpiryLabel', [
                     'count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire'),
                 ]))
-                ->line(__('noResetRequested'));
+                ->line(__('noResetRequestedLabel'));
         });
     }
 
@@ -102,10 +102,10 @@ class AppServiceProvider extends ServiceProvider
     protected function configureVerificationEmail(): void
     {
         VerifyEmail::toMailUsing(fn (object $notifiable, string $verificationUrl): MailMessage => (new MailMessage)
-            ->subject(__('verifyEmailSubject'))
-            ->line(__('verifyEmailInstructions'))
-            ->action(__('verifyEmailButton'), $verificationUrl)
-            ->line(__('noActionRequired')));
+            ->subject(__('verifyEmailSubjectLabel'))
+            ->line(__('verifyEmailInstructionsLabel'))
+            ->action(__('verifyEmailButtonLabel'), $verificationUrl)
+            ->line(__('noActionRequiredLabel')));
     }
 
     /**

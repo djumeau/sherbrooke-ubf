@@ -19,17 +19,17 @@
                 <x-brand-logo :decorative="true" class="h-8" />
                 <span class="text-xl font-semibold tracking-wide">Sherbrooke</span>
             </a>
-            <p>{{ __('cityAndProvince') }}</p>
+            <p>{{ __('cityAndProvinceLabel') }}</p>
             @if (filled($worshipTime))
                 <p data-worship-time>
-                    {{ __('sundayWorshipTime', ['time' => \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->isoFormat(__('timeFormat'))]) }}
+                    {{ __('sundayWorshipTimeLabel', ['time' => \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->isoFormat(__('timeFormat'))]) }}
                 </p>
             @endif
         </div>
 
         @if ($socialLinks !== [])
             <div class="flex flex-col gap-2">
-                <h2 class="font-semibold text-ink">{{ __('followUs') }}</h2>
+                <h2 class="font-semibold text-ink">{{ __('followUsLabel') }}</h2>
                 <ul class="flex flex-col gap-2">
                     @foreach ($socialLinks as $link)
                         <li>
@@ -47,12 +47,12 @@
         <div class="flex items-center gap-3 self-start md:col-start-3 md:justify-self-end">
             <x-language-switch compact class="text-ink" />
             @auth
-                <a href="{{ route('dashboard') }}" class="inline-flex size-10 items-center justify-center {{ $linkClasses }}" title="{{ __('dashboard') }}">
+                <a href="{{ route('dashboard') }}" class="inline-flex size-10 items-center justify-center {{ $linkClasses }}" title="{{ __('dashboardLabel') }}">
                     <i class="fa-solid fa-gear text-lg" aria-hidden="true"></i>
-                    <span class="sr-only">{{ __('dashboard') }}</span>
+                    <span class="sr-only">{{ __('dashboardLabel') }}</span>
                 </a>
             @else
-                <a href="{{ route('login') }}" class="{{ $linkClasses }}">{{ __('logIn') }}</a>
+                <a href="{{ route('login') }}" class="{{ $linkClasses }}">{{ __('logInLabel') }}</a>
             @endauth
         </div>
     </div>

@@ -35,11 +35,11 @@ new class extends Component {
             </flux:subheading>
         </div>
 
-        <flux:input wire:model="password" :label="__('password')" type="password" viewable />
+        <flux:input wire:model="password" :label="__('passwordLabel')" type="password" viewable />
 
         <div class="flex justify-end space-x-2 rtl:space-x-reverse">
             <flux:modal.close>
-                <flux:button variant="filled">{{ __('cancel') }}</flux:button>
+                <flux:button variant="filled">{{ __('cancelLabel') }}</flux:button>
             </flux:modal.close>
 
             <flux:button variant="danger" type="submit" data-test="confirm-delete-user-button">

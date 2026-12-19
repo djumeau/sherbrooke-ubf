@@ -1,4 +1,4 @@
-<x-layouts::auth :title="__('twoFactorAuthentication')">
+<x-layouts::auth :title="__('twoFactorAuthenticationLabel')">
     <div class="flex flex-col gap-6">
         <div
             class="relative w-full h-auto"
@@ -84,7 +84,7 @@
                         type="submit"
                         class="w-full"
                     >
-                        {{ __('continue') }}
+                        {{ __('continueLabel') }}
                     </flux:button>
                 </div>
 

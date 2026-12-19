@@ -6,16 +6,16 @@
         </flux:sidebar.header>
 
         <flux:sidebar.nav>
-            <flux:sidebar.group :heading="__('members')" class="grid">
+            <flux:sidebar.group :heading="__('membersLabel')" class="grid">
                 <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                    {{ __('dashboard') }}
+                    {{ __('dashboardLabel') }}
                 </flux:sidebar.item>
             </flux:sidebar.group>
 
             @can('use-maintenance-routes')
-                <flux:sidebar.group :heading="__('admin')" class="grid">
+                <flux:sidebar.group :heading="__('adminLabel')" class="grid">
                     <flux:sidebar.item icon="wrench-screwdriver" :href="route('maintenance')" :current="request()->routeIs('maintenance')" wire:navigate>
-                        {{ __('maintenance') }}
+                        {{ __('maintenanceLabel') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
             @endcan
@@ -61,7 +61,7 @@
 
                 <flux:menu.radio.group>
                     <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
-                        {{ __('settings') }}
+                        {{ __('settingsLabel') }}
                     </flux:menu.item>
                 </flux:menu.radio.group>
 
@@ -76,7 +76,7 @@
                         class="w-full cursor-pointer"
                         data-test="logout-button"
                     >
-                        {{ __('logOut') }}
+                        {{ __('logOutLabel') }}
                     </flux:menu.item>
                 </form>
             </flux:menu>

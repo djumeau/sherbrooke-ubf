@@ -74,7 +74,7 @@
         </x-ui.feature-columns>
 
         <div class="mt-10 text-center">
-            <x-ui.button href="#what-we-do" arrow>{{ __('seeWhatWeDo') }}</x-ui.button>
+            <x-ui.button href="#what-we-do" arrow>{{ __('seeWhatWeDoLabel') }}</x-ui.button>
         </div>
     </section>
 

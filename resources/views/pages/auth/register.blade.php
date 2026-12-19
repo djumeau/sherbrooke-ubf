@@ -10,7 +10,7 @@
             <!-- Name -->
             <flux:input
                 name="name"
-                :label="__('name')"
+                :label="__('nameLabel')"
                 :value="old('name')"
                 type="text"
                 required
@@ -22,7 +22,7 @@
             <!-- Email Address -->
             <flux:input
                 name="email"
-                :label="__('emailAddress')"
+                :label="__('emailAddressLabel')"
                 :value="old('email')"
                 type="email"
                 required
@@ -33,11 +33,11 @@
             <!-- Password -->
             <flux:input
                 name="password"
-                :label="__('password')"
+                :label="__('passwordLabel')"
                 type="password"
                 required
                 autocomplete="new-password"
-                :placeholder="__('password')"
+                :placeholder="__('passwordLabel')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
@@ -45,11 +45,11 @@
             <!-- Confirm Password -->
             <flux:input
                 name="password_confirmation"
-                :label="__('confirmPassword')"
+                :label="__('confirmPasswordLabel')"
                 type="password"
                 required
                 autocomplete="new-password"
-                :placeholder="__('confirmPassword')"
+                :placeholder="__('confirmPasswordLabel')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
@@ -63,7 +63,7 @@
 
         <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
             <span>{{ __('pages/auth/register.alreadyHaveAccountLabel') }}</span>
-            <flux:link :href="route('login')" wire:navigate>{{ __('logIn') }}</flux:link>
+            <flux:link :href="route('login')" wire:navigate>{{ __('logInLabel') }}</flux:link>
         </div>
     </div>
 </x-layouts::auth>

@@ -17,7 +17,7 @@
         height="753"
         loading="{{ $loading }}"
         decoding="async"
-        alt="{{ __('sherbrookeIllustrationAlt') }}"
+        alt="{{ __('sherbrookeIllustrationAltLabel') }}"
         class="mx-auto h-auto w-full max-w-[2089px]"
     >
 </figure>

@@ -4,9 +4,9 @@
 # {{ $greeting }}
 @else
 @if ($level === 'error')
-# @lang('emailErrorGreeting')
+# @lang('emailErrorGreetingLabel')
 @else
-# @lang('emailGreeting')
+# @lang('emailGreetingLabel')
 @endif
 @endif
 
@@ -39,7 +39,7 @@
 @if (! empty($salutation))
 {{ $salutation }}
 @else
-@lang('emailSignOff')<br>
+@lang('emailSignOffLabel')<br>
 {{ __('siteTitle') }}
 @endif
 
@@ -47,7 +47,7 @@
 @isset($actionText)
 <x-slot:subcopy>
 @lang(
-    'emailButtonHelp',
+    'emailButtonHelpLabel',
     [
         'actionText' => $actionText,
     ]

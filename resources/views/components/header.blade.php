@@ -6,7 +6,7 @@
 @php
     /** @var list<array{label: string, url: string, current: bool}> $navigationItems */
     $navigationItems = [
-        ['label' => __('home'), 'url' => route('home'), 'current' => request()->routeIs('home')],
+        ['label' => __('homeLabel'), 'url' => route('home'), 'current' => request()->routeIs('home')],
     ];
     $linkClasses = 'rounded-sm underline-offset-4 hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[current=page]:underline aria-[current=page]:decoration-brick aria-[current=page]:decoration-2';
 @endphp
@@ -20,7 +20,7 @@
         </a>
 
         <div class="flex shrink-0 items-center gap-2 sm:gap-6">
-            <nav aria-label="{{ __('mainNavigation') }}" class="hidden md:block">
+            <nav aria-label="{{ __('mainNavigationLabel') }}" class="hidden md:block">
                 <ul class="flex items-center gap-6 text-lg">
                     @foreach ($navigationItems as $item)
                         <li>
@@ -38,9 +38,9 @@
                 <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-md border border-current text-base leading-none hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
                     <span class="group-open:hidden" aria-hidden="true"><i class="fa-solid fa-bars"></i></span>
                     <span class="hidden group-open:inline" aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
-                    <span class="sr-only">{{ __('menu') }}</span>
+                    <span class="sr-only">{{ __('menuLabel') }}</span>
                 </summary>
-                <nav aria-label="{{ __('mainNavigation') }}" class="absolute inset-x-0 z-40 mt-4 border-y border-line bg-surface shadow-paper">
+                <nav aria-label="{{ __('mainNavigationLabel') }}" class="absolute inset-x-0 z-40 mt-4 border-y border-line bg-surface shadow-paper">
                     <ul class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-lg sm:px-6">
                         @foreach ($navigationItems as $item)
                             <li>

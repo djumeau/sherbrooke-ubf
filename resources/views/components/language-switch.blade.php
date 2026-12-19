@@ -1,4 +1,4 @@
-<nav {{ $attributes }} aria-label="{{ __('language') }}">
+<nav {{ $attributes }} aria-label="{{ __('languageLabel') }}">
     @foreach ($links as $link)
         @if ($compact)
             {{-- The two letters are what sighted visitors see; screen readers get the language's full name. --}}

@@ -21,7 +21,7 @@ class FailedPasswordConfirmationResponse implements FailedPasswordConfirmationRe
      */
     public function toResponse($request): RedirectResponse
     {
-        $message = __('passwordIncorrect');
+        $message = __('passwordIncorrectLabel');
 
         if ($request->wantsJson()) {
             throw ValidationException::withMessages([

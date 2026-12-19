@@ -11,7 +11,7 @@
         </x-ui.prose>
 
         <div class="mt-8">
-            <x-ui.button :href="route('home').'#what-we-do'" variant="secondary">{{ __('seeWhatWeDo') }}</x-ui.button>
+            <x-ui.button :href="route('home').'#what-we-do'" variant="secondary">{{ __('seeWhatWeDoLabel') }}</x-ui.button>
         </div>
     </div>
 </x-layouts::public>

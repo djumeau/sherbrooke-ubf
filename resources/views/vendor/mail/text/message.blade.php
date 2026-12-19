@@ -21,7 +21,7 @@
     {{-- Footer --}}
     <x-slot:footer>
         <x-mail::footer>
-            © {{ date('Y') }} {{ __('siteTitle') }}. @lang('allRightsReserved')
+            © {{ date('Y') }} {{ __('siteTitle') }}. @lang('allRightsReservedLabel')
         </x-mail::footer>
     </x-slot:footer>
 </x-mail::layout>

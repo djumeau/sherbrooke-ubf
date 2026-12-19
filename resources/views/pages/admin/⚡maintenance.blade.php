@@ -10,7 +10,7 @@ use Livewire\Component;
  * Actions are Livewire requests (POST with CSRF), so a link alone cannot trigger them.
  * See docs/DEPLOYMENT.md.
  */
-new #[Title('maintenance')] class extends Component {
+new #[Title('maintenanceLabel')] class extends Component {
     /**
      * Output of the last action, shown under the buttons.
      */
@@ -86,7 +86,7 @@ new #[Title('maintenance')] class extends Component {
 
 <section class="flex w-full flex-col gap-8">
     <div>
-        <flux:heading size="xl" level="1">{{ __('maintenance') }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('maintenanceLabel') }}</flux:heading>
         <flux:subheading>{{ __('pages/admin/maintenance.descriptionLabel') }}</flux:subheading>
     </div>
 

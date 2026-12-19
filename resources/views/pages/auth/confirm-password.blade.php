@@ -1,7 +1,7 @@
-<x-layouts::auth :title="__('confirmPassword')">
+<x-layouts::auth :title="__('confirmPasswordLabel')">
     <div class="flex flex-col gap-6">
         <x-auth-header
-            :title="__('confirmPassword')"
+            :title="__('confirmPasswordLabel')"
             :description="__('pages/auth/confirm-password.descriptionLabel')"
         />
 
@@ -20,16 +20,16 @@
 
             <flux:input
                 name="password"
-                :label="__('password')"
+                :label="__('passwordLabel')"
                 type="password"
                 required
                 autocomplete="current-password"
-                :placeholder="__('password')"
+                :placeholder="__('passwordLabel')"
                 viewable
             />
 
             <flux:button variant="primary" type="submit" class="w-full" data-test="confirm-password-button">
-                {{ __('confirm') }}
+                {{ __('confirmLabel') }}
             </flux:button>
         </form>
     </div>

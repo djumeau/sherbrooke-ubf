@@ -12,7 +12,7 @@ new #[Title('pages/settings/appearance.titleLabel')] class extends Component {
 
     <flux:heading level="2" class="sr-only">{{ __('pages/settings/appearance.titleLabel') }}</flux:heading>
 
-    <x-pages::settings.layout :heading="__('appearance')" :subheading="__('pages/settings/appearance.descriptionLabel')">
+    <x-pages::settings.layout :heading="__('appearanceLabel')" :subheading="__('pages/settings/appearance.descriptionLabel')">
         <flux:radio.group x-data variant="segmented" x-model="$flux.appearance">
             <flux:radio value="light" icon="sun">{{ __('pages/settings/appearance.lightLabel') }}</flux:radio>
             <flux:radio value="dark" icon="moon">{{ __('pages/settings/appearance.darkLabel') }}</flux:radio>

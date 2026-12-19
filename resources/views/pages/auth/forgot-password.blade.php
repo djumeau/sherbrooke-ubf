@@ -11,7 +11,7 @@
             <!-- Email Address -->
             <flux:input
                 name="email"
-                :label="__('emailAddress')"
+                :label="__('emailAddressLabel')"
                 type="email"
                 required
                 autofocus

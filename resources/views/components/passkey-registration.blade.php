@@ -66,7 +66,7 @@
     }"
 >
     <template x-if="!supported">
-        <flux:text>{{ __('passkeysUnsupported') }}</flux:text>
+        <flux:text>{{ __('passkeysUnsupportedLabel') }}</flux:text>
     </template>
 
     <template x-if="supported && !showForm">
@@ -76,7 +76,7 @@
                 icon="plus"
                 x-on:click="showForm = true"
             >
-                {{ __('addPasskey') }}
+                {{ __('addPasskeyLabel') }}
             </flux:button>
         </div>
     </template>
@@ -84,14 +84,14 @@
     <template x-if="supported && showForm">
         <div class="space-y-4 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 p-4">
             <flux:input
-                label="{{ __('passkeyName') }}"
+                label="{{ __('passkeyNameLabel') }}"
                 x-model="name"
-                placeholder="{{ __('passkeyNameExample') }}"
+                placeholder="{{ __('passkeyNameExampleLabel') }}"
                 x-on:keydown.enter.prevent="register()"
                 x-ref="passkeyNameInput"
                 x-init="$nextTick(() => $refs.passkeyNameInput?.focus())"
             />
-            <flux:text class="!mt-1">{{ __('passkeyNameHint') }}</flux:text>
+            <flux:text class="!mt-1">{{ __('passkeyNameHintLabel') }}</flux:text>
 
             <p x-show="error" x-text="error" x-cloak class="text-sm text-red-600 dark:text-red-400"></p>
 
@@ -101,14 +101,14 @@
                     x-on:click="register()"
                     x-bind:disabled="loading || !name.trim()"
                 >
-                    <span x-show="!loading">{{ __('registerPasskey') }}</span>
-                    <span x-show="loading" x-cloak>{{ __('registering') }}</span>
+                    <span x-show="!loading">{{ __('registerPasskeyLabel') }}</span>
+                    <span x-show="loading" x-cloak>{{ __('registeringLabel') }}</span>
                 </flux:button>
                 <flux:button
                     variant="ghost"
                     x-on:click="cancel()"
                 >
-                    {{ __('cancel') }}
+                    {{ __('cancelLabel') }}
                 </flux:button>
             </div>
         </div>

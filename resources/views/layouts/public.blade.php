@@ -16,7 +16,7 @@
         href="#main-content"
         class="sr-only rounded-sm bg-ink px-4 py-2 text-surface focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
     >
-        {{ __('skipToMainContent') }}
+        {{ __('skipToMainContentLabel') }}
     </a>
 
     <x-header />

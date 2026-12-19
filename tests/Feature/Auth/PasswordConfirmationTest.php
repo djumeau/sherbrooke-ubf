@@ -18,9 +18,9 @@ test('a wrong password on the confirm password page is reported in the page lang
         ->post("/{$segment}/user/confirm-password", ['password' => 'not-the-password']);
 
     $response->assertRedirect("/{$segment}/user/confirm-password")
-        ->assertSessionHasErrors(['password' => __('passwordIncorrect', locale: $locale)]);
+        ->assertSessionHasErrors(['password' => __('passwordIncorrectLabel', locale: $locale)]);
 
-    expect(__('passwordIncorrect', locale: 'fr_CA'))->not->toBe(__('passwordIncorrect', locale: 'en_CA'));
+    expect(__('passwordIncorrectLabel', locale: 'fr_CA'))->not->toBe(__('passwordIncorrectLabel', locale: 'en_CA'));
 })->with([
     'French' => ['fr', 'fr_CA'],
     'English' => ['en', 'en_CA'],

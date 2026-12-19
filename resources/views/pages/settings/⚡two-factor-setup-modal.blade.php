@@ -98,7 +98,7 @@ new class extends Component {
             $confirmTwoFactorAuthentication(auth()->user(), $this->code);
         } catch (ValidationException) {
             // Fortify rejects a wrong code with its own English text; show the site's message instead.
-            throw ValidationException::withMessages(['code' => __('authenticationCodeInvalid')]);
+            throw ValidationException::withMessages(['code' => __('authenticationCodeInvalidLabel')]);
         }
 
         $this->setupComplete = true;
@@ -152,14 +152,14 @@ new class extends Component {
             return [
                 'title' => __('pages/settings/security.verifyAuthenticationCodeLabel'),
                 'description' => __('pages/settings/security.twoFactorCodePromptLabel'),
-                'buttonText' => __('continue'),
+                'buttonText' => __('continueLabel'),
             ];
         }
 
         return [
             'title' => __('pages/settings/security.enableTwoFactorAuthenticationLabel'),
             'description' => __('pages/settings/security.twoFactorSetupInstructionsLabel'),
-            'buttonText' => __('continue'),
+            'buttonText' => __('continueLabel'),
         ];
     }
 }; ?>
@@ -227,7 +227,7 @@ new class extends Component {
                             wire:click="confirmTwoFactor"
                             x-bind:disabled="$wire.code.length < 6"
                         >
-                            {{ __('confirm') }}
+                            {{ __('confirmLabel') }}
                         </flux:button>
                     </div>
                 </div>

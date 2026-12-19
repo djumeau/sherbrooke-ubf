@@ -167,12 +167,12 @@ test('a wrong code when confirming two factor setup is reported in the page lang
     Livewire::test('pages::settings.two-factor-setup-modal', ['requiresConfirmation' => true])
         ->set('code', '000000')
         ->call('confirmTwoFactor')
-        ->assertHasErrors(['code' => __('authenticationCodeInvalid', locale: 'fr_CA')]);
+        ->assertHasErrors(['code' => __('authenticationCodeInvalidLabel', locale: 'fr_CA')]);
 
     expect($user->refresh()->two_factor_confirmed_at)->toBeNull();
 });
 
-// The passkeys package looks these messages up by their English text; bootstrap/app.php swaps them for short keys.
+// The passkeys package looks these messages up by their English text; App\Support\PasskeyMessages swaps them for short keys.
 test('passkey errors are reported in the page language', function (string $packageFile, string $packageMessage, string $key, string $exceptionClass) {
     expect(file_get_contents(base_path("vendor/laravel/passkeys/src/{$packageFile}")))
         ->toContain("__('{$packageMessage}')");
@@ -185,11 +185,12 @@ test('passkey errors are reported in the page language', function (string $packa
     expect($response->getStatusCode())->toBe(422)
         ->and(json_decode($response->getContent(), true)['errors']['credential'][0])->toBe(__($key, locale: 'fr_CA'));
 })->with([
-    'registration failed' => ['Actions/StorePasskey.php', 'Unable to register passkey. Please try again.', 'unableRegisterPasskey', InvalidPasskeyException::class],
-    'verification failed' => ['Actions/VerifyPasskey.php', 'Unable to verify passkey. Please try again.', 'unableVerifyPasskey', InvalidPasskeyException::class],
-    'registration session expired' => ['Http/Requests/PasskeyRegistrationRequest.php', 'Passkey registration session expired. Please try again.', 'passkeyRegistrationExpired', ValidationException::class],
-    'verification session expired' => ['Http/Requests/PasskeyVerificationRequest.php', 'Passkey verification session expired. Please try again.', 'passkeyVerificationExpired', ValidationException::class],
-    'passkey not recognized' => ['Actions/VerifyPasskey.php', 'Passkey not recognized. It may have been removed from your account.', 'passkeyNotRecognized', InvalidPasskeyException::class],
-    'passkey already registered' => ['Actions/StorePasskey.php', 'Unable to register this passkey.', 'unableRegisterThisPasskey', InvalidPasskeyException::class],
-    'account cannot sign in' => ['Http/Controllers/PasskeyLoginController.php', 'Unable to sign in with this account.', 'unableSignInAccount', InvalidPasskeyException::class],
+    'registration failed' => ['Actions/StorePasskey.php', 'Unable to register passkey. Please try again.', 'unableRegisterPasskeyLabel', InvalidPasskeyException::class],
+    'verification failed' => ['Actions/VerifyPasskey.php', 'Unable to verify passkey. Please try again.', 'unableVerifyPasskeyLabel', InvalidPasskeyException::class],
+    'registration session expired' => ['Http/Requests/PasskeyRegistrationRequest.php', 'Passkey registration session expired. Please try again.', 'passkeyRegistrationExpiredLabel', ValidationException::class],
+    'verification session expired' => ['Http/Requests/PasskeyVerificationRequest.php', 'Passkey verification session expired. Please try again.', 'passkeyVerificationExpiredLabel', ValidationException::class],
+    'passkey not recognized' => ['Actions/VerifyPasskey.php', 'Passkey not recognized. It may have been removed from your account.', 'passkeyNotRecognizedLabel', InvalidPasskeyException::class],
+    'passkey already registered' => ['Actions/StorePasskey.php', 'Unable to register this passkey.', 'unableRegisterThisPasskeyLabel', InvalidPasskeyException::class],
+    'account cannot sign in' => ['Http/Controllers/PasskeyLoginController.php', 'Unable to sign in with this account.', 'unableSignInAccountLabel', InvalidPasskeyException::class],
+    'invalid credential format' => ['Http/Requests/PasskeyRegistrationRequest.php', 'Invalid credential format.', 'invalidCredentialFormatLabel', ValidationException::class],
 ]);

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\SetLocale;
+use App\Support\PasskeyMessages;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -30,20 +31,5 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-        // The passkeys package looks up its messages by their English text; swap them for our short keys.
-        $exceptions->map(function (ValidationException $exception): ValidationException {
-            $keys = [
-                'Unable to register passkey. Please try again.' => 'unableRegisterPasskey',
-                'Unable to verify passkey. Please try again.' => 'unableVerifyPasskey',
-                'Passkey registration session expired. Please try again.' => 'passkeyRegistrationExpired',
-                'Passkey verification session expired. Please try again.' => 'passkeyVerificationExpired',
-                'Passkey not recognized. It may have been removed from your account.' => 'passkeyNotRecognized',
-                'Unable to register this passkey.' => 'unableRegisterThisPasskey',
-                'Unable to sign in with this account.' => 'unableSignInAccount',
-            ];
-
-            $key = $keys[$exception->errors()['credential'][0] ?? ''] ?? null;
-
-            return $key === null ? $exception : $exception::withMessages(['credential' => __($key)]);
-        });
+        $exceptions->map(ValidationException::class, PasskeyMessages::translate(...));
     })->create();

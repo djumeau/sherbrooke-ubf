@@ -1,4 +1,4 @@
-<x-layouts::auth :title="__('logIn')">
+<x-layouts::auth :title="__('logInLabel')">
     <div class="flex flex-col gap-6">
         <x-auth-header :title="__('pages/auth/login.headingLabel')" :description="__('pages/auth/login.descriptionLabel')" />
 
@@ -13,7 +13,7 @@
             <!-- Email Address -->
             <flux:input
                 name="email"
-                :label="__('emailAddress')"
+                :label="__('emailAddressLabel')"
                 :value="old('email')"
                 type="email"
                 required
@@ -26,11 +26,11 @@
             <div class="relative">
                 <flux:input
                     name="password"
-                    :label="__('password')"
+                    :label="__('passwordLabel')"
                     type="password"
                     required
                     autocomplete="current-password"
-                    :placeholder="__('password')"
+                    :placeholder="__('passwordLabel')"
                     viewable
                 />
 
@@ -46,7 +46,7 @@
 
             <div class="flex items-center justify-end">
                 <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
-                    {{ __('logIn') }}
+                    {{ __('logInLabel') }}
                 </flux:button>
             </div>
         </form>

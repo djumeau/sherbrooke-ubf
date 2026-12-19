@@ -208,7 +208,7 @@ new #[Title('pages/settings/security.titleLabel')] class extends Component {
             />
             <flux:input
                 wire:model="password_confirmation"
-                :label="__('confirmPassword')"
+                :label="__('confirmPasswordLabel')"
                 type="password"
                 required
                 autocomplete="new-password"
@@ -218,7 +218,7 @@ new #[Title('pages/settings/security.titleLabel')] class extends Component {
 
             <div class="flex items-center gap-4">
                 <flux:button variant="primary" type="submit" data-test="update-password-button">
-                    {{ __('save') }}
+                    {{ __('saveLabel') }}
                 </flux:button>
             </div>
         </form>
@@ -226,7 +226,7 @@ new #[Title('pages/settings/security.titleLabel')] class extends Component {
         {{-- @chisel-2fa --}}
         @if ($canManageTwoFactor)
             <section class="mt-12">
-                <flux:heading>{{ __('twoFactorAuthentication') }}</flux:heading>
+                <flux:heading>{{ __('twoFactorAuthenticationLabel') }}</flux:heading>
                 <flux:subheading>{{ __('pages/settings/security.twoFactorDescription') }}</flux:subheading>
 
                 <div class="flex flex-col w-full mx-auto space-y-6 text-sm" wire:cloak>
@@ -348,7 +348,7 @@ new #[Title('pages/settings/security.titleLabel')] class extends Component {
                     variant="outline"
                     wire:click="closeDeleteModal"
                 >
-                    {{ __('cancel') }}
+                    {{ __('cancelLabel') }}
                 </flux:button>
                 <flux:button
                     variant="danger"

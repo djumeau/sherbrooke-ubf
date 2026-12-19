@@ -14,7 +14,7 @@
             <flux:input
                 name="email"
                 value="{{ request('email') }}"
-                :label="__('email')"
+                :label="__('emailLabel')"
                 type="email"
                 required
                 autocomplete="email"
@@ -23,11 +23,11 @@
             <!-- Password -->
             <flux:input
                 name="password"
-                :label="__('password')"
+                :label="__('passwordLabel')"
                 type="password"
                 required
                 autocomplete="new-password"
-                :placeholder="__('password')"
+                :placeholder="__('passwordLabel')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
@@ -35,11 +35,11 @@
             <!-- Confirm Password -->
             <flux:input
                 name="password_confirmation"
-                :label="__('confirmPassword')"
+                :label="__('confirmPasswordLabel')"
                 type="password"
                 required
                 autocomplete="new-password"
-                :placeholder="__('confirmPassword')"
+                :placeholder="__('confirmPasswordLabel')"
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
                 viewable
             />
