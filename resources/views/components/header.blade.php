@@ -7,6 +7,7 @@
     /** @var list<array{label: string, url: string, current: bool}> $navigationItems */
     $navigationItems = [
         ['label' => __('homeLabel'), 'url' => route('home'), 'current' => request()->routeIs('home')],
+        ['label' => __('contactLabel'), 'url' => route('contact'), 'current' => request()->routeIs('contact')],
     ];
     $linkClasses = 'rounded-sm underline-offset-4 hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-[current=page]:underline aria-[current=page]:decoration-brick aria-[current=page]:decoration-2';
 @endphp

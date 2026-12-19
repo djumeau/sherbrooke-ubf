@@ -21,7 +21,6 @@ return [
     'everyWednesdayLabel' => 'Every Wednesday',
     'fellowshipDescription' => 'We share meals, prayer and life as a church family.',
     'fellowshipLabel' => 'Fellowship',
-    'followUsOnInstagramLabel' => 'Follow us on Instagram',
     'growthDescription' => 'We help one another grow as disciples of Jesus.',
     'growthLabel' => 'Growth',
     'inMembersHomeLabel' => 'At David and Connie’s home',

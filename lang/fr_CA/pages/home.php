@@ -21,7 +21,6 @@ return [
     'everyWednesdayLabel' => 'Chaque mercredi',
     'fellowshipDescription' => 'Nous partageons les repas, la prière et la vie, comme une famille d’Église.',
     'fellowshipLabel' => 'Communion fraternelle',
-    'followUsOnInstagramLabel' => 'Suivez-nous sur Instagram',
     'growthDescription' => 'Nous nous aidons les uns les autres à grandir comme disciples de Jésus.',
     'growthLabel' => 'Croissance',
     'inMembersHomeLabel' => 'Chez David et Connie',

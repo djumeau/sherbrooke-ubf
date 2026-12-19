@@ -19,6 +19,8 @@ Route::prefix('{locale}')->group(function () {
     // Placeholder until the events calendar (Feature 03); see docs/features/02-homepage.md.
     Route::view('calendar', 'pages.calendar.index')->name('calendar');
 
+    Route::view('contact', 'pages.contact.index')->name('contact');
+
     Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('dashboard', 'pages.dashboard.index')->name('dashboard');
     });

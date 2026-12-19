@@ -112,7 +112,7 @@
         </x-ui.prose>
         @if (filled($instagramUrl))
             <div class="mt-8">
-                <x-ui.button variant="secondary" :href="$instagramUrl" icon="fa-brands fa-instagram" rel="noopener">{{ __('pages/home.followUsOnInstagramLabel') }}</x-ui.button>
+                <x-ui.button variant="secondary" :href="$instagramUrl" icon="fa-brands fa-instagram" rel="noopener">{{ __('followUsOnInstagramLabel') }}</x-ui.button>
             </div>
         @endif
     </section>
