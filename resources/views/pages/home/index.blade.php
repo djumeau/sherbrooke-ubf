@@ -41,7 +41,7 @@
 
 <x-layouts::public
     :description="__('pages/home.descriptionLabel')"
-    :image="asset('images/sherbrooke-illustration-christmas-1400.webp')"
+    :image="asset('images/sherbrooke-illustration-winter-1400.webp')"
 >
     {{-- Hero --}}
     <section class="px-4 pt-12 text-center sm:px-6 sm:pt-16">

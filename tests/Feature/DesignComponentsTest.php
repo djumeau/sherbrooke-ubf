@@ -135,8 +135,8 @@ test('the illustration band offers three widths and alt text in the page languag
     app()->setLocale($locale);
 
     $this->blade('<x-ui.illustration-band loading="eager" />')
-        ->assertSee('sherbrooke-illustration-christmas-800.webp 800w', false)
-        ->assertSee('sherbrooke-illustration-christmas-1672.webp 1672w', false)
+        ->assertSee('sherbrooke-illustration-winter-800.webp 800w', false)
+        ->assertSee('sherbrooke-illustration-winter-1672.webp 1672w', false)
         ->assertSee('loading="eager"', false)
         ->assertSee("alt=\"{$alt}\"", false);
 })->with([

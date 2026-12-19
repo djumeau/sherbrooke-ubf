@@ -66,7 +66,7 @@ test('the homepage has a description and social-sharing tags in its language, wi
         ->assertSee('<meta name="description" content="'.e(__('pages/home.descriptionLabel', locale: 'fr_CA')).'" />', false)
         ->assertSee('<meta property="og:locale" content="fr_CA" />', false)
         ->assertSee('<meta property="og:locale:alternate" content="en_CA" />', false)
-        ->assertSee('<meta property="og:image" content="'.asset('images/sherbrooke-illustration-christmas-1400.webp').'" />', false)
+        ->assertSee('<meta property="og:image" content="'.asset('images/sherbrooke-illustration-winter-1400.webp').'" />', false)
         ->assertSee('<link rel="alternate" hreflang="fr-CA" href="'.url('/fr').'" />', false)
         ->assertSee('<link rel="alternate" hreflang="en-CA" href="'.url('/en').'" />', false)
         ->assertDontSee('noindex', false);
