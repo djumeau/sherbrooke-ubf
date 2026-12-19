@@ -48,16 +48,33 @@ test('public pages ignore the dark mode setting while account pages follow it', 
     $this->get('/en/login')->assertOk()->assertSee('flux.appearance', false);
 });
 
-test('the footer shows the Sunday worship time in the page language when it is set', function (string $segment, string $worshipLine) {
-    config(['ministry.sunday_worship_time' => '09:00']);
+test('the footer shows the Sunday worship times, venue and address in the page language', function (string $segment, array $texts) {
+    config([
+        'ministry.sunday_worship_time' => '09:00',
+        'ministry.sunday_worship_end_time' => '11:30',
+        'ministry.sunday_worship_venue' => 'Caffucino',
+        'ministry.sunday_worship_street_address' => '1700 Rue King Ouest',
+        'ministry.sunday_worship_postal_code' => 'J1J 2C9',
+    ]);
 
     $response = $this->get("/{$segment}");
 
-    $response->assertOk()->assertSee($worshipLine);
+    $response->assertOk()->assertSeeInOrder($texts);
 })->with([
-    'French' => ['fr', 'Adoration le dimanche à 9h00'],
-    'English' => ['en', 'Sunday worship at 9:00 AM'],
+    'French' => ['fr', ['Adoration du dimanche', 'Chaque dimanche, de 9h00 à 11h30', 'Caffucino', '1700 Rue King Ouest, Sherbrooke (Québec) J1J 2C9']],
+    'English' => ['en', ['Sunday worship', 'Every Sunday, 9:00 AM to 11:30 AM', 'Caffucino', '1700 Rue King Ouest, Sherbrooke, QC J1J 2C9']],
 ]);
+
+test('the footer shows only the Sunday worship start time when no end time is set', function () {
+    config([
+        'ministry.sunday_worship_time' => '09:00',
+        'ministry.sunday_worship_end_time' => null,
+    ]);
+
+    $response = $this->get('/en');
+
+    $response->assertOk()->assertSee('Every Sunday at 9:00 AM');
+});
 
 test('the footer shows the social links that are set', function () {
     config([
@@ -73,9 +90,11 @@ test('the footer shows the social links that are set', function () {
         ->assertDontSee('WhatsApp');
 });
 
-test('the footer hides the worship time and social links until they are set', function () {
+test('the footer hides the worship details and social links until they are set', function () {
     config([
         'ministry.sunday_worship_time' => null,
+        'ministry.sunday_worship_venue' => null,
+        'ministry.sunday_worship_street_address' => null,
         'ministry.instagram_url' => null,
         'ministry.whatsapp_url' => null,
     ]);
@@ -84,6 +103,8 @@ test('the footer hides the worship time and social links until they are set', fu
 
     $response->assertOk()
         ->assertDontSee('data-worship-time', false)
+        ->assertDontSee('data-worship-venue', false)
+        ->assertDontSee('<h2 class="font-semibold text-ink">Sunday worship</h2>', false)
         ->assertDontSee('Follow us');
 });
 

@@ -82,3 +82,33 @@ test('the calendar placeholder page is kept out of search engines', function (st
     'French' => ['fr', 'Calendrier'],
     'English' => ['en', 'Calendar'],
 ]);
+
+test('the Sunday worship card gives the worship hours, venue and address in the page language', function (string $segment, string $hours, string $address) {
+    config([
+        'ministry.sunday_worship_time' => '09:00',
+        'ministry.sunday_worship_end_time' => '11:30',
+        'ministry.sunday_worship_venue' => 'Caffucino',
+        'ministry.sunday_worship_street_address' => '1700 Rue King Ouest',
+        'ministry.sunday_worship_postal_code' => 'J1J 2C9',
+    ]);
+
+    $response = $this->get("/{$segment}");
+
+    $response->assertOk()->assertSeeInOrder([$hours, 'Caffucino', $address]);
+})->with([
+    'French' => ['fr', '9h00 à 11h30', '1700 Rue King Ouest, Sherbrooke (Québec) J1J 2C9'],
+    'English' => ['en', '9:00 AM to 11:30 AM', '1700 Rue King Ouest, Sherbrooke, QC J1J 2C9'],
+]);
+
+test('the Sunday worship card gives only the start time when no end time is set', function () {
+    config([
+        'ministry.sunday_worship_time' => '09:00',
+        'ministry.sunday_worship_end_time' => null,
+    ]);
+
+    $response = $this->get('/en');
+
+    $response->assertOk()
+        ->assertSee('9:00 AM')
+        ->assertDontSee('9:00 AM to');
+});

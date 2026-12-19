@@ -11,7 +11,6 @@ return [
     'formComingSoonLabel' => 'Un formulaire de contact arrive bientôt. D’ici là, écrivez-nous sur les réseaux sociaux ou venez nous voir un dimanche.',
     'introductionLabel' => 'Nous serons heureux d’avoir de vos nouvelles, que vous ayez une question sur la Bible, nos activités ou la vie de notre ministère.',
     'messageUsOnWhatsAppLabel' => 'Écrivez-nous sur WhatsApp',
-    'whereToFindUsLabel' => 'Où nous trouver',
     'writeToUsLabel' => 'Écrivez-nous',
 
 ];

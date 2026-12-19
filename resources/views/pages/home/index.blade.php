@@ -4,18 +4,26 @@
     They never name a private home or give its address (Feature 02, §2).
 --}}
 @php
-    $worshipTime = config('ministry.sunday_worship_time');
-    $formattedWorshipTime = filled($worshipTime)
-        ? \Illuminate\Support\Carbon::createFromFormat('H:i', $worshipTime)->isoFormat(__('timeFormat'))
+    $formatTime = fn (?string $time): ?string => filled($time)
+        ? \Illuminate\Support\Carbon::createFromFormat('H:i', $time)->isoFormat(__('timeFormat'))
+        : null;
+    $formattedWorshipTime = $formatTime(config('ministry.sunday_worship_time'));
+    $formattedWorshipEndTime = $formatTime(config('ministry.sunday_worship_end_time'));
+    $worshipHours = $formattedWorshipTime !== null && $formattedWorshipEndTime !== null
+        ? __('timeRangeLabel', ['start' => $formattedWorshipTime, 'end' => $formattedWorshipEndTime])
+        : $formattedWorshipTime;
+    $worshipStreetAddress = config('ministry.sunday_worship_street_address');
+    $worshipAddress = filled($worshipStreetAddress)
+        ? trim(__('streetAddressLabel', ['street' => $worshipStreetAddress, 'postalCode' => config('ministry.sunday_worship_postal_code') ?? '']))
         : null;
     $instagramUrl = config('ministry.instagram_url');
 
     /** @var list<array{title: string, timing: string, details: list<string>}> $events */
     $events = [
         [
-            'title' => __('pages/home.sundayWorshipLabel'),
+            'title' => __('sundayWorshipLabel'),
             'timing' => __('pages/home.everySundayLabel'),
-            'details' => array_values(array_filter([$formattedWorshipTime])),
+            'details' => array_values(array_filter([$worshipHours, config('ministry.sunday_worship_venue'), $worshipAddress])),
         ],
         [
             'title' => __('pages/home.bibleStudyLabel'),
