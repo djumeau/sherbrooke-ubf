@@ -96,14 +96,17 @@
 }
 
 /*
- * Torn, deckled paper edges, drawn with a CSS mask: paper-torn tears the top and bottom of a card
- * (<x-ui.card torn>), paper-torn-top only the top (the public footer). A mask clips box-shadow: put the shadow
- * on a wrapper as filter: drop-shadow(...) instead.
+ * Torn, deckled paper edges, drawn with a CSS mask: paper-torn tears the top and bottom, paper-torn-sides the
+ * left and right, paper-torn-top only the top (the public footer). One element's mask layers add up rather
+ * than overlap, so a card torn on all four sides (<x-ui.card torn>) nests paper-torn inside paper-torn-sides.
+ * A mask clips box-shadow: put the shadow on a wrapper as filter: drop-shadow(...) instead.
  */
 :root {
     --paper-tear: 8px;
     --paper-edge-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 8V4l4-2 5 3 4-4 6 3 5-2 4 3 5-4 3 2 4-1v6z'/%3E%3C/svg%3E");
     --paper-edge-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 0v3l5 2 4-3 6 4 4-2 5 3 5-4 4 3 3-1 4 2V0z'/%3E%3C/svg%3E");
+    --paper-edge-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='40' viewBox='0 0 8 40' preserveAspectRatio='none'%3E%3Cpath d='M8 0H4l-2 4 3 5-4 4 3 6-2 5 3 4-4 5 2 3-1 4h6z'/%3E%3C/svg%3E");
+    --paper-edge-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='40' viewBox='0 0 8 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h3l2 5-3 4 4 6-2 4 3 5-4 5 3 4-1 3 2 4H0z'/%3E%3C/svg%3E");
 }
 
 @utility paper-torn {
@@ -115,6 +118,17 @@
         var(--paper-edge-top) top / 40px var(--paper-tear) repeat-x,
         linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--paper-tear) + 2px) no-repeat,
         var(--paper-edge-bottom) bottom / 40px var(--paper-tear) repeat-x;
+}
+
+@utility paper-torn-sides {
+    -webkit-mask:
+        var(--paper-edge-left) left / var(--paper-tear) 40px repeat-y,
+        linear-gradient(#000 0 0) center / calc(100% - 2 * var(--paper-tear) + 2px) 100% no-repeat,
+        var(--paper-edge-right) right / var(--paper-tear) 40px repeat-y;
+    mask:
+        var(--paper-edge-left) left / var(--paper-tear) 40px repeat-y,
+        linear-gradient(#000 0 0) center / calc(100% - 2 * var(--paper-tear) + 2px) 100% no-repeat,
+        var(--paper-edge-right) right / var(--paper-tear) 40px repeat-y;
 }
 
 @utility paper-torn-top {

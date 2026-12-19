@@ -15,7 +15,7 @@
         srcset="{{ asset('images/sherbrooke-illustration-winter-800.webp') }} 800w, {{ asset('images/sherbrooke-illustration-winter-1400.webp') }} 1400w, {{ asset('images/sherbrooke-illustration-winter-1672.webp') }} 1672w"
         sizes="100vw"
         width="1672"
-        height="646"
+        height="673"
         loading="{{ $loading }}"
         decoding="async"
         alt="{{ __('sherbrookeIllustrationAltLabel') }}"
