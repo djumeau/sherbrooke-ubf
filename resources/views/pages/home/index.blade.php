@@ -16,19 +16,25 @@
     $worshipAddress = filled($worshipStreetAddress)
         ? trim(__('streetAddressLabel', ['street' => $worshipStreetAddress, 'postalCode' => config('ministry.sunday_worship_postal_code') ?? '']))
         : null;
+    $worshipVenue = config('ministry.sunday_worship_venue');
     $instagramUrl = config('ministry.instagram_url');
 
-    /** @var list<array{title: string, timing: string, details: list<string>}> $events */
+    /** @var list<array{title: string, timing: string, details: list<array{text: string, icon: ?string}>}> $events */
     $events = [
         [
             'title' => __('sundayWorshipLabel'),
             'timing' => __('pages/home.everySundayLabel'),
-            'details' => array_values(array_filter([$worshipHours, config('ministry.sunday_worship_venue'), $worshipAddress])),
+            'details' => array_values(array_filter([
+                filled($worshipHours) ? ['text' => $worshipHours, 'icon' => 'fa-regular fa-clock'] : null,
+                filled($worshipVenue) ? ['text' => $worshipVenue, 'icon' => 'fa-solid fa-location-dot'] : null,
+                // The address sits under the venue's pin; it takes the pin itself only when there is no venue name.
+                filled($worshipAddress) ? ['text' => $worshipAddress, 'icon' => filled($worshipVenue) ? null : 'fa-solid fa-location-dot'] : null,
+            ])),
         ],
         [
             'title' => __('pages/home.bibleStudyLabel'),
             'timing' => __('pages/home.everyWednesdayLabel'),
-            'details' => [__('pages/home.inMembersHomeLabel')],
+            'details' => [['text' => __('pages/home.inMembersHomeLabel'), 'icon' => 'fa-solid fa-location-dot']],
         ],
     ];
 @endphp

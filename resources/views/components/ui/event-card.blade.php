@@ -4,7 +4,9 @@
     sage, then smaller lines for dates, hours and place.
     - number: shown as given, e.g. "01".
     - timing: e.g. "Every Wednesday" or "Sunday, December 20".
-    - details: lines under the timing (dates, hours, place). Never a private home's address.
+    - details: lines under the timing (dates, hours, place). Never a private home's address. Each line is a string,
+      or ['text' => …, 'icon' => 'fa-regular fa-clock'] for a Font Awesome icon before it, as on the contact page.
+      When any line has an icon, lines without one are indented to line up with the text beside the icons.
     - headingLevel: rank of the title heading, to fit the page's heading order.
 --}}
 @props([
@@ -14,6 +16,17 @@
     'details' => [],
     'headingLevel' => 3,
 ])
+
+@php
+    /** @var list<array{text: string, icon: ?string}> $detailLines */
+    $detailLines = array_map(
+        fn (string|array $detail): array => is_array($detail)
+            ? ['text' => $detail['text'], 'icon' => $detail['icon'] ?? null]
+            : ['text' => $detail, 'icon' => null],
+        array_values($details),
+    );
+    $hasIcons = array_filter(array_column($detailLines, 'icon')) !== [];
+@endphp
 
 <article {{ $attributes }}>
     <x-ui.card torn>
@@ -28,8 +41,17 @@
 
             <div class="border-line sm:border-s sm:ps-6">
                 <p class="font-semibold text-primary-ink">{{ $timing }}</p>
-                @foreach ($details as $detail)
-                    <p class="mt-1 text-sm text-muted">{{ $detail }}</p>
+                @foreach ($detailLines as $detail)
+                    <p class="mt-1 flex items-baseline gap-2 text-sm text-muted">
+                        @if ($hasIcons)
+                            <span class="w-4 shrink-0 text-center text-primary-ink" aria-hidden="true">
+                                @if ($detail['icon'] !== null)
+                                    <i class="{{ $detail['icon'] }}"></i>
+                                @endif
+                            </span>
+                        @endif
+                        <span>{{ $detail['text'] }}</span>
+                    </p>
                 @endforeach
             </div>
         </div>

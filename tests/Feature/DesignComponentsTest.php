@@ -68,7 +68,24 @@ test('the event card shows its number, title, timing and details, with the title
     $view->assertSee('01')
         ->assertSee('<h4', false)
         ->assertSeeInOrder(['Étude biblique', 'Chaque mercredi', '19 h 00', 'Université de Sherbrooke'])
-        ->assertSee('paper-torn', false);
+        ->assertSee('paper-torn', false)
+        ->assertDontSee('<i class="fa-', false);
+});
+
+test('the event card shows an icon before each detail that has one, hidden from screen readers', function () {
+    $view = $this->blade(
+        '<x-ui.event-card number="01" title="Adoration" timing="Chaque dimanche" :details="$details" />',
+        ['details' => [
+            ['text' => '9h00 à 11h30', 'icon' => 'fa-regular fa-clock'],
+            ['text' => 'Caffucino', 'icon' => 'fa-solid fa-location-dot'],
+            ['text' => '1700 Rue King Ouest'],
+        ]],
+    );
+
+    $view->assertSeeInOrder(['fa-regular fa-clock', '9h00 à 11h30', 'fa-solid fa-location-dot', 'Caffucino', '1700 Rue King Ouest'], false)
+        ->assertSee('aria-hidden="true"', false);
+
+    expect(substr_count((string) $view, '<i class="fa-'))->toBe(2);
 });
 
 test('the letter-spaced label hides its separators from screen readers and highlights the chosen word', function () {
