@@ -4,6 +4,7 @@ use App\Models\User;
 use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 use Laravel\Fortify\Features;
 use Laravel\Passkeys\Exceptions\InvalidPasskeyException;
@@ -171,17 +172,21 @@ test('a wrong code when confirming two factor setup is reported in the page lang
     expect($user->refresh()->two_factor_confirmed_at)->toBeNull();
 });
 
-test('a failed passkey registration is reported in the page language', function () {
-    $packageMessage = 'Unable to register passkey. Please try again.';
-
-    expect(file_get_contents(base_path('vendor/laravel/passkeys/src/Actions/StorePasskey.php')))
+// The passkeys package looks these messages up by their English text; bootstrap/app.php swaps them for short keys.
+test('passkey errors are reported in the page language', function (string $packageFile, string $packageMessage, string $key, string $exceptionClass) {
+    expect(file_get_contents(base_path("vendor/laravel/passkeys/src/{$packageFile}")))
         ->toContain("__('{$packageMessage}')");
 
     app()->setLocale('fr_CA');
     $request = Request::create('/fr/user/passkeys', 'POST', server: ['HTTP_ACCEPT' => 'application/json']);
 
-    $response = app(ExceptionHandler::class)->render($request, InvalidPasskeyException::make(__($packageMessage)));
+    $response = app(ExceptionHandler::class)->render($request, $exceptionClass::withMessages(['credential' => __($packageMessage)]));
 
     expect($response->getStatusCode())->toBe(422)
-        ->and($response->getData(true)['errors']['credential'][0])->toBe(__('unableRegisterPasskey', locale: 'fr_CA'));
-});
+        ->and($response->getData(true)['errors']['credential'][0])->toBe(__($key, locale: 'fr_CA'));
+})->with([
+    'registration failed' => ['Actions/StorePasskey.php', 'Unable to register passkey. Please try again.', 'unableRegisterPasskey', InvalidPasskeyException::class],
+    'verification failed' => ['Actions/VerifyPasskey.php', 'Unable to verify passkey. Please try again.', 'unableVerifyPasskey', InvalidPasskeyException::class],
+    'registration session expired' => ['Http/Requests/PasskeyRegistrationRequest.php', 'Passkey registration session expired. Please try again.', 'passkeyRegistrationExpired', ValidationException::class],
+    'verification session expired' => ['Http/Requests/PasskeyVerificationRequest.php', 'Passkey verification session expired. Please try again.', 'passkeyVerificationExpired', ValidationException::class],
+]);
