@@ -9,8 +9,8 @@
 @if ($torn)
     {{-- The mask that tears the edges would also cut off a box-shadow, so the shadow sits on this wrapper. --}}
     <div {{ $attributes->class('drop-shadow-[0_2px_4px_rgb(60_48_30_/_0.14)]') }}>
-        <div class="paper-torn-sides">
-            <div class="paper-torn bg-surface px-6 py-8 sm:px-8">
+        <div class="paper-torn-sides h-full">
+            <div class="paper-torn h-full bg-surface px-6 py-8 sm:px-8">
                 {{ $slot }}
             </div>
         </div>

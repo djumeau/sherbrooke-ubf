@@ -17,12 +17,12 @@
         </x-ui.prose>
 
         <div class="mt-10 grid gap-6 md:grid-cols-2">
-            <x-ui.card>
+            <x-ui.card torn>
                 <x-ui.heading :level="2" class="text-2xl! sm:text-2xl!">{{ __('sundayWorshipLabel') }}</x-ui.heading>
                 <x-sunday-worship class="mt-4 gap-3! text-lg" />
             </x-ui.card>
 
-            <x-ui.card>
+            <x-ui.card torn>
                 <x-ui.heading :level="2" class="text-2xl! sm:text-2xl!">{{ __('pages/contact.writeToUsLabel') }}</x-ui.heading>
                 <x-ui.prose class="mt-4">
                     <p>{{ __('pages/contact.formComingSoonLabel') }}</p>
