@@ -17,7 +17,6 @@ return [
     'communityLabel' => 'Community',
     'descriptionLabel' => 'Sherbrooke UBF is a Bible-centered ministry in Sherbrooke, Quebec: Bible study, Sunday worship and community.',
     'discipleshipLabel' => 'Discipleship',
-    'discipleshipShortLabel' => 'Discipleship',
     'eventsLabel' => 'Events',
     'everyoneWelcomeLabel' => 'Everyone is welcome.',
     'everySundayLabel' => 'Every Sunday',

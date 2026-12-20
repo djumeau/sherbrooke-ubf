@@ -5,14 +5,15 @@
       ['label' => 'Formation des disciples', 'short' => 'Formation']: phones show the short form,
       screens from 640 px the full one.
     - highlight: the item (its full label) to mark with the yellow highlighter, if any.
-    Always one line: on phones the size and letter spacing shrink with the screen width so three words fit.
+    Phones stack the words, one per line, with a short sage rule between them; from 640 px they sit
+    on one line with dots between them.
 --}}
 @props([
     'items' => [],
     'highlight' => null,
 ])
 
-<p {{ $attributes->class('whitespace-nowrap text-[clamp(0.625rem,3.2vw,0.875rem)] font-semibold uppercase tracking-[0.15em] text-ink sm:tracking-label') }}>
+<p {{ $attributes->class('flex flex-col items-center gap-3 text-sm font-semibold uppercase tracking-[0.15em] text-ink sm:block sm:whitespace-nowrap sm:tracking-label') }}>
     @foreach ($items as $item)
         @php
             $label = is_array($item) ? $item['label'] : $item;
@@ -22,7 +23,8 @@
                 : '<span class="sm:hidden">'.e($shortLabel).'</span><span class="hidden sm:inline">'.e($label).'</span>';
         @endphp
         @if (! $loop->first)
-            <span class="mx-[0.4em] text-sage" aria-hidden="true">•</span>
+            <span class="h-px w-8 bg-sage sm:hidden" aria-hidden="true"></span>
+            <span class="mx-[0.4em] hidden text-sage sm:inline" aria-hidden="true">•</span>
         @endif
         @if ($label === $highlight)
             <x-ui.highlight>{!! $words !!}</x-ui.highlight>

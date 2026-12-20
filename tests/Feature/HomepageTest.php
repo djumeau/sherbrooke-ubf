@@ -38,7 +38,7 @@ test('the homepage highlights Discipleship in the values line', function (string
 
     $response->assertOk()->assertSee("<mark class=\"highlighter bg-transparent text-[inherit]\">{$word}</mark>", false);
 })->with([
-    'French, short on phones' => ['fr', '<span class="sm:hidden">La formation</span><span class="hidden sm:inline">La formation des disciples</span>'],
+    'French' => ['fr', 'La formation des disciples'],
     'English' => ['en', 'Discipleship'],
 ]);
 
@@ -124,7 +124,7 @@ test('the homepage lists the Christmas events in the page language until Christm
 
     $response->assertOk()->assertSeeInOrder($texts);
 })->with([
-    'French' => ['fr', ['Événements', 'images/nativity.webp', 'Il vous est né un Sauveur.', 'Luc 2.11', 'Adoration de Noël', 'Dimanche 20 décembre 2026', '9h00 à 12h00', 'Souper de Noël', '17h00 à 20h00', 'Chez David et Connie', 'Transport offert depuis l’Université Bishop’s']],
+    'French' => ['fr', ['Événements', 'images/nativity.webp', 'Il vous est né un Sauveur.', 'Luc 2.11', 'Adoration de Noël', 'Dimanche 20 décembre 2026', '9h00 à 12h00', 'Souper de Noël', '17h00 à 20h00', 'Chez David et Connie', 'Transport offert de l’Université Bishop’s']],
     'English' => ['en', ['Events', 'images/nativity.webp', 'A Savior has been born to you.', 'Luke 2:11', 'Christmas worship service', 'Sunday, December 20, 2026', '9:00 AM to 12:00 PM', 'Christmas dinner', '5:00 PM to 8:00 PM', 'At David and Connie’s home', 'Rides from Bishop’s University']],
 ]);
 

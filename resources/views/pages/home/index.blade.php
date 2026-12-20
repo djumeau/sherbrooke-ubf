@@ -83,7 +83,7 @@
             class="mt-6"
             :items="[
                 __('pages/home.worshipLabel'),
-                ['label' => __('pages/home.discipleshipLabel'), 'short' => __('pages/home.discipleshipShortLabel')],
+                __('pages/home.discipleshipLabel'),
                 __('pages/home.communityLabel'),
             ]"
             :highlight="__('pages/home.discipleshipLabel')"

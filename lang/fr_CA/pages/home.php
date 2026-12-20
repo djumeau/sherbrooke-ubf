@@ -17,7 +17,6 @@ return [
     'communityLabel' => 'La communauté',
     'descriptionLabel' => 'CBU Sherbrooke est un ministère axé sur : l\'étude biblique, l\'adoration et la vie communautaire.',
     'discipleshipLabel' => 'La formation des disciples',
-    'discipleshipShortLabel' => 'La formation',
     'eventsLabel' => 'Événements',
     'everyoneWelcomeLabel' => 'Tout le monde est le bienvenu.',
     'everySundayLabel' => 'Chaque dimanche',

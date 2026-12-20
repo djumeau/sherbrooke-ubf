@@ -94,10 +94,12 @@ test('the letter-spaced label hides its separators from screen readers and highl
     );
 
     $view->assertSeeInOrder(['Culte', 'Formation', 'Communauté'])
-        ->assertSee('<span class="mx-[0.4em] text-sage" aria-hidden="true">•</span>', false)
+        ->assertSee('<span class="h-px w-8 bg-sage sm:hidden" aria-hidden="true"></span>', false)
+        ->assertSee('<span class="mx-[0.4em] hidden text-sage sm:inline" aria-hidden="true">•</span>', false)
         ->assertSee('<mark class="highlighter', false);
 
-    expect(substr_count((string) $view, 'aria-hidden="true">•</span>'))->toBe(2);
+    expect(substr_count((string) $view, 'aria-hidden="true">•</span>'))->toBe(2)
+        ->and(substr_count((string) $view, 'aria-hidden="true"></span>'))->toBe(2);
 });
 
 test('a label word with a short form shows the short form on phones and the full one from 640 px', function () {
