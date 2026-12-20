@@ -47,6 +47,8 @@ test('page titles and the site title are in the language of the page', function 
 ]);
 
 test('the sign-in page and the account sidebar name the site in the language of the page', function (string $segment, string $locale) {
+    // APP_NAME can match the English title (as in .env.example), so give the app a name of its own.
+    config(['app.name' => 'Internal App Name']);
     $siteTitle = __('siteTitle', locale: $locale);
     $this->get("/{$segment}/login")
         ->assertOk()
@@ -152,6 +154,8 @@ test('the password reset link keeps the language it was requested in', function 
 });
 
 test('emails carry the site title in their language as sender name and in their text', function (string $segment, string $locale) {
+    // APP_NAME can match the English title (as in .env.example), so give the app a name of its own.
+    config(['app.name' => 'Internal App Name']);
     $siteTitle = __('siteTitle', locale: $locale);
     $user = User::factory()->create();
 
