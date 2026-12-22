@@ -103,6 +103,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Localized Slugs
+    |--------------------------------------------------------------------------
+    |
+    | Address words that differ by language, keyed by a name and then by URL
+    | segment: /fr/confidentialite and /en/privacy are one page. Without
+    | accents, so addresses stay plain. A route uses one as the parameter
+    | {nameSlug}, e.g. {privacySlug}. See docs/LOCALIZATION.md.
+    |
+    */
+
+    'localized_slugs' => [
+        'privacy' => ['fr' => 'confidentialite', 'en' => 'privacy'],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Site Administrator
     |--------------------------------------------------------------------------
     |

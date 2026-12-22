@@ -13,6 +13,8 @@ return [
     'inquirySentLabel' => 'Merci! Votre message a été envoyé. Nous vous répondrons bientôt par courriel.',
     'introductionLabel' => 'Nous serons heureux d’avoir de vos nouvelles, que vous ayez une question sur la Bible, nos activités ou la vie de notre ministère.',
     'messageUsOnWhatsAppLabel' => 'Écrivez-nous sur WhatsApp',
+    'privacyNoticeLabel' => 'Nous utilisons votre nom et votre adresse courriel uniquement pour répondre à votre message.',
+    'readPrivacyPolicyLabel' => 'Lire notre politique de confidentialité',
     'sendingLabel' => 'Envoi en cours…',
     'tooManyInquiriesLabel' => 'Vous avez envoyé plusieurs messages en peu de temps. Veuillez réessayer dans une heure.',
     'writeToUsLabel' => 'Écrivez-nous',

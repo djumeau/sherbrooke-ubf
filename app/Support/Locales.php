@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 /**
  * The site's supported locales and the URL segments (/fr, /en) that select them.
@@ -55,7 +56,69 @@ class Locales
     }
 
     /**
+     * Address words that differ by language, by name and then by URL segment (config/app.php).
+     *
+     * @return array<string, array<string, string>> e.g. ['privacy' => ['fr' => 'confidentialite', 'en' => 'privacy']]
+     */
+    public static function localizedSlugs(): array
+    {
+        return config('app.localized_slugs');
+    }
+
+    /**
+     * The address word of a localized slug in a language: slug('privacy', 'fr') is "confidentialite".
+     */
+    public static function slug(string $name, string $segment): string
+    {
+        return self::localizedSlugs()[$name][$segment];
+    }
+
+    /**
+     * The route parameter that holds a localized slug: "privacySlug" for "privacy".
+     */
+    public static function slugParameter(string $name): string
+    {
+        return $name.'Slug';
+    }
+
+    /**
+     * The route pattern that matches a localized slug in any language, e.g. "confidentialite|privacy".
+     */
+    public static function slugPattern(string $name): string
+    {
+        return implode('|', array_map(preg_quote(...), self::localizedSlugs()[$name]));
+    }
+
+    /**
+     * The value of each localized slug parameter in a language, for URL::defaults() and route().
+     *
+     * @return array<string, string> e.g. ['privacySlug' => 'confidentialite']
+     */
+    public static function slugParameters(string $segment): array
+    {
+        $parameters = [];
+
+        foreach (array_keys(self::localizedSlugs()) as $name) {
+            $parameters[self::slugParameter($name)] = self::slug($name, $segment);
+        }
+
+        return $parameters;
+    }
+
+    /**
+     * The address of a named page in a language, with its localized slugs in that language.
+     */
+    public static function routeUrl(string $name, string $segment): string
+    {
+        $route = Route::getRoutes()->getByName($name);
+        $parameters = array_intersect_key(self::slugParameters($segment), array_flip($route?->parameterNames() ?? []));
+
+        return route($name, ['locale' => $segment, ...$parameters]);
+    }
+
+    /**
      * The URL of the current page in another locale, keeping the rest of the path and the query string.
+     * Localized slugs are put in that locale's words: /fr/confidentialite becomes /en/privacy.
      */
     public static function urlForSegment(Request $request, string $segment): string
     {
@@ -65,9 +128,25 @@ class Locales
             array_shift($pathSegments);
         }
 
+        $pathSegments = array_map(fn (string $pathSegment): string => self::translateSlug($pathSegment, $segment), $pathSegments);
+
         $url = url(implode('/', [$segment, ...$pathSegments]));
         $queryString = $request->getQueryString();
 
         return $queryString === null ? $url : $url.'?'.$queryString;
+    }
+
+    /**
+     * A path segment in another locale's words when it is a localized slug in any language, otherwise unchanged.
+     */
+    private static function translateSlug(string $pathSegment, string $segment): string
+    {
+        foreach (self::localizedSlugs() as $slugs) {
+            if (in_array($pathSegment, $slugs, true)) {
+                return $slugs[$segment];
+            }
+        }
+
+        return $pathSegment;
     }
 }

@@ -40,6 +40,14 @@ return [
     'whatsapp_url' => null,
 
     /*
+     * The person in charge of protecting personal information (Quebec's Law 25), named on the privacy page with
+     * their title (pages/privacy.officerTitleLabel) and email address. Required: the page always shows them.
+     */
+    'privacy_officer_name' => 'David Jumeau',
+
+    'privacy_officer_email' => 'admin@sherbrooke.university-bible-fellowship.ca',
+
+    /*
      * The ministry's own mailing address, given to search engines only (structured data, docs/SEO.md), never
      * shown on a page. Empty by default: it may be a private home, so it is set in the server's .env only once
      * the owner decides to publish it, and is never written in this file or in Git. The meeting place above

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\RedirectToLocalizedUrlController;
 use App\Http\Controllers\SitemapController;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +22,11 @@ Route::prefix('{locale}')->group(function () {
     Route::view('calendar', 'pages.calendar.index')->name('calendar');
 
     Route::view('contact', 'pages.contact.index')->name('contact');
+
+    // Law 25 privacy policy: /fr/confidentialite, /en/privacy (localized slug, see config/app.php).
+    Route::view('{privacySlug}', 'pages.privacy.index')
+        ->where('privacySlug', Locales::slugPattern('privacy'))
+        ->name('privacy');
 
     Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('dashboard', 'pages.dashboard.index')->name('dashboard');

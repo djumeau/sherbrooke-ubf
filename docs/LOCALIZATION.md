@@ -26,6 +26,20 @@ Fortify's pages (login, registration, password reset) get the same prefix from `
 
 Put its route inside the `Route::prefix('{locale}')` group in [routes/web.php](../routes/web.php). Nothing else is needed for the address to work in both languages.
 
+### Addresses in each language's words
+
+Most addresses use the same word in both languages (`/fr/contact`, `/en/contact`). When a page needs a word of its own in each language, such as the privacy policy (`/fr/confidentialite`, `/en/privacy`), it is a **localized slug**:
+
+1. List its words in `localized_slugs` in [config/app.php](../config/app.php), keyed by a name and by URL segment, without accents (they keep addresses plain): `'privacy' => ['fr' => 'confidentialite', 'en' => 'privacy']`.
+2. Give its route the parameter `{nameSlug}`, limited to those words:
+   ```php
+   Route::view('{privacySlug}', 'pages.privacy.index')
+       ->where('privacySlug', Locales::slugPattern('privacy'))
+       ->name('privacy');
+   ```
+
+`route('privacy')` then gives the word of the current language, like the language segment. The language switch, the hreflang links and the sitemap give each language its own word (`App\Support\Locales::urlForSegment()` and `routeUrl()`), and an address with the other language's word (`/fr/privacy`) redirects permanently to the right one ([SetLocale](../app/Http/Middleware/SetLocale.php)).
+
 ## Adding interface text
 
 Keys are camelCase, one to four words, with no spaces. For a short label, the key is the label (`upcomingEvents`); for a sentence or a paragraph, name what the text is (`ministryIntroduction`, `loginDescription`). Each key goes in one of two places, always in **both** languages, with the full text as the value:

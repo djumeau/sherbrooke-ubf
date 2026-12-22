@@ -1,5 +1,6 @@
 {{--
-    Public footer: city, the header's page links, social links, language switch and a discreet sign-in cog.
+    Public footer: city, the header's page links, social links, language switch, a discreet sign-in cog, and the
+    privacy policy link (Law 25) on its own line at the bottom.
     Sunday worship details are on the homepage and the contact page, not here. Social links come from
     config/ministry.php and are hidden until they are filled in.
     The top edge is torn paper, like the event cards; on wider screens the columns sit in one row, equally spaced.
@@ -65,6 +66,11 @@
                     <span class="sr-only">{{ $accountLink['label'] }}</span>
                 </a>
             </div>
+        </div>
+
+        {{-- Legal line: the Law 25 privacy policy, on every public page. --}}
+        <div class="mx-auto max-w-6xl px-4 pb-8 text-sm sm:px-6">
+            <a href="{{ route('privacy') }}" @if (request()->routeIs('privacy')) aria-current="page" @endif class="{{ $navigationLinkClasses }}">{{ __('privacyPolicyLabel') }}</a>
         </div>
     </div>
 </footer>

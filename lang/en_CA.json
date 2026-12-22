@@ -62,6 +62,7 @@
     "passkeyVerificationExpiredLabel": "Passkey verification session expired. Please try again.",
     "passwordIncorrectLabel": "The provided password was incorrect.",
     "passwordLabel": "Password",
+    "privacyPolicyLabel": "Privacy Policy",
     "profileLabel": "Profile",
     "recoveryCodeInvalidLabel": "The provided two factor recovery code was invalid.",
     "regardsLabel": "Kind regards,",

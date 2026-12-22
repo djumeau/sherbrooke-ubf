@@ -37,7 +37,7 @@ The address decides the language: `/fr/…` or `/en/…` (see [LOCALIZATION.md](
 
 ## Sitemap and robots.txt
 
-`/sitemap.xml` ([SitemapController](../app/Http/Controllers/SitemapController.php), [resources/views/sitemap.blade.php](../resources/views/sitemap.blade.php)) lists the public pages in both languages, each with its hreflang addresses. It is built on each request. Pages with `noindex` are not listed.
+`/sitemap.xml` ([SitemapController](../app/Http/Controllers/SitemapController.php), [resources/views/sitemap.blade.php](../resources/views/sitemap.blade.php)) lists the public pages (home, contact, privacy policy) in both languages, each with its hreflang addresses. It is built on each request. Pages with `noindex` are not listed.
 
 [public/robots.txt](../public/robots.txt) lets every crawler in and gives the sitemap's address.
 
@@ -50,7 +50,7 @@ The sitemap (`https://sherbrooke.university-bible-fellowship.ca/sitemap.xml`) wa
 ## New public page
 
 1. Give it a `descriptionLabel` in `lang/en_CA/pages/<page>.php` and `lang/fr_CA/pages/<page>.php`, passed as `<x-layouts::public :description="…">`.
-2. Add its route name to `SitemapController::PAGES`, unless it has `noindex`.
+2. Add its route name to `SitemapController::PAGES`, unless it has `noindex`. A page whose address differs by language (a localized slug, see [LOCALIZATION.md](LOCALIZATION.md)) is listed under its own word in each language.
 3. When it has a picture of its own for link previews, pass it as `:image="asset('…')"`.
 
 When a placeholder page such as the calendar becomes a real page, remove its `noindex` and add it to the sitemap.

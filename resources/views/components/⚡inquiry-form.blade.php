@@ -109,6 +109,12 @@ new class extends Component {
                 </label>
             </div>
 
+            {{-- Law 25: why the information is collected, at the point it is collected, with a link to the policy. --}}
+            <p class="text-base text-muted" data-test="inquiry-privacy-notice">
+                {{ __('pages/contact.privacyNoticeLabel') }}
+                <a href="{{ route('privacy') }}" class="rounded-sm text-primary-ink underline underline-offset-4 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{{ __('pages/contact.readPrivacyPolicyLabel') }}</a>
+            </p>
+
             <div>
                 <x-ui.button type="submit" icon="fa-solid fa-paper-plane" wire:loading.remove wire:target="send">{{ __('sendLabel') }}</x-ui.button>
 

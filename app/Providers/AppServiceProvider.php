@@ -115,7 +115,7 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureLocales(): void
     {
-        URL::defaults(['locale' => Locales::defaultSegment()]);
+        URL::defaults(['locale' => Locales::defaultSegment(), ...Locales::slugParameters(Locales::defaultSegment())]);
     }
 
     /**

@@ -18,6 +18,7 @@ class SitemapController extends Controller
     private const PAGES = [
         'home',
         'contact',
+        'privacy',
     ];
 
     public function __invoke(): Response
@@ -49,10 +50,10 @@ class SitemapController extends Controller
         $alternates = [];
 
         foreach (Locales::supported() as $segment => $locale) {
-            $alternates[str_replace('_', '-', $locale)] = route($routeName, ['locale' => $segment]);
+            $alternates[str_replace('_', '-', $locale)] = Locales::routeUrl($routeName, $segment);
         }
 
-        $alternates['x-default'] = route($routeName, ['locale' => Locales::defaultSegment()]);
+        $alternates['x-default'] = Locales::routeUrl($routeName, Locales::defaultSegment());
 
         return $alternates;
     }
