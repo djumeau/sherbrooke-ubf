@@ -7,4 +7,21 @@
 
 return [
 
+    'actionsLabel' => 'Actions',
+    'confirmDeleteLabel' => 'Supprimer cette demande? Cette action est irréversible.',
+    'copyEmailDescriptionLabel' => 'Chaque nouvelle demande est aussi envoyée à cette adresse. Laissez vide pour l’envoyer à l’adresse du site.',
+    'copyEmailLabel' => 'Envoyer une copie de chaque demande à',
+    'inquiriesDescriptionLabel' => 'Messages envoyés par le formulaire de contact.',
+    'inquiriesLabel' => 'Demandes',
+    'noInquiriesLabel' => 'Aucune demande pour l’instant.',
+    'readLabel' => 'Lue',
+    'receivedLabel' => 'Reçue le',
+    'replyLabel' => 'Réponse',
+    'replyNotSentLabel' => 'La réponse n’a pas pu être envoyée. Vérifiez les paramètres de courriel et réessayez.',
+    'respondedLabel' => 'Répondue',
+    'respondedOnLabel' => 'Répondu le :date',
+    'statusLabel' => 'État',
+    'unreadLabel' => 'Non lue',
+    'viewLabel' => 'Voir',
+
 ];

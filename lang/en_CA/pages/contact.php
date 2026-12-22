@@ -7,10 +7,13 @@
 
 return [
 
+    'chooseCategoryLabel' => 'Choose a category',
     'descriptionLabel' => 'Get in touch with Sherbrooke UBF, a Bible-centered ministry in Sherbrooke, Quebec.',
-    'formComingSoonLabel' => 'A contact form is coming soon. Until then, write to us on social media or come and see us on a Sunday.',
+    'formIntroductionLabel' => 'Fill in the form and we will reply by email.',
+    'inquirySentLabel' => 'Thank you! Your message has been sent. We will reply by email soon.',
     'introductionLabel' => 'We would be glad to hear from you, whether you have a question about the Bible, our activities or the life of our ministry.',
     'messageUsOnWhatsAppLabel' => 'Message us on WhatsApp',
+    'tooManyInquiriesLabel' => 'You have sent several messages in a short time. Please try again in an hour.',
     'writeToUsLabel' => 'Write to us',
 
 ];

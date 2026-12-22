@@ -26,7 +26,7 @@ Give Sherbrooke UBF its own administration dashboard to manage the site's conten
 
 1. Dashboard home for signed-in staff, in French and English.
 2. Create, edit and delete screens for events, Bible studies, resources, and homepage text.
-3. Inbox for stored inquiries (if Feature 07 stores them).
+3. Inquiries inbox: already built in Feature 07 (§4); this feature only links it into the dashboard navigation.
 4. Media picker using the Feature 05 library.
 5. User management: an Admin changes a user's role.
 6. Permission rules per role, enforced in policies and covered by tests.

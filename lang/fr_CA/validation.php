@@ -198,6 +198,10 @@ return [
     */
 
     'attributes' => [
+        'category' => 'catégorie',
+        'copyEmail' => 'adresse courriel',
+        'message' => 'message',
+        'reply' => 'réponse',
         'name' => 'nom',
         'email' => 'adresse courriel',
         'password' => 'mot de passe',

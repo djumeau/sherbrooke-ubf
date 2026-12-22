@@ -7,4 +7,21 @@
 
 return [
 
+    'actionsLabel' => 'Actions',
+    'confirmDeleteLabel' => 'Delete this inquiry? This cannot be undone.',
+    'copyEmailDescriptionLabel' => 'Each new inquiry is also sent to this address. Leave it empty to send it to the site\'s own address.',
+    'copyEmailLabel' => 'Send a copy of each inquiry to',
+    'inquiriesDescriptionLabel' => 'Messages sent through the contact form.',
+    'inquiriesLabel' => 'Inquiries',
+    'noInquiriesLabel' => 'No inquiries yet.',
+    'readLabel' => 'Read',
+    'receivedLabel' => 'Received',
+    'replyLabel' => 'Reply',
+    'replyNotSentLabel' => 'The reply could not be sent. Check the mail settings and try again.',
+    'respondedLabel' => 'Responded',
+    'respondedOnLabel' => 'Responded on :date',
+    'statusLabel' => 'Status',
+    'unreadLabel' => 'Unread',
+    'viewLabel' => 'View',
+
 ];

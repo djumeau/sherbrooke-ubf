@@ -1,0 +1,117 @@
+<?php
+
+use App\Enums\InquiryCategory;
+use App\Mail\InquiryReceived;
+use App\Models\Inquiry;
+use App\Models\Setting;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\Rule;
+use Livewire\Component;
+
+/*
+ * Contact form on the contact page. Each inquiry is stored for the dashboard, and a copy goes to the
+ * address an admin sets there. Spam protection: a hidden field robots fill in, and a limit of
+ * 5 inquiries an hour from one address. See docs/features/07-inquiries.md.
+ */
+new class extends Component {
+    public string $name = '';
+
+    public string $email = '';
+
+    public string $category = '';
+
+    public string $message = '';
+
+    /**
+     * Hidden from people; a robot that fills it in gets the success message, and nothing is stored.
+     */
+    public string $website = '';
+
+    public bool $sent = false;
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'category' => ['required', Rule::enum(InquiryCategory::class)],
+            'message' => ['required', 'string', 'max:5000'],
+        ];
+    }
+
+    public function send(): void
+    {
+        $validated = $this->validate();
+
+        if ($this->website !== '') {
+            $this->sent = true;
+
+            return;
+        }
+
+        $rateLimiterKey = 'inquiry:'.request()->ip();
+
+        if (RateLimiter::tooManyAttempts($rateLimiterKey, 5)) {
+            $this->addError('message', __('pages/contact.tooManyInquiriesLabel'));
+
+            return;
+        }
+
+        RateLimiter::hit($rateLimiterKey, 3600);
+
+        $inquiry = Inquiry::create([...$validated, 'locale' => app()->getLocale()]);
+
+        $copyEmail = Setting::get(Setting::INQUIRY_COPY_EMAIL) ?? config('mail.from.address');
+
+        if (filled($copyEmail)) {
+            // The inquiry is stored either way: a mail server failure must not lose it or show the visitor an error.
+            try {
+                Mail::to($copyEmail)->send(new InquiryReceived($inquiry));
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
+
+        $this->reset('name', 'email', 'category', 'message');
+        $this->sent = true;
+    }
+}; ?>
+
+<div class="mt-6">
+    @if ($sent)
+        <x-ui.alert type="success" data-test="inquiry-sent">{{ __('pages/contact.inquirySentLabel') }}</x-ui.alert>
+    @else
+        <form wire:submit="send" class="flex flex-col gap-6">
+            <div class="grid gap-6 sm:grid-cols-2">
+                <flux:input wire:model="name" :label="__('nameLabel')" required autocomplete="name" />
+
+                <flux:input wire:model="email" :label="__('emailLabel')" type="email" required autocomplete="email" />
+            </div>
+
+            <flux:select wire:model="category" :label="__('categoryLabel')" required>
+                <flux:select.option value="">{{ __('pages/contact.chooseCategoryLabel') }}</flux:select.option>
+                @foreach (InquiryCategory::cases() as $inquiryCategory)
+                    <flux:select.option :value="$inquiryCategory->value" wire:key="category-{{ $inquiryCategory->value }}">{{ $inquiryCategory->label() }}</flux:select.option>
+                @endforeach
+            </flux:select>
+
+            <flux:textarea wire:model="message" :label="__('messageLabel')" rows="6" required />
+
+            {{-- Hidden from people and screen readers; see $website above. --}}
+            <div class="hidden" aria-hidden="true">
+                <label>
+                    Website
+                    <input type="text" wire:model="website" tabindex="-1" autocomplete="off">
+                </label>
+            </div>
+
+            <div>
+                <x-ui.button type="submit" icon="fa-solid fa-paper-plane" wire:loading.attr="disabled">{{ __('sendLabel') }}</x-ui.button>
+            </div>
+        </form>
+    @endif
+</div>

@@ -47,6 +47,7 @@ class AppServiceProvider extends ServiceProvider
     protected function configureGates(): void
     {
         Gate::define('use-maintenance-routes', fn (User $user): bool => $user->isAdmin());
+        Gate::define('manage-inquiries', fn (User $user): bool => $user->isAdmin());
     }
 
     /**

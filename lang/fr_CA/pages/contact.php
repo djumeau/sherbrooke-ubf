@@ -7,10 +7,13 @@
 
 return [
 
+    'chooseCategoryLabel' => 'Choisissez une catégorie',
     'descriptionLabel' => 'Joignez CBU Sherbrooke, un ministère centré sur la Bible à Sherbrooke (Québec).',
-    'formComingSoonLabel' => 'Un formulaire de contact arrive bientôt. D’ici là, écrivez-nous sur les réseaux sociaux ou venez nous voir un dimanche.',
+    'formIntroductionLabel' => 'Remplissez le formulaire et nous vous répondrons par courriel.',
+    'inquirySentLabel' => 'Merci! Votre message a été envoyé. Nous vous répondrons bientôt par courriel.',
     'introductionLabel' => 'Nous serons heureux d’avoir de vos nouvelles, que vous ayez une question sur la Bible, nos activités ou la vie de notre ministère.',
     'messageUsOnWhatsAppLabel' => 'Écrivez-nous sur WhatsApp',
+    'tooManyInquiriesLabel' => 'Vous avez envoyé plusieurs messages en peu de temps. Veuillez réessayer dans une heure.',
     'writeToUsLabel' => 'Écrivez-nous',
 
 ];
