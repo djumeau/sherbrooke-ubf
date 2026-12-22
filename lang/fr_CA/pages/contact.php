@@ -17,6 +17,8 @@ return [
     'readPrivacyPolicyLabel' => 'Lire notre politique de confidentialité',
     'sendingLabel' => 'Envoi en cours…',
     'tooManyInquiriesLabel' => 'Vous avez envoyé plusieurs messages en peu de temps. Veuillez réessayer dans une heure.',
+    'wantsAccountDescription' => 'Les comptes sont créés par notre équipe. Cochez cette case et nous créerons le vôtre.',
+    'wantsAccountLabel' => 'Je souhaite m’inscrire',
     'writeToUsLabel' => 'Écrivez-nous',
 
 ];

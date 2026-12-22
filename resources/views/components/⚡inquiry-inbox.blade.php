@@ -180,7 +180,14 @@ new class extends Component {
                         </flux:table.cell>
                         <flux:table.cell @class(['font-semibold' => ! $inquiry->isRead()])>{{ $inquiry->name }}</flux:table.cell>
                         <flux:table.cell>{{ $inquiry->email }}</flux:table.cell>
-                        <flux:table.cell>{{ $inquiry->category->label() }}</flux:table.cell>
+                        <flux:table.cell>
+                            <div class="flex flex-wrap items-center gap-2">
+                                {{ $inquiry->category->label() }}
+                                @if ($inquiry->wants_account)
+                                    <flux:badge size="sm" color="amber" icon="user-plus" data-test="account-request">{{ __('accountRequestLabel') }}</flux:badge>
+                                @endif
+                            </div>
+                        </flux:table.cell>
                         <flux:table.cell class="whitespace-nowrap">{{ $inquiry->created_at?->timezone('America/Toronto')->isoFormat('lll') }}</flux:table.cell>
                         <flux:table.cell>
                             <div class="flex justify-end gap-2">
@@ -227,6 +234,9 @@ new class extends Component {
                         <flux:text>
                             <a href="mailto:{{ $viewing->email }}" class="underline">{{ $viewing->email }}</a>
                             · {{ $viewing->category->label() }}
+                            @if ($viewing->wants_account)
+                                · <span class="font-semibold">{{ __('accountRequestLabel') }}</span>
+                            @endif
                             · {{ $viewing->created_at?->timezone('America/Toronto')->isoFormat('lll') }}
                         </flux:text>
                     </div>

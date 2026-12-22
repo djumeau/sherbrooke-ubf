@@ -42,6 +42,7 @@ test('a visitor\'s inquiry is stored in their language and a copy goes to the ad
         ->and($inquiry->category)->toBe(InquiryCategory::BibleStudyIndividual)
         ->and($inquiry->message)->toBe('I would like to study the Bible.')
         ->and($inquiry->locale)->toBe('en_CA')
+        ->and($inquiry->wants_account)->toBeFalse()
         ->and($inquiry->isRead())->toBeFalse()
         ->and($inquiry->responded)->toBeFalse();
 
@@ -64,6 +65,34 @@ test('the copy goes to the site\'s sending address while no address is set on th
 
     expect(Inquiry::count())->toBe(1);
     Mail::assertSent(InquiryReceived::class, fn (InquiryReceived $mail): bool => $mail->hasTo('site@example.com'));
+});
+
+test('a visitor can ask for an account with the inquiry, and the copy email says so', function () {
+    Mail::fake();
+    Setting::put(Setting::INQUIRY_COPY_EMAIL, 'copies@example.com');
+    app()->setLocale('fr_CA');
+
+    Livewire::test('inquiry-form')
+        ->set('name', 'Jane Doe')
+        ->set('email', 'jane@example.com')
+        ->set('category', 'other')
+        ->set('message', 'Bonjour')
+        ->set('wantsAccount', true)
+        ->call('send')
+        ->assertHasNoErrors()
+        ->assertSet('wantsAccount', false);
+
+    expect(Inquiry::sole()->wants_account)->toBeTrue();
+    Mail::assertSent(InquiryReceived::class, fn (InquiryReceived $mail): bool => str_contains($mail->render(), 'Demande de compte'));
+});
+
+test('the contact form offers the registration request as a checkbox, not as a category', function () {
+    $response = $this->get('/en/contact');
+
+    $response->assertOk()
+        ->assertSee('I would like to register')
+        ->assertSee('data-test="wants-account"', false)
+        ->assertDontSee('<option value="register', false);
 });
 
 test('every field of the inquiry form is required, with messages in the page language', function () {
@@ -210,6 +239,20 @@ test('an empty reply is not sent', function () {
 
     expect($inquiry->fresh()->responded)->toBeFalse();
     Mail::assertNothingSent();
+});
+
+test('an inquiry asking for an account is flagged in the inbox, and the others are not', function () {
+    Inquiry::factory()->wantsAccount()->create(['name' => 'Wants An Account']);
+    Inquiry::factory()->create(['name' => 'Just A Question']);
+    $this->actingAs(User::factory()->admin()->create());
+    app()->setLocale('en_CA');
+
+    $component = Livewire::test('inquiry-inbox');
+
+    expect(substr_count($component->html(), 'data-test="account-request"'))->toBe(1);
+    $component->assertSeeInOrder(['Wants An Account', 'Account request'])
+        ->call('openInquiry', Inquiry::where('name', 'Wants An Account')->value('id'))
+        ->assertSeeInOrder(['inquiry-details', 'Account request'], false);
 });
 
 test('admins can delete an inquiry', function () {

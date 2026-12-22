@@ -17,6 +17,8 @@ return [
     'readPrivacyPolicyLabel' => 'Read our privacy policy',
     'sendingLabel' => 'Sending…',
     'tooManyInquiriesLabel' => 'You have sent several messages in a short time. Please try again in an hour.',
+    'wantsAccountDescription' => 'Accounts are created by our team. Tick this box and we will create yours.',
+    'wantsAccountLabel' => 'I would like to register',
     'writeToUsLabel' => 'Write to us',
 
 ];

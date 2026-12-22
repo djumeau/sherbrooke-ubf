@@ -10,8 +10,6 @@ return [
     'descriptionLabel' => 'Enter your email and password below to log in',
     'forgotYourPasswordLabel' => 'Forgot your password?',
     'headingLabel' => 'Log in to your account',
-    'noAccountYetLabel' => 'Don\'t have an account?',
     'rememberMeLabel' => 'Remember me',
-    'signUpLabel' => 'Sign up',
 
 ];

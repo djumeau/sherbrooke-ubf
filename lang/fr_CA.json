@@ -1,4 +1,5 @@
 {
+    "accountRequestLabel": "Demande de compte",
     "addPasskeyLabel": "Ajouter une clé d’accès",
     "adminLabel": "Administrateur",
     "allRightsReservedLabel": "Tous droits réservés.",
@@ -99,5 +100,6 @@
     "verifyEmailButtonLabel": "Confirmer l’adresse courriel",
     "verifyEmailInstructionsLabel": "Cliquez sur le bouton ci-dessous pour confirmer votre adresse courriel.",
     "verifyEmailSubjectLabel": "Confirmez votre adresse courriel",
+    "wantsAccountYesLabel": "la personne souhaite s’inscrire",
     "yourMessageLabel": "Votre message"
 }

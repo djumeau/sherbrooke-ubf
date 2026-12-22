@@ -19,6 +19,7 @@ use Illuminate\Support\Carbon;
  * @property string $email
  * @property InquiryCategory $category
  * @property string $message
+ * @property bool $wants_account Whether the visitor asked for an account ("I would like to register").
  * @property string $locale
  * @property Carbon|null $read_at
  * @property bool $responded
@@ -27,7 +28,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'category', 'message', 'locale'])]
+#[Fillable(['name', 'email', 'category', 'message', 'wants_account', 'locale'])]
 class Inquiry extends Model
 {
     /** @use HasFactory<InquiryFactory> */
@@ -42,6 +43,7 @@ class Inquiry extends Model
     {
         return [
             'category' => InquiryCategory::class,
+            'wants_account' => 'boolean',
             'read_at' => 'datetime',
             'responded' => 'boolean',
             'responded_at' => 'datetime',

@@ -10,8 +10,6 @@ return [
     'descriptionLabel' => 'Entrez votre adresse courriel et votre mot de passe ci-dessous pour vous connecter',
     'forgotYourPasswordLabel' => 'Mot de passe oublié?',
     'headingLabel' => 'Connectez-vous à votre compte',
-    'noAccountYetLabel' => 'Vous n’avez pas de compte?',
     'rememberMeLabel' => 'Se souvenir de moi',
-    'signUpLabel' => 'S’inscrire',
 
 ];

@@ -28,6 +28,16 @@ class InquiryFactory extends Factory
     }
 
     /**
+     * Indicate that the visitor asked for an account ("I would like to register").
+     */
+    public function wantsAccount(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'wants_account' => true,
+        ]);
+    }
+
+    /**
      * Indicate that an admin has opened the inquiry.
      */
     public function read(): static

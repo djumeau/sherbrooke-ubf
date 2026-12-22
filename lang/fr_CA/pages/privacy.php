@@ -15,8 +15,8 @@ return [
     'collectedHeadingLabel' => '1. Les renseignements que nous recueillons',
     'collectedIntroductionLabel' => 'Vous pouvez consulter toutes les pages publiques sans compte et sans nous donner de renseignements personnels. Nous recueillons des renseignements seulement dans les cas suivants :',
     'collectedItemsLabel' => [
-        'Formulaire de contact : votre nom, votre adresse courriel, la catégorie choisie, votre message, la langue de la page et la date d’envoi. Lorsque nous le traitons, nous notons aussi quand il a été ouvert, notre réponse et la date de celle-ci. Votre adresse IP sert à limiter le nombre de messages envoyés en peu de temps : elle est conservée une heure seulement et n’est pas enregistrée avec votre message.',
-        'Compte : si vous en créez un, votre nom, votre adresse courriel et votre mot de passe, sous une forme chiffrée (hachée) que personne ne peut lire. Si vous les activez, l’authentification à deux facteurs et les clés d’accès sont enregistrées sous une forme protégée.',
+        'Formulaire de contact : votre nom, votre adresse courriel, la catégorie choisie, votre message, si vous avez coché « Je souhaite m’inscrire », la langue de la page et la date d’envoi. Lorsque nous le traitons, nous notons aussi quand il a été ouvert, notre réponse et la date de celle-ci. Votre adresse IP sert à limiter le nombre de messages envoyés en peu de temps : elle est conservée une heure seulement et n’est pas enregistrée avec votre message.',
+        'Compte : l’inscription n’est pas ouverte au public. Un administrateur crée votre compte lorsque vous en faites la demande avec le formulaire de contact (« Je souhaite m’inscrire »). Il contient votre nom, votre adresse courriel, votre profil (invité, membre, responsable ou administrateur, qui détermine ce que vous pouvez voir) et votre mot de passe, sous une forme chiffrée (hachée) que personne ne peut lire. Si vous les activez, l’authentification à deux facteurs et les clés d’accès sont enregistrées sous une forme protégée.',
         'Témoins (cookies) : seulement ceux dont le site a besoin. L’un garde votre visite ouverte et protège les formulaires contre les requêtes falsifiées; il expire après 2 heures d’inactivité. Si vous cochez « Se souvenir de moi » en vous connectant, un second vous garde connecté jusqu’à ce que vous vous déconnectiez. Aucun témoin ne sert à la publicité ni aux statistiques.',
         'Préférence d’affichage : sur les pages du compte, votre choix d’affichage clair ou sombre est enregistré dans votre propre navigateur, et non sur nos serveurs.',
         'Données techniques : chaque visite ouvre une session sur notre serveur, qui enregistre votre adresse IP et le type de navigateur, et qui est supprimée lorsqu’elle expire. Notre hébergeur conserve aussi les journaux habituels du serveur (adresse IP, pages demandées, erreurs) pour assurer le bon fonctionnement et la sécurité du site.',
@@ -26,7 +26,7 @@ return [
     'purposesIntroductionLabel' => 'Nous utilisons vos renseignements uniquement pour :',
     'purposesItemsLabel' => [
         'répondre par courriel aux messages que vous nous envoyez avec le formulaire de contact, dans la langue dans laquelle vous avez écrit;',
-        'vous connecter à votre compte et envoyer les courriels dont il a besoin : la confirmation de votre adresse courriel et la réinitialisation de votre mot de passe;',
+        'créer le compte que vous avez demandé, vous y connecter et envoyer les courriels dont il a besoin : la confirmation de votre adresse courriel et la réinitialisation de votre mot de passe;',
         'afficher le site dans la langue que vous avez choisie;',
         'protéger le site contre le pourriel et les abus : le formulaire de contact utilise un champ caché et une limite de 5 messages par heure, sans service de vérification externe (CAPTCHA).',
     ],

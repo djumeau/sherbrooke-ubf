@@ -24,6 +24,11 @@ new class extends Component {
     public string $message = '';
 
     /**
+     * "I would like to register": asks an Admin to create an account; nothing is created yet.
+     */
+    public bool $wantsAccount = false;
+
+    /**
      * Hidden from people; a robot that fills it in gets the success message, and nothing is stored.
      */
     public string $website = '';
@@ -40,6 +45,7 @@ new class extends Component {
             'email' => ['required', 'string', 'email', 'max:255'],
             'category' => ['required', Rule::enum(InquiryCategory::class)],
             'message' => ['required', 'string', 'max:5000'],
+            'wantsAccount' => ['boolean'],
         ];
     }
 
@@ -63,7 +69,14 @@ new class extends Component {
 
         RateLimiter::hit($rateLimiterKey, 3600);
 
-        $inquiry = Inquiry::create([...$validated, 'locale' => app()->getLocale()]);
+        $inquiry = Inquiry::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'category' => $validated['category'],
+            'message' => $validated['message'],
+            'wants_account' => $validated['wantsAccount'],
+            'locale' => app()->getLocale(),
+        ]);
 
         $copyEmail = Setting::get(Setting::INQUIRY_COPY_EMAIL) ?? config('mail.from.address');
 
@@ -76,7 +89,7 @@ new class extends Component {
             }
         }
 
-        $this->reset('name', 'email', 'category', 'message');
+        $this->reset('name', 'email', 'category', 'message', 'wantsAccount');
         $this->sent = true;
     }
 }; ?>
@@ -100,6 +113,8 @@ new class extends Component {
             </flux:select>
 
             <flux:textarea wire:model="message" :label="__('messageLabel')" rows="6" required />
+
+            <flux:checkbox wire:model="wantsAccount" :label="__('pages/contact.wantsAccountLabel')" :description="__('pages/contact.wantsAccountDescription')" data-test="wants-account" />
 
             {{-- Hidden from people and screen readers; see $website above. --}}
             <div class="hidden" aria-hidden="true">

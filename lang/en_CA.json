@@ -1,4 +1,5 @@
 {
+    "accountRequestLabel": "Account request",
     "addPasskeyLabel": "Add passkey",
     "adminLabel": "Admin",
     "allRightsReservedLabel": "All rights reserved.",
@@ -99,5 +100,6 @@
     "verifyEmailButtonLabel": "Verify Email Address",
     "verifyEmailInstructionsLabel": "Please click the button below to verify your email address.",
     "verifyEmailSubjectLabel": "Verify your email address",
+    "wantsAccountYesLabel": "the visitor would like to register",
     "yourMessageLabel": "Your message"
 }

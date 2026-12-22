@@ -15,8 +15,8 @@ return [
     'collectedHeadingLabel' => '1. The information we collect',
     'collectedIntroductionLabel' => 'You can read every public page without an account and without giving us any personal information. We collect information only in the following cases:',
     'collectedItemsLabel' => [
-        'Contact form: your name, your email address, the category you choose, your message, the language of the page and the date it was sent. When we handle it, we also record when it was opened, our reply and when it was sent. Your IP address is used to limit the number of messages sent in a short time: it is kept for one hour only, and is not stored with your message.',
-        'Account: if you create one, your name, your email address and your password, in encrypted (hashed) form that no one can read. If you turn them on, two-factor authentication and passkeys are stored in a protected form.',
+        'Contact form: your name, your email address, the category you choose, your message, whether you ticked "I would like to register", the language of the page and the date it was sent. When we handle it, we also record when it was opened, our reply and when it was sent. Your IP address is used to limit the number of messages sent in a short time: it is kept for one hour only, and is not stored with your message.',
+        'Account: accounts are not open to public registration. An Administrator creates yours when you ask for one with the contact form ("I would like to register"). It holds your name, your email address, your profile (Guest, Member, Leader or Administrator, which decides what you can see) and your password, in encrypted (hashed) form that no one can read. If you turn them on, two-factor authentication and passkeys are stored in a protected form.',
         'Cookies: only the ones the site needs. One keeps your visit open and protects forms against forged requests; it expires after 2 hours of inactivity. If you tick "Remember me" when signing in, a second one keeps you signed in until you sign out. No cookie is used for advertising or statistics.',
         'Display preference: on account pages, your choice of light or dark display is saved in your own browser, not on our servers.',
         'Technical data: each visit opens a session on our server, which records your IP address and the type of browser, and is deleted once it expires. Our hosting provider also keeps standard server logs (IP address, pages requested, errors) to keep the site running and secure.',
@@ -26,7 +26,7 @@ return [
     'purposesIntroductionLabel' => 'We use your information only to:',
     'purposesItemsLabel' => [
         'reply to the messages you send us through the contact form, by email, in the language you wrote in;',
-        'sign you in to your account and send the emails it needs: confirming your email address and resetting your password;',
+        'create the account you asked for, sign you in to it and send the emails it needs: confirming your email address and resetting your password;',
         'show the site in the language you chose;',
         'protect the site against spam and abuse: the contact form uses a hidden field and a limit of 5 messages an hour, without any outside verification service (CAPTCHA).',
     ],
