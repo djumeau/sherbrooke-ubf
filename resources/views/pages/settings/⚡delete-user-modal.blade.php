@@ -19,6 +19,13 @@ new class extends Component {
             'password' => $this->currentPasswordRules(),
         ]);
 
+        // The form hides the button for the only Admin; this also covers a stale page.
+        if (Auth::user()->isOnlyAdmin()) {
+            $this->addError('password', __('pages/settings/profile.onlyAdminLabel'));
+
+            return;
+        }
+
         tap(Auth::user(), $logout(...))->delete();
 
         $this->redirect('/', navigate: true);

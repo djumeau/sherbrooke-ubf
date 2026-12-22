@@ -13,6 +13,7 @@ return [
     'deleteAccountLabel' => 'Supprimer le compte',
     'descriptionLabel' => 'Modifiez votre nom et votre adresse courriel',
     'emailUnverifiedLabel' => 'Votre adresse courriel n’a pas été vérifiée.',
+    'onlyAdminLabel' => 'Vous êtes le seul administrateur. Créez un nouvel utilisateur et attribuez-lui le profil Administrateur.',
     'resendVerificationPromptLabel' => 'Cliquez ici pour renvoyer le courriel de vérification.',
     'roleLabel' => 'Rôle : :role',
     'titleLabel' => 'Paramètres du profil',

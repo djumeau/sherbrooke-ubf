@@ -42,6 +42,7 @@
     "footerNavigationLabel": "Footer navigation",
     "guestLabel": "Guest",
     "homeLabel": "Home",
+    "inquiriesLabel": "Inquiries",
     "inquiryReplySubjectLabel": "Reply to your message to :siteTitle",
     "invalidCredentialFormatLabel": "Invalid credential format.",
     "languageLabel": "Language",

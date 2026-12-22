@@ -13,7 +13,6 @@ return [
     'copyEmailDescriptionLabel' => 'Each new inquiry is also sent to this address. Leave it empty to send it to the site\'s own address.',
     'copyEmailLabel' => 'Send a copy of each inquiry to',
     'inquiriesDescriptionLabel' => 'Messages sent through the contact form.',
-    'inquiriesLabel' => 'Inquiries',
     'noInquiriesLabel' => 'No inquiries yet.',
     'readLabel' => 'Read',
     'receivedLabel' => 'Received',

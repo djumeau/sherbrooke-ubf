@@ -13,6 +13,7 @@ return [
     'deleteAccountLabel' => 'Delete account',
     'descriptionLabel' => 'Update your name and email address',
     'emailUnverifiedLabel' => 'Your email address is unverified.',
+    'onlyAdminLabel' => 'You are the only administrator. Create a new user and assign the Administrator profile to them.',
     'resendVerificationPromptLabel' => 'Click here to re-send the verification email.',
     'roleLabel' => 'Role: :role',
     'titleLabel' => 'Profile settings',

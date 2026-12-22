@@ -58,7 +58,7 @@ Gates in `App\Providers\AppServiceProvider`: `view-users` (Leader, Admin) for th
 4. **Send set-password link**: emails the user a new 60-minute link to choose their password, in the account's language (`users.locale`), for a user who lost theirs or whose link expired.
 5. **Suspend** (after a confirmation) and **Reactivate**: a suspended account (`users.suspended_at`) is signed out at its next request and cannot sign in, by password, passkey or "Remember me" (`App\Http\Middleware\EnsureAccountIsActive`, on every web request). The sign-in page then says the account is suspended. Nothing else about the account changes.
 6. **Delete**: after a confirmation.
-7. An Admin cannot change, suspend or delete their own account on this page; their own is managed from their settings. So the site always keeps at least one Admin.
+7. An Admin cannot change, suspend or delete their own account on this page; their own is managed from their settings. In the settings, the only active Admin (a suspended Admin doesn't count, `User::isOnlyAdmin()`) cannot delete their account: instead of the button, a message says "You are the only administrator. Create a new user and assign the Administrator profile to them." So the site always keeps at least one Admin (owner, 2026-12-22).
 
 ## 5. Acceptance criteria (draft)
 

@@ -129,3 +129,41 @@ test('correct password must be provided to delete account', function () {
 
     expect($user->fresh())->not->toBeNull();
 });
+
+test('the only active admin is told to create another admin instead of being offered to delete their account', function () {
+    $this->actingAs(User::factory()->admin()->create());
+    User::factory()->admin()->suspended()->create();
+
+    $response = $this->get('/en/settings/profile');
+
+    $response->assertOk()
+        ->assertSee('You are the only administrator. Create a new user and assign the Administrator profile to them.')
+        ->assertDontSee('data-test="delete-user-button"', false);
+});
+
+test('the only active admin cannot delete their account', function () {
+    $admin = User::factory()->admin()->create();
+    $this->actingAs($admin);
+
+    $response = Livewire::test('pages::settings.delete-user-modal')
+        ->set('password', 'password')
+        ->call('deleteUser');
+
+    $response->assertHasErrors(['password']);
+    expect($admin->fresh())->not->toBeNull();
+    $this->assertAuthenticatedAs($admin);
+});
+
+test('an admin can delete their account when another active admin remains', function () {
+    $admin = User::factory()->admin()->create();
+    User::factory()->admin()->create();
+    $this->actingAs($admin);
+
+    $this->get('/en/settings/profile')->assertSee('data-test="delete-user-button"', false);
+    $response = Livewire::test('pages::settings.delete-user-modal')
+        ->set('password', 'password')
+        ->call('deleteUser');
+
+    $response->assertHasNoErrors()->assertRedirect('/');
+    expect($admin->fresh())->toBeNull();
+});

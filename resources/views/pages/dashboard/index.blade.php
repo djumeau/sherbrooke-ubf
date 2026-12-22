@@ -1,4 +1,4 @@
-<x-layouts::app :title="__('dashboardLabel')">
+<x-layouts::app :title="Gate::allows('manage-inquiries') ? __('inquiriesLabel') : __('dashboardLabel')">
     {{-- Admins manage contact-form inquiries here (docs/features/07-inquiries.md); other accounts see placeholders until Feature 08. --}}
     @can('manage-inquiries')
         <livewire:inquiry-inbox />

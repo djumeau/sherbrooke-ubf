@@ -201,7 +201,7 @@ new class extends Component {
 
 <section class="flex w-full flex-col gap-8" data-test="inquiry-inbox">
     <div>
-        <flux:heading size="xl" level="1">{{ __('pages/dashboard.inquiriesLabel') }}</flux:heading>
+        <flux:heading size="xl" level="1">{{ __('inquiriesLabel') }}</flux:heading>
         <flux:subheading>{{ __('pages/dashboard.inquiriesDescriptionLabel') }}</flux:subheading>
     </div>
 

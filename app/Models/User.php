@@ -69,6 +69,19 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     }
 
     /**
+     * Whether this is the site's only active Admin: deleting it would leave no one able to manage the site.
+     * A suspended Admin can't sign in, so it doesn't count.
+     */
+    public function isOnlyAdmin(): bool
+    {
+        return $this->isAdmin() && ! static::query()
+            ->where('role', UserRole::Admin)
+            ->whereNull('suspended_at')
+            ->whereKeyNot($this->getKey())
+            ->exists();
+    }
+
+    /**
      * Whether an Admin has suspended the account: it cannot sign in until it is reactivated.
      */
     public function isSuspended(): bool

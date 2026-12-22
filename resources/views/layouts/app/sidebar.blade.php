@@ -7,9 +7,16 @@
 
         <flux:sidebar.nav>
             <flux:sidebar.group :heading="__('membersLabel')" class="grid">
-                <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                    {{ __('dashboardLabel') }}
-                </flux:sidebar.item>
+                {{-- For Admins the dashboard is the inquiry inbox, so it is named after it; others see the dashboard. --}}
+                @can('manage-inquiries')
+                    <flux:sidebar.item icon="inbox" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                        {{ __('inquiriesLabel') }}
+                    </flux:sidebar.item>
+                @else
+                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                        {{ __('dashboardLabel') }}
+                    </flux:sidebar.item>
+                @endcan
                 @can('view-users')
                     <flux:sidebar.item icon="users" :href="route('users')" :current="request()->routeIs('users')" wire:navigate>
                         {{ __('usersLabel') }}

@@ -13,7 +13,6 @@ return [
     'copyEmailDescriptionLabel' => 'Chaque nouvelle demande est aussi envoyée à cette adresse. Laissez vide pour l’envoyer à l’adresse du site.',
     'copyEmailLabel' => 'Envoyer une copie de chaque demande à',
     'inquiriesDescriptionLabel' => 'Messages envoyés par le formulaire de contact.',
-    'inquiriesLabel' => 'Demandes',
     'noInquiriesLabel' => 'Aucune demande pour l’instant.',
     'readLabel' => 'Lue',
     'receivedLabel' => 'Reçue le',

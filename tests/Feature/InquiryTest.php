@@ -416,3 +416,17 @@ test('the visitor\'s name and message are escaped in the dashboard and in the co
         ->not->toContain('<script>alert("name")</script>')
         ->not->toContain('<script>alert("message")</script>');
 });
+
+test('the dashboard is named after the inquiry inbox for admins, and stays the dashboard for other profiles', function (string $role, string $name, string $otherName) {
+    $this->actingAs(User::factory()->state(['role' => $role])->create());
+
+    $response = $this->get('/fr/dashboard');
+
+    $response->assertOk()
+        ->assertSee("<title>\n            {$name} - CBU Sherbrooke", false)
+        ->assertSeeInOrder(['data-flux-sidebar-item', $name], false)
+        ->assertDontSee(">{$otherName}<", false);
+})->with([
+    'admin' => ['admin', 'Demandes', 'Tableau'],
+    'member' => ['member', 'Tableau', 'Demandes'],
+]);
