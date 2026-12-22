@@ -27,6 +27,10 @@ The address decides the language: `/fr/…` or `/en/…` (see [LOCALIZATION.md](
 
 [public/robots.txt](../public/robots.txt) lets every crawler in and gives the sitemap's address.
 
+## Search Console
+
+[Search Console](https://search.google.com/search-console) has a Domain property for `sherbrooke.university-bible-fellowship.ca`, verified on 2026-12-22 with a TXT record (`google-site-verification=…`) in cPanel → **Zone Editor**, on the `sherbrooke.university-bible-fellowship.ca.` name. Keep that record: removing it ends the verification. It sits next to the subdomain's SPF record (`v=spf1 …`), which the site's mail needs; they are two separate records, and neither may be merged into the other.
+
 ## New public page
 
 1. Give it a `descriptionLabel` in `lang/en_CA/pages/<page>.php` and `lang/fr_CA/pages/<page>.php`, passed as `<x-layouts::public :description="…">`.
@@ -38,5 +42,5 @@ When a placeholder page such as the calendar becomes a real page, remove its `no
 ## Not done yet
 
 - **Structured data (JSON-LD):** event dates and places for Google, with the events calendar (Feature 03). The Montreal UBF site has an example in its `seo` component and `Event::structuredData()`.
-- **Search Console:** add a Domain property for `sherbrooke.university-bible-fellowship.ca`, verify it with the TXT record Google gives, in cPanel → **Zone Editor** (keep the record afterwards), then submit `https://sherbrooke.university-bible-fellowship.ca/sitemap.xml` under Indexing → Sitemaps.
+- **Search Console:** submit `sitemap.xml` under Indexing → Sitemaps once the sitemap is live on production.
 - **Page speed:** measure with [PageSpeed Insights](https://pagespeed.web.dev). Montreal UBF lets browsers keep images and Vite's files longer through `public/.htaccess`, and preloads its banner image.
