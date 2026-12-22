@@ -32,6 +32,11 @@ Route::prefix('{locale}')->group(function () {
         Route::view('dashboard', 'pages.dashboard.index')->name('dashboard');
     });
 
+    // Leaders and Admins see the accounts; only Admins manage them. See docs/features/08-admin-dashboard.md.
+    Route::livewire('users', 'pages::admin.users')
+        ->middleware(['auth', 'can:view-users'])
+        ->name('users');
+
     // The production host has no SSH, so Artisan runs from this Admin-only page. See docs/DEPLOYMENT.md.
     Route::livewire('maintenance', 'pages::admin.maintenance')
         ->middleware(['auth', 'can:use-maintenance-routes'])

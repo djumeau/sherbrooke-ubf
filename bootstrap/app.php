@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\SetLocale;
 use App\Support\PasskeyMessages;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -18,6 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             SetLocale::class,
+            // After SetLocale, so the sign-in page it redirects to is in the visitor's language.
+            EnsureAccountIsActive::class,
         ]);
 
         // URL defaults must be set before auth redirects (to the login page) and route model binding.

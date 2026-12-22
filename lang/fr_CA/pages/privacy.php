@@ -16,7 +16,7 @@ return [
     'collectedIntroductionLabel' => 'Vous pouvez consulter toutes les pages publiques sans compte et sans nous donner de renseignements personnels. Nous recueillons des renseignements seulement dans les cas suivants :',
     'collectedItemsLabel' => [
         'Formulaire de contact : votre nom, votre adresse courriel, la catégorie choisie, votre message, si vous avez coché « Je souhaite m’inscrire », la langue de la page et la date d’envoi. Lorsque nous le traitons, nous notons aussi quand il a été ouvert, notre réponse et la date de celle-ci. Votre adresse IP sert à limiter le nombre de messages envoyés en peu de temps : elle est conservée une heure seulement et n’est pas enregistrée avec votre message.',
-        'Compte : l’inscription n’est pas ouverte au public. Un administrateur crée votre compte lorsque vous en faites la demande avec le formulaire de contact (« Je souhaite m’inscrire »). Il contient votre nom, votre adresse courriel, votre profil (invité, membre, responsable ou administrateur, qui détermine ce que vous pouvez voir) et votre mot de passe, sous une forme chiffrée (hachée) que personne ne peut lire. Si vous les activez, l’authentification à deux facteurs et les clés d’accès sont enregistrées sous une forme protégée.',
+        'Compte : l’inscription n’est pas ouverte au public. Un administrateur crée votre compte lorsque vous en faites la demande avec le formulaire de contact (« Je souhaite m’inscrire »). Il contient votre nom, votre adresse courriel, votre profil (invité, membre, responsable ou administrateur, qui détermine ce que vous pouvez voir), la langue des courriels que nous vous envoyons, si le compte est suspendu, et votre mot de passe, sous une forme chiffrée (hachée) que personne ne peut lire. Si vous les activez, l’authentification à deux facteurs et les clés d’accès sont enregistrées sous une forme protégée.',
         'Témoins (cookies) : seulement ceux dont le site a besoin. L’un garde votre visite ouverte et protège les formulaires contre les requêtes falsifiées; il expire après 2 heures d’inactivité. Si vous cochez « Se souvenir de moi » en vous connectant, un second vous garde connecté jusqu’à ce que vous vous déconnectiez. Aucun témoin ne sert à la publicité ni aux statistiques.',
         'Préférence d’affichage : sur les pages du compte, votre choix d’affichage clair ou sombre est enregistré dans votre propre navigateur, et non sur nos serveurs.',
         'Données techniques : chaque visite ouvre une session sur notre serveur, qui enregistre votre adresse IP et le type de navigateur, et qui est supprimée lorsqu’elle expire. Notre hébergeur conserve aussi les journaux habituels du serveur (adresse IP, pages demandées, erreurs) pour assurer le bon fonctionnement et la sécurité du site.',
@@ -32,13 +32,13 @@ return [
     ],
 
     'accessHeadingLabel' => '3. Qui peut voir vos renseignements',
-    'accessTextLabel' => 'Seuls les administrateurs du site peuvent voir les messages envoyés avec le formulaire de contact et les comptes. Vos messages ne sont jamais publiés sur le site.',
+    'accessTextLabel' => 'Seuls les administrateurs du site peuvent voir les messages envoyés avec le formulaire de contact. Les responsables et les administrateurs peuvent voir la liste des comptes (nom, adresse courriel, profil et si le compte est suspendu); seuls les administrateurs peuvent changer un profil, suspendre un compte ou le supprimer. Vos messages ne sont jamais publiés sur le site.',
 
     'retentionHeadingLabel' => '4. Où vos renseignements sont conservés, et pendant combien de temps',
     'retentionIntroductionLabel' => 'Vos messages et votre compte sont conservés chez notre hébergeur Web, HostPapa, qui envoie aussi les courriels du site; ses serveurs peuvent se trouver à l’extérieur du Québec. Une copie de chaque message, avec votre nom et votre adresse courriel, est aussi envoyée à la boîte de réception de notre ministère, un compte Gmail fourni par Google, dont les serveurs se trouvent à l’extérieur du Québec.',
     'retentionItemsLabel' => [
         'Messages du formulaire de contact, et leur copie dans notre boîte de réception : conservés seulement le temps nécessaire pour y répondre et en assurer le suivi, puis supprimés par un administrateur. Vous pouvez nous demander de les supprimer plus tôt (voir la section 7).',
-        'Compte : conservé tant qu’il est ouvert. Vous pouvez le supprimer vous-même en tout temps dans les paramètres de votre compte.',
+        'Compte : conservé tant qu’il est ouvert, y compris pendant une suspension. Vous pouvez le supprimer vous-même en tout temps dans les paramètres de votre compte, ou un administrateur peut le supprimer.',
         'Sessions : supprimées après 2 heures d’inactivité. L’adresse IP utilisée pour limiter les messages : une heure.',
     ],
 

@@ -16,7 +16,7 @@ return [
     'collectedIntroductionLabel' => 'You can read every public page without an account and without giving us any personal information. We collect information only in the following cases:',
     'collectedItemsLabel' => [
         'Contact form: your name, your email address, the category you choose, your message, whether you ticked "I would like to register", the language of the page and the date it was sent. When we handle it, we also record when it was opened, our reply and when it was sent. Your IP address is used to limit the number of messages sent in a short time: it is kept for one hour only, and is not stored with your message.',
-        'Account: accounts are not open to public registration. An Administrator creates yours when you ask for one with the contact form ("I would like to register"). It holds your name, your email address, your profile (Guest, Member, Leader or Administrator, which decides what you can see) and your password, in encrypted (hashed) form that no one can read. If you turn them on, two-factor authentication and passkeys are stored in a protected form.',
+        'Account: accounts are not open to public registration. An Administrator creates yours when you ask for one with the contact form ("I would like to register"). It holds your name, your email address, your profile (Guest, Member, Leader or Administrator, which decides what you can see), the language of the emails we send you, whether the account is suspended, and your password, in encrypted (hashed) form that no one can read. If you turn them on, two-factor authentication and passkeys are stored in a protected form.',
         'Cookies: only the ones the site needs. One keeps your visit open and protects forms against forged requests; it expires after 2 hours of inactivity. If you tick "Remember me" when signing in, a second one keeps you signed in until you sign out. No cookie is used for advertising or statistics.',
         'Display preference: on account pages, your choice of light or dark display is saved in your own browser, not on our servers.',
         'Technical data: each visit opens a session on our server, which records your IP address and the type of browser, and is deleted once it expires. Our hosting provider also keeps standard server logs (IP address, pages requested, errors) to keep the site running and secure.',
@@ -32,13 +32,13 @@ return [
     ],
 
     'accessHeadingLabel' => '3. Who can see your information',
-    'accessTextLabel' => 'Only the site\'s Administrators can see the messages sent through the contact form and the accounts. Your messages are never published on the site.',
+    'accessTextLabel' => 'Only the site\'s Administrators can see the messages sent through the contact form. Leaders and Administrators can see the list of accounts (name, email address, profile and whether the account is suspended); only Administrators can change a profile, suspend an account or delete it. Your messages are never published on the site.',
 
     'retentionHeadingLabel' => '4. Where your information is kept, and for how long',
     'retentionIntroductionLabel' => 'Your messages and your account are stored with our web hosting provider, HostPapa, which also sends the site\'s emails; its servers may be located outside Quebec. A copy of each message, with your name and email address, is also sent to our ministry\'s inbox, a Gmail account provided by Google, whose servers are located outside Quebec.',
     'retentionItemsLabel' => [
         'Contact form messages, and their copy in our inbox: kept only as long as we need to reply and follow up, then deleted by an Administrator. You can ask us to delete them sooner (see section 7).',
-        'Account: kept as long as it is open. You can delete it yourself at any time from your account settings.',
+        'Account: kept as long as it is open, including while it is suspended. You can delete it yourself at any time from your account settings, or an Administrator can delete it.',
         'Sessions: deleted after 2 hours of inactivity. The IP address used to limit messages: one hour.',
     ],
 

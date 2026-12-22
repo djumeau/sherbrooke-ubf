@@ -1,18 +1,16 @@
 <?php
 
+use App\Actions\InviteUser;
 use App\Enums\UserRole;
-use App\Mail\AccountCreated;
 use App\Mail\InquiryReply;
 use App\Models\Inquiry;
 use App\Models\Setting;
 use App\Models\User;
-use App\Support\Locales;
 use Flux\Flux;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
@@ -113,11 +111,10 @@ new class extends Component {
     }
 
     /**
-     * Creates the account asked for in the inquiry, then emails the new user, in the language of the inquiry,
-     * a link to choose their own password. The account is verified: only its owner can follow that link.
-     * The inquiry itself is left as it is; the Admin still replies to it.
+     * Creates the account asked for in the inquiry, in the inquiry's language, then emails the new user a link to
+     * choose their own password (App\Actions\InviteUser). The inquiry itself is left as it is; the Admin still replies.
      */
-    public function createUser(): void
+    public function createUser(InviteUser $inviteUser): void
     {
         Gate::authorize('manage-inquiries');
 
@@ -130,25 +127,11 @@ new class extends Component {
             'newUserRole' => ['required', Rule::enum(UserRole::class)],
         ]);
 
-        // A random password no one knows: the new user chooses their own from the email.
-        $user = new User(['name' => $validated['newUserName'], 'email' => $validated['newUserEmail'], 'password' => Str::password(32)]);
-        $user->forceFill(['role' => $validated['newUserRole'], 'email_verified_at' => now()])->save();
+        $user = $inviteUser->create($validated['newUserName'], $validated['newUserEmail'], UserRole::from($validated['newUserRole']), $inquiry->locale);
 
-        $broker = config('fortify.passwords');
-        $setPasswordUrl = route('password.reset', [
-            'locale' => Locales::segmentForLocale($inquiry->locale),
-            'token' => Password::broker($broker)->createToken($user),
-            'email' => $user->email,
-        ]);
-
-        try {
-            Mail::to($user->email, $user->name)->locale($inquiry->locale)
-                ->send(new AccountCreated($user, $setPasswordUrl, (int) config("auth.passwords.{$broker}.expire")));
-            Flux::toast(variant: 'success', text: __('pages/dashboard.userCreatedLabel', ['email' => $user->email]));
-        } catch (Throwable $exception) {
-            report($exception);
-            Flux::toast(variant: 'warning', text: __('pages/dashboard.userCreatedEmailFailedLabel', ['email' => $user->email]));
-        }
+        $inviteUser->sendSetPasswordLink($user)
+            ? Flux::toast(variant: 'success', text: __('userCreatedLabel', ['email' => $user->email]))
+            : Flux::toast(variant: 'warning', text: __('userCreatedEmailFailedLabel', ['email' => $user->email]));
 
         $this->cancelAddingUser();
     }
@@ -243,12 +226,12 @@ new class extends Component {
     @else
         <flux:table :paginate="$inquiries">
             <flux:table.columns>
-                <flux:table.column><span class="sr-only">{{ __('pages/dashboard.statusLabel') }}</span></flux:table.column>
+                <flux:table.column><span class="sr-only">{{ __('statusLabel') }}</span></flux:table.column>
                 <flux:table.column>{{ __('nameLabel') }}</flux:table.column>
                 <flux:table.column>{{ __('emailLabel') }}</flux:table.column>
                 <flux:table.column>{{ __('categoryLabel') }}</flux:table.column>
                 <flux:table.column>{{ __('pages/dashboard.receivedLabel') }}</flux:table.column>
-                <flux:table.column><span class="sr-only">{{ __('pages/dashboard.actionsLabel') }}</span></flux:table.column>
+                <flux:table.column><span class="sr-only">{{ __('actionsLabel') }}</span></flux:table.column>
             </flux:table.columns>
 
             <flux:table.rows>
@@ -286,7 +269,7 @@ new class extends Component {
                                     @if (in_array(Str::lower($inquiry->email), $existingAccountEmails, true))
                                         <flux:button size="sm" icon="check" disabled data-test="account-created">{{ __('pages/dashboard.accountCreatedLabel') }}</flux:button>
                                     @else
-                                        <flux:button size="sm" icon="user-plus" wire:click="startAddingUser({{ $inquiry->id }})" data-test="add-user">{{ __('pages/dashboard.addUserLabel') }}</flux:button>
+                                        <flux:button size="sm" icon="user-plus" wire:click="startAddingUser({{ $inquiry->id }})" data-test="add-user">{{ __('addUserLabel') }}</flux:button>
                                     @endif
                                 @endif
                                 <flux:button size="sm" icon="eye" wire:click="openInquiry({{ $inquiry->id }})" data-test="view-inquiry">{{ __('pages/dashboard.viewLabel') }}</flux:button>
@@ -386,7 +369,7 @@ new class extends Component {
             @if ($addingUserForId !== null)
                 <form wire:submit="createUser" class="flex flex-col gap-6" data-test="add-user-form">
                     <div>
-                        <flux:heading size="lg" level="2" id="add-user-modal-heading">{{ __('pages/dashboard.addUserHeadingLabel') }}</flux:heading>
+                        <flux:heading size="lg" level="2" id="add-user-modal-heading">{{ __('addUserHeadingLabel') }}</flux:heading>
                         <flux:text class="mt-2">{{ __('pages/dashboard.addUserDescriptionLabel') }}</flux:text>
                     </div>
 
@@ -401,7 +384,7 @@ new class extends Component {
 
                     <div class="flex justify-end gap-2">
                         <flux:button variant="ghost" wire:click="cancelAddingUser">{{ __('cancelLabel') }}</flux:button>
-                        <flux:button type="submit" variant="primary" icon="user-plus" data-test="create-user">{{ __('pages/dashboard.createAccountLabel') }}</flux:button>
+                        <flux:button type="submit" variant="primary" icon="user-plus" data-test="create-user">{{ __('createAccountLabel') }}</flux:button>
                     </div>
                 </form>
             @endif

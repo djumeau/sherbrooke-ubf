@@ -10,6 +10,11 @@
                 <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
                     {{ __('dashboardLabel') }}
                 </flux:sidebar.item>
+                @can('view-users')
+                    <flux:sidebar.item icon="users" :href="route('users')" :current="request()->routeIs('users')" wire:navigate>
+                        {{ __('usersLabel') }}
+                    </flux:sidebar.item>
+                @endcan
             </flux:sidebar.group>
 
             @can('use-maintenance-routes')

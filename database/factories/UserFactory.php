@@ -88,4 +88,14 @@ class UserFactory extends Factory
             'role' => UserRole::Admin,
         ]);
     }
+
+    /**
+     * Indicate that an Admin has suspended the account.
+     */
+    public function suspended(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'suspended_at' => now(),
+        ]);
+    }
 }

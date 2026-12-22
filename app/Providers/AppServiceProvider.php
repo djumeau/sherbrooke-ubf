@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use App\Support\Locales;
 use Carbon\CarbonImmutable;
@@ -48,6 +49,9 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('use-maintenance-routes', fn (User $user): bool => $user->isAdmin());
         Gate::define('manage-inquiries', fn (User $user): bool => $user->isAdmin());
+        // The Users page: Leaders and Admins see the list; only Admins add, change, suspend or delete accounts.
+        Gate::define('view-users', fn (User $user): bool => in_array($user->role, [UserRole::Leader, UserRole::Admin], true));
+        Gate::define('manage-users', fn (User $user): bool => $user->isAdmin());
     }
 
     /**
