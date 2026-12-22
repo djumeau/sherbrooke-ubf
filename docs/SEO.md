@@ -9,6 +9,7 @@ Every page's `<head>` comes from [layout.blade.php](../resources/views/layout.bl
 - `title`: shown as "Page - CBU Sherbrooke" in French, or "Page - Sherbrooke UBF" in English. The home page passes none and shows the site title alone.
 - `description`: the page's own text, in `lang/*/pages/<page>.php` (`descriptionLabel`). Tags are stripped and the text is cut to 160 characters. A page with a description also gets the hreflang links and the Open Graph tags.
 - `image`: the picture of link previews, as a full address. Pages without one use the Sherbrooke illustration (`images/sherbrooke-illustration-winter-1400.webp`), with its size and its description (`sherbrookeIllustrationAltLabel`) for `og:image:width`, `og:image:height` and `og:image:alt`. A page's own picture gets none of these three tags.
+- `structured-data`: schema.org data for search engines, printed as JSON-LD (see [Structured data](#structured-data)). Pages with `noindex` leave it out.
 - `noindex`: keeps a page out of search engines. The calendar placeholder has it, and so does every page of the account and login layouts (dashboard, settings, login, register, …).
 
 The layout also writes:
@@ -16,6 +17,19 @@ The layout also writes:
 - the canonical address: the page's address without its query string, so `?utm_source=…` links count as the same page. Pages with `noindex` have none;
 - the hreflang links: the page in French (`fr-CA`) and English (`en-CA`), also without the query string, and French, the site's default language, as `x-default`;
 - `twitter:card` with `summary_large_image`, which many apps (Slack, Discord, iMessage, …) read for large link previews.
+
+## Structured data
+
+[App\Support\StructuredData](../app/Support/StructuredData.php) builds the data; the layout prints it in the `<head>` as `<script type="application/ld+json">`. Text is escaped so it can't end the tag early.
+
+The homepage gives, in its language:
+
+- **WebSite**: the site's name ("CBU Sherbrooke" in French, "Sherbrooke UBF" in English), the other language's name as `alternateName`, and the site's address. Google can show this name in search results instead of the address.
+- **Organization**: the same names, the homepage address, the logo of the page language (`favicons/cbu-apple-touch-icon.png` or `favicons/ubf-apple-touch-icon.png`), the home page description, the city (Sherbrooke, QC), and the public pages in `config/ministry.php` (Instagram, WhatsApp) as `sameAs`.
+
+It gives no street address: the ministry meets in a public venue but has no premises of its own.
+
+Check it with Google's [Rich Results Test](https://search.google.com/test/rich-results) or the [Schema Markup Validator](https://validator.schema.org), on the production address.
 
 ## Languages
 
@@ -54,4 +68,4 @@ The `.htaccess` rules run only on the production server (Apache); Herd serves th
 
 ## Not done yet
 
-- **Structured data (JSON-LD):** event dates and places for Google, with the events calendar (Feature 03). The Montreal UBF site has an example in its `seo` component and `Event::structuredData()`.
+- **Event structured data:** event dates and places for Google, with the event pages of the events calendar (Feature 03). Google reads events from a page about each event, so the homepage's hand-written events have none. The Montreal UBF site has an example in `Event::structuredData()`.

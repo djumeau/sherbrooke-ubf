@@ -33,6 +33,7 @@ class Layout extends Component
      * @param  string|null  $description  The page summary for search engines and social sharing, already translated. When given, the page also gets social-sharing tags and links to its other languages.
      * @param  string|null  $image  Full address of the picture shown when the page is shared on social media; the Sherbrooke illustration when none is given.
      * @param  bool  $noindex  Keep the page out of search engines, e.g. a placeholder page.
+     * @param  array<string, mixed>|null  $structuredData  schema.org data for search engines (App\Support\StructuredData), left out on noindex pages.
      */
     public function __construct(
         public ?string $title = null,
@@ -40,6 +41,7 @@ class Layout extends Component
         public ?string $description = null,
         public ?string $image = null,
         public bool $noindex = false,
+        public ?array $structuredData = null,
     ) {}
 
     /**
@@ -106,6 +108,19 @@ class Layout extends Component
             'height' => self::DEFAULT_SHARE_IMAGE_HEIGHT,
             'alt' => __('sherbrookeIllustrationAltLabel'),
         ];
+    }
+
+    /**
+     * The structured data as JSON for its <script> tag. JSON_HEX_TAG writes < and > as \u003C and \u003E,
+     * so a text holding "</script>" can't end the tag early.
+     */
+    public function structuredDataJson(): ?string
+    {
+        if ($this->noindex || $this->structuredData === null) {
+            return null;
+        }
+
+        return json_encode($this->structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
     }
 
     public function render(): View|Closure|string

@@ -51,6 +51,11 @@
             <meta name="twitter:card" content="summary_large_image" />
         @endif
 
+        @if ($structuredDataJson() !== null)
+            {{-- JSON-LD: what the page is about, for search engines; not shown on the page. --}}
+            <script type="application/ld+json">{!! $structuredDataJson() !!}</script>
+        @endif
+
         <x-favicons />
 
         @fonts

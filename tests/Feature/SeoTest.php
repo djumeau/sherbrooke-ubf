@@ -71,3 +71,48 @@ test('the sitemap lists each public page in both languages with its language ver
         ->assertDontSee('calendar', false)
         ->assertDontSee('login', false);
 });
+
+test('the homepage tells search engines the site\'s name in each language, its logo and its public pages', function (string $segment, string $name, string $otherName, string $logo) {
+    config(['ministry.instagram_url' => 'https://www.instagram.com/example', 'ministry.whatsapp_url' => null]);
+
+    $response = $this->get("/{$segment}");
+
+    $response->assertOk();
+    $graph = collect(structuredDataOf($response->getContent())['@graph'])->keyBy('@type');
+    expect($graph['WebSite'])
+        ->name->toBe($name)
+        ->alternateName->toBe([$otherName])
+        ->url->toBe(url('/').'/')
+        ->and($graph['Organization'])
+        ->name->toBe($name)
+        ->url->toBe(url("/{$segment}"))
+        ->logo->toBe(asset("favicons/{$logo}-apple-touch-icon.png"))
+        ->sameAs->toBe(['https://www.instagram.com/example']);
+})->with([
+    'French' => ['fr', 'CBU Sherbrooke', 'Sherbrooke UBF', 'cbu'],
+    'English' => ['en', 'Sherbrooke UBF', 'CBU Sherbrooke', 'ubf'],
+]);
+
+test('structured data can\'t end its script tag early and is left out of pages kept out of search engines', function () {
+    $data = ['@context' => 'https://schema.org', '@type' => 'Thing', 'name' => '</script><script>alert(1)</script>'];
+
+    $indexed = $this->blade('<x-layout title="Test" :structured-data="$data">Content</x-layout>', ['data' => $data]);
+    $hidden = $this->blade('<x-layout title="Test" noindex :structured-data="$data">Content</x-layout>', ['data' => $data]);
+
+    $indexed->assertSee('\u003C/script\u003E', false)
+        ->assertDontSee('<script>alert(1)</script>', false);
+    expect(structuredDataOf((string) $indexed))->name->toBe('</script><script>alert(1)</script>');
+    $hidden->assertDontSee('application/ld+json', false);
+});
+
+/**
+ * The JSON-LD of a page, decoded.
+ *
+ * @return array<string, mixed>
+ */
+function structuredDataOf(string $html): array
+{
+    preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $matches);
+
+    return json_decode($matches[1] ?? 'null', true, flags: JSON_THROW_ON_ERROR);
+}
