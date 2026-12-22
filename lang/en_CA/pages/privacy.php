@@ -26,7 +26,7 @@ return [
     'purposesIntroductionLabel' => 'We use your information only to:',
     'purposesItemsLabel' => [
         'reply to the messages you send us through the contact form, by email, in the language you wrote in;',
-        'create the account you asked for, sign you in to it and send the emails it needs: confirming your email address and resetting your password;',
+        'create the account you asked for, sign you in to it and send the emails it needs: a link to choose your password when it is created, and password resets. No password is ever sent by email;',
         'show the site in the language you chose;',
         'protect the site against spam and abuse: the contact form uses a hidden field and a limit of 5 messages an hour, without any outside verification service (CAPTCHA).',
     ],

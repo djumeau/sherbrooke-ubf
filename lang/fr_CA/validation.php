@@ -200,6 +200,9 @@ return [
     'attributes' => [
         'category' => 'catégorie',
         'copyEmail' => 'adresse courriel',
+        'newUserName' => 'nom',
+        'newUserEmail' => 'adresse courriel',
+        'newUserRole' => 'profil',
         'message' => 'message',
         'reply' => 'réponse',
         'name' => 'nom',

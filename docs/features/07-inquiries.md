@@ -78,8 +78,8 @@ Only an Admin enrols a new user: accounts are not open to public registration. E
 **Dashboard (Admin only)**
 
 3. An inquiry with a registration request is flagged with an **Account request** badge in the inbox list and in its details, and the copy email says so, so the Admins see it without opening the inquiry.
-4. Its row has an **Add User** button, with a person icon (proposed: Flux's `user-plus`), next to **View** and **Delete**. Rows without a request have no such button.
-5. **Add User** creates the account from the inquiry's name and email address. Proposed, owner to confirm (§6): it opens a confirmation where the Admin picks the profile (Guest by default), checks the name and email, and creates the account; the new user receives an email in the language of their inquiry to set their own password, so no password is ever sent or seen; the button then shows that the account exists (for example "Account created", disabled), and a second account for the same email address is refused.
+4. Its row has an **Add User** button, with a person icon (Flux's `user-plus`), next to **View** and **Delete**. Rows without a request have no such button.
+5. **Add User** opens a confirmation filled in from the inquiry: name, email address and profile (Guest by default), which the Admin can change. **Create account** creates the account, already verified, with a random password no one knows. The new user receives an email (`App\Mail\AccountCreated`), in the language of their inquiry, with a link to choose their own password: Fortify's password-reset page, so the link expires after 60 minutes (`auth.passwords.users.expire`), and after that they use "Forgot your password?" on the sign-in page (owner, 2026-12-22). No password is ever sent or seen. The button then shows **Account created** (disabled). An email address that already has an account is refused. If the email can't be sent, the account is still created and the Admin is told that the user can use "Forgot your password?".
 6. Creating the account doesn't reply to the inquiry, mark it as responded or delete it: the Admin still handles the message itself as in §4.
 
 **Follows from this**
@@ -87,7 +87,7 @@ Only an Admin enrols a new user: accounts are not open to public registration. E
 - Public registration is off (Fortify's registration feature in `config/fortify.php`, and the login page's "Sign up" link), so an Admin is the only way in (owner, 2026-12-22).
 - The privacy policy (`lang/*/pages/privacy.php`) says that accounts are created by an Admin on request, and that a registration request is kept with the inquiry.
 
-**Status (2026-12-22):** items 1 to 3 and registration off are built. Items 4 and 5 (**Add User**) wait for question 7 (§6).
+**Status (2026-12-22):** built.
 
 ## 5. Acceptance criteria (draft)
 
@@ -105,7 +105,7 @@ Only an Admin enrols a new user: accounts are not open to public registration. E
 4. ~~Turn off public registration?~~ Answered 2026-12-22: yes; done.
 5. ~~Rename the Member profile to User?~~ Answered 2026-12-22: "User" and "Guest" are the same profile; the names stay as they are.
 6. ~~Checkbox or category?~~ Answered 2026-12-22: a checkbox, not a category; done.
-7. **Add User**: confirm the proposed steps in §4 (pick the profile, Guest by default; the new user sets their own password from an email; one account per email address).
+7. ~~**Add User**: how does the new user get a password?~~ Answered 2026-12-22: a set-password email (the password-reset link, 60 minutes); done (§4).
 
 ## 7. Decision log
 
@@ -118,7 +118,8 @@ Only an Admin enrols a new user: accounts are not open to public registration. E
 | 2026-12-22 | Production mail sends through the HostPapa mailbox `admin@sherbrooke.university-bible-fellowship.ca`: HostPapa blocks Gmail's mail server (docs/DEPLOYMENT.md, Email). | Done |
 | 2026-12-22 | Privacy policy on its own page, `/fr/confidentialite` and `/en/privacy`, linked from the footer and the form. Person in charge: David Jumeau (Developer), site mailbox. Inquiries kept until handled. | Decided by owner; text awaiting the owner's review |
 | 2026-12-22 | Registration requests: an "I would like to register" option on the contact form, flagged in the inbox, with an **Add User** button (person icon) on the row. Only an Admin enrols a new user (§4). | Requested by owner; details proposed, owner to confirm (§6) |
-| 2026-12-22 | Public registration off. "I would like to register" is a checkbox, not a category (`wants_account`), flagged as **Account request** in the inbox and the copy email. Profile names unchanged: "User" and "Guest" are the same. Privacy policy updated. | Decided by owner; built. **Add User** waits for question 7 |
+| 2026-12-22 | Public registration off. "I would like to register" is a checkbox, not a category (`wants_account`), flagged as **Account request** in the inbox and the copy email. Profile names unchanged: "User" and "Guest" are the same. Privacy policy updated. | Decided by owner; built |
+| 2026-12-22 | **Add User** built: confirmation with name, email and profile (Guest by default), a verified account with an unknown random password, and a set-password email in the inquiry's language using the 60-minute password-reset link. One account per email address. | Decided by owner; built |
 
 ---
 

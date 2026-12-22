@@ -1,12 +1,15 @@
 <?php
 
 use App\Enums\InquiryCategory;
+use App\Enums\UserRole;
+use App\Mail\AccountCreated;
 use App\Mail\InquiryReceived;
 use App\Mail\InquiryReply;
 use App\Models\Inquiry;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
 use Livewire\Livewire;
 
 /*
@@ -253,6 +256,106 @@ test('an inquiry asking for an account is flagged in the inbox, and the others a
     $component->assertSeeInOrder(['Wants An Account', 'Account request'])
         ->call('openInquiry', Inquiry::where('name', 'Wants An Account')->value('id'))
         ->assertSeeInOrder(['inquiry-details', 'Account request'], false);
+});
+
+test('an admin creates the account asked for, and the new user is emailed a link to choose their password in the language of the inquiry', function () {
+    Mail::fake();
+    $inquiry = Inquiry::factory()->wantsAccount()->create(['name' => 'Jane Doe', 'email' => 'Jane@Example.com', 'locale' => 'en_CA']);
+    $this->actingAs(User::factory()->admin()->create());
+
+    Livewire::test('inquiry-inbox')
+        ->call('startAddingUser', $inquiry->id)
+        ->assertSet('newUserName', 'Jane Doe')
+        ->assertSet('newUserEmail', 'Jane@Example.com')
+        ->assertSet('newUserRole', 'guest')
+        ->set('newUserRole', 'member')
+        ->call('createUser')
+        ->assertHasNoErrors()
+        ->assertSet('addingUserForId', null)
+        ->assertSeeHtml('data-test="account-created"')
+        ->assertDontSeeHtml('data-test="add-user"');
+
+    $user = User::where('email', 'jane@example.com')->sole();
+    expect($user->name)->toBe('Jane Doe')
+        ->and($user->role)->toBe(UserRole::Member)
+        ->and($user->hasVerifiedEmail())->toBeTrue()
+        ->and($inquiry->fresh()->responded)->toBeFalse();
+
+    Mail::assertSent(AccountCreated::class, function (AccountCreated $mail) use ($user): bool {
+        $query = [];
+        parse_str((string) parse_url($mail->setPasswordUrl, PHP_URL_QUERY), $query);
+        $token = basename((string) parse_url($mail->setPasswordUrl, PHP_URL_PATH));
+
+        return $mail->hasTo('jane@example.com')
+            && $mail->locale === 'en_CA'
+            && str_starts_with($mail->setPasswordUrl, url('/en/reset-password/'))
+            && $query['email'] === 'jane@example.com'
+            && Password::broker()->tokenExists($user, $token);
+    });
+});
+
+test('the new user can choose their password from the link and sign in with it', function () {
+    Mail::fake();
+    $inquiry = Inquiry::factory()->wantsAccount()->create(['email' => 'jane@example.com', 'locale' => 'fr_CA']);
+    $this->actingAs(User::factory()->admin()->create());
+    Livewire::test('inquiry-inbox')->call('startAddingUser', $inquiry->id)->call('createUser');
+    $setPasswordUrl = '';
+    Mail::assertSent(AccountCreated::class, function (AccountCreated $mail) use (&$setPasswordUrl): bool {
+        $setPasswordUrl = $mail->setPasswordUrl;
+
+        return true;
+    });
+    auth()->logout();
+
+    $response = $this->post(route('password.update', ['locale' => 'fr']), [
+        'token' => basename((string) parse_url($setPasswordUrl, PHP_URL_PATH)),
+        'email' => 'jane@example.com',
+        'password' => 'a-new-Password-123',
+        'password_confirmation' => 'a-new-Password-123',
+    ]);
+
+    $response->assertSessionHasNoErrors();
+    expect(auth()->attempt(['email' => 'jane@example.com', 'password' => 'a-new-Password-123']))->toBeTrue();
+});
+
+test('an account is not created twice for the same email address', function () {
+    Mail::fake();
+    User::factory()->create(['email' => 'jane@example.com']);
+    $inquiry = Inquiry::factory()->wantsAccount()->create(['email' => 'JANE@example.com']);
+    $this->actingAs(User::factory()->admin()->create());
+
+    Livewire::test('inquiry-inbox')
+        ->assertSeeHtml('data-test="account-created"')
+        ->call('startAddingUser', $inquiry->id)
+        ->call('createUser')
+        ->assertHasErrors(['newUserEmail' => 'unique']);
+
+    expect(User::where('email', 'jane@example.com')->count())->toBe(1);
+    Mail::assertNothingSent();
+});
+
+test('Add User is offered only on inquiries that ask for an account', function () {
+    $inquiry = Inquiry::factory()->create();
+    $this->actingAs(User::factory()->admin()->create());
+
+    $component = Livewire::test('inquiry-inbox');
+
+    $component->assertDontSeeHtml('data-test="add-user"')
+        ->call('startAddingUser', $inquiry->id)
+        ->assertNotFound();
+});
+
+test('the account is still created when the email cannot be sent, and the admin is told', function () {
+    Mail::shouldReceive('to')->andThrow(new RuntimeException('Connection refused'));
+    $inquiry = Inquiry::factory()->wantsAccount()->create(['email' => 'jane@example.com']);
+    $this->actingAs(User::factory()->admin()->create());
+
+    Livewire::test('inquiry-inbox')
+        ->call('startAddingUser', $inquiry->id)
+        ->call('createUser')
+        ->assertHasNoErrors();
+
+    expect(User::where('email', 'jane@example.com')->exists())->toBeTrue();
 });
 
 test('admins can delete an inquiry', function () {

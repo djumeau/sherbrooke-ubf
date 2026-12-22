@@ -1,4 +1,7 @@
 {
+    "accountCreatedHeadingLabel": "Bienvenue, :name",
+    "accountCreatedIntroductionLabel": "Comme vous l’avez demandé, nous avons créé votre compte sur le site de :siteTitle. Pour vous connecter, choisissez d’abord votre mot de passe.",
+    "accountCreatedSubjectLabel": "Votre compte :siteTitle",
     "accountRequestLabel": "Demande de compte",
     "addPasskeyLabel": "Ajouter une clé d’accès",
     "adminLabel": "Administrateur",
@@ -11,6 +14,8 @@
     "cancelLabel": "Annuler",
     "categoryLabel": "Catégorie",
     "cbuLogoLabel": "Logo CBU",
+    "choosePasswordButtonLabel": "Choisir mon mot de passe",
+    "choosePasswordExpiryLabel": "Ce lien expire dans :count minutes. Ensuite, utilisez « Mot de passe oublié? » sur la page de connexion pour en recevoir un nouveau.",
     "cityAndProvinceLabel": "Sherbrooke (Québec)",
     "closeLabel": "Fermer",
     "confirmLabel": "Confirmer",

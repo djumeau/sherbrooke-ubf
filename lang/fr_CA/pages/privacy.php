@@ -26,7 +26,7 @@ return [
     'purposesIntroductionLabel' => 'Nous utilisons vos renseignements uniquement pour :',
     'purposesItemsLabel' => [
         'répondre par courriel aux messages que vous nous envoyez avec le formulaire de contact, dans la langue dans laquelle vous avez écrit;',
-        'créer le compte que vous avez demandé, vous y connecter et envoyer les courriels dont il a besoin : la confirmation de votre adresse courriel et la réinitialisation de votre mot de passe;',
+        'créer le compte que vous avez demandé, vous y connecter et envoyer les courriels dont il a besoin : un lien pour choisir votre mot de passe lors de sa création, et la réinitialisation du mot de passe. Aucun mot de passe n’est jamais envoyé par courriel;',
         'afficher le site dans la langue que vous avez choisie;',
         'protéger le site contre le pourriel et les abus : le formulaire de contact utilise un champ caché et une limite de 5 messages par heure, sans service de vérification externe (CAPTCHA).',
     ],

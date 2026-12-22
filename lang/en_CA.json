@@ -1,4 +1,7 @@
 {
+    "accountCreatedHeadingLabel": "Welcome, :name",
+    "accountCreatedIntroductionLabel": "As you asked, we have created your account on the :siteTitle website. To sign in, first choose your password.",
+    "accountCreatedSubjectLabel": "Your :siteTitle account",
     "accountRequestLabel": "Account request",
     "addPasskeyLabel": "Add passkey",
     "adminLabel": "Admin",
@@ -11,6 +14,8 @@
     "cancelLabel": "Cancel",
     "categoryLabel": "Category",
     "cbuLogoLabel": "CBU logo",
+    "choosePasswordButtonLabel": "Choose my password",
+    "choosePasswordExpiryLabel": "This link expires in :count minutes. After that, use \"Forgot your password?\" on the sign-in page to get a new one.",
     "cityAndProvinceLabel": "Sherbrooke, QC",
     "closeLabel": "Close",
     "confirmLabel": "Confirm",
