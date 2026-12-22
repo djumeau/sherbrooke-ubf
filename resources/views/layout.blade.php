@@ -18,10 +18,12 @@
 
         @if ($noindex)
             <meta name="robots" content="noindex" />
+        @else
+            <link rel="canonical" href="{{ $canonicalUrl() }}" />
         @endif
 
         @if (filled($description))
-            <meta name="description" content="{{ $description }}" />
+            <meta name="description" content="{{ $metaDescription() }}" />
 
             @foreach ($alternateUrls() as $hreflang => $url)
                 <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $url }}" />
@@ -30,16 +32,23 @@
             <meta property="og:type" content="website" />
             <meta property="og:site_name" content="{{ __('siteTitle') }}" />
             <meta property="og:title" content="{{ $fullTitle() }}" />
-            <meta property="og:description" content="{{ $description }}" />
-            <meta property="og:url" content="{{ url()->current() }}" />
+            <meta property="og:description" content="{{ $metaDescription() }}" />
+            <meta property="og:url" content="{{ $canonicalUrl() }}" />
             <meta property="og:locale" content="{{ app()->getLocale() }}" />
             @foreach (array_diff(\App\Support\Locales::supported(), [app()->getLocale()]) as $otherLocale)
                 <meta property="og:locale:alternate" content="{{ $otherLocale }}" />
             @endforeach
-            @if (filled($image))
-                <meta property="og:image" content="{{ $image }}" />
-                <meta name="twitter:card" content="summary_large_image" />
+            @php($sharePicture = $shareImage())
+            <meta property="og:image" content="{{ $sharePicture['url'] }}" />
+            @if ($sharePicture['width'] !== null)
+                {{-- Lets Facebook show the picture from the first share, before it has fetched the image. --}}
+                <meta property="og:image:width" content="{{ $sharePicture['width'] }}" />
+                <meta property="og:image:height" content="{{ $sharePicture['height'] }}" />
             @endif
+            @if ($sharePicture['alt'] !== null)
+                <meta property="og:image:alt" content="{{ $sharePicture['alt'] }}" />
+            @endif
+            <meta name="twitter:card" content="summary_large_image" />
         @endif
 
         <x-favicons />

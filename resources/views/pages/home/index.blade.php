@@ -66,10 +66,7 @@
     ], fn (array $event): bool => $event['date']->gte($sherbrookeToday)));
 @endphp
 
-<x-layouts::public
-    :description="__('pages/home.descriptionLabel')"
-    :image="asset('images/sherbrooke-illustration-winter-1400.webp')"
->
+<x-layouts::public :description="__('pages/home.descriptionLabel')">
     {{-- Hero --}}
     <section class="px-4 pt-12 text-center sm:px-6 sm:pt-16">
         {{-- The size follows the screen width so "SHERBROOKE" and its ellipse fit a 320 px phone. --}}

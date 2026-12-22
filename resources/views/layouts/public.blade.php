@@ -2,7 +2,7 @@
     The layout of every public page: header, main content and footer, on the ivory paper background.
     Built on <x-layout>, with no dark mode (docs/features/01-design-system.md, §7).
     Usage: <x-layouts::public :title="…">…</x-layouts::public>, with a translated title like the account pages.
-    Optional, passed on to <x-layout>: :description (search and social-sharing summary), :image (sharing picture)
+    Optional, passed on to <x-layout>: :description (search and social-sharing summary), :image (sharing picture; the Sherbrooke illustration by default)
     and noindex (keep the page out of search engines).
 --}}
 <x-layout

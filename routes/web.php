@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\RedirectToLocalizedUrlController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,6 +35,9 @@ Route::prefix('{locale}')->group(function () {
 });
 
 Route::get('/', fn () => redirect()->route('home'))->name('root');
+
+// The public pages in both languages, for search engines; robots.txt gives its address. See docs/SEO.md.
+Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
 Route::get('.well-known/passkey-endpoints', function () {
     return response()->json([

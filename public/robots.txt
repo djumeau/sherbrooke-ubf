@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://sherbrooke.university-bible-fellowship.ca/sitemap.xml

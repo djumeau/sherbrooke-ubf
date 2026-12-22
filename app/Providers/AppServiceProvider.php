@@ -52,7 +52,7 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Emails sent from the site's own address carry the site title in the email's language as the sender
-     * name ("Sherbrooke CBU" in French, "Sherbrooke UBF" in English) instead of MAIL_FROM_NAME.
+     * name ("CBU Sherbrooke" in French, "Sherbrooke UBF" in English) instead of MAIL_FROM_NAME.
      */
     protected function configureMail(): void
     {

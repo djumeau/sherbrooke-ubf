@@ -34,6 +34,39 @@ Migrations are run from the Maintenance page (see below). Migrations must also w
 
 The server creates MySQL tables as MyISAM by default. [config/database.php](../config/database.php) forces InnoDB for the `mysql` connection; tables showing **MyISAM** in phpMyAdmin were created without it.
 
+## Email
+
+HostPapa blocks outgoing connections to outside mail servers: sending through `smtp.gmail.com` fails with `Connection refused`. Production therefore sends through a mailbox in the same cPanel account, `admin@sherbrooke.university-bible-fellowship.ca` (cPanel → **Email Accounts**; its server and port are under **Connect Devices**). Montreal UBF does the same with its own mailbox. Local development can still send through Gmail.
+
+The mail lines in the production `.env` (each line once only):
+
+```
+MAIL_MAILER=smtp
+MAIL_SCHEME=null
+MAIL_HOST=sherbrooke.university-bible-fellowship.ca
+MAIL_PORT=465
+MAIL_USERNAME=admin@sherbrooke.university-bible-fellowship.ca
+MAIL_PASSWORD="<the mailbox password>"
+MAIL_FROM_ADDRESS="admin@sherbrooke.university-bible-fellowship.ca"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+
+- Put the password in quotes. A value with spaces or `#` and no quotes stops the whole site from loading (500 on every page).
+- `MAIL_SCHEME` takes `null`, `smtp` or `smtps`. `tls` is not a valid value, and every send then fails.
+- After changing `.env`, click **Clear caches** on the Maintenance page.
+
+The address that receives a copy of each new inquiry is set on the dashboard, not in `.env` (see [Feature 07](features/07-inquiries.md)). It is `sherbrookeubf@gmail.com`. When it is empty, copies go to `MAIL_FROM_ADDRESS`.
+
+The DKIM and DMARC records that keep the site's mail out of spam were added on 2026-12-22 with cPanel → **Email Deliverability** → **Repair** on the `sherbrooke.university-bible-fellowship.ca` row. The domain's DNS is managed by HostPapa.
+
+Mail errors don't show on the page: the contact form and the inbox log them and carry on. The cause is in `storage/logs/laravel.log`, under the newest `production.ERROR` entry:
+
+| Error contains | Cause |
+|---|---|
+| `"tls" scheme is not supported` | `MAIL_SCHEME` has a wrong value |
+| `Connection refused` or `timed out` | the host blocks the mail server: use the cPanel mailbox |
+| `Expected response code 235` or `Username and Password not accepted` | wrong username or password |
+
 ## Maintenance page
 
 The server has no shell, so Artisan runs from the **Maintenance** page: `/fr/maintenance` or `/en/maintenance`, linked in the dashboard sidebar under **Admin**. Only Admin accounts can open it or use its buttons (others get 403). An Admin is made with the `promote_site_admin` migration and `ADMIN_EMAIL` in the server's `.env`.

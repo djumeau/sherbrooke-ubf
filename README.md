@@ -29,6 +29,7 @@ All project documentation lives in [`docs/`](docs/).
   - [07 — Inquiries and Privacy Notice](docs/features/07-inquiries.md) — draft outline
   - [08 — Admin Dashboard](docs/features/08-admin-dashboard.md) — draft outline
 - [`docs/LOCALIZATION.md`](docs/LOCALIZATION.md): French and English pages and text.
+- [`docs/SEO.md`](docs/SEO.md): what search engines and link previews see, and the sitemap.
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and [`docs/ROLLBACK.md`](docs/ROLLBACK.md): updating the live site, and undoing a bad deploy.
 
 ## Status
