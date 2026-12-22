@@ -41,7 +41,17 @@ The sitemap (`https://sherbrooke.university-bible-fellowship.ca/sitemap.xml`) wa
 
 When a placeholder page such as the calendar becomes a real page, remove its `noindex` and add it to the sitemap.
 
+## Page speed
+
+Measure with [PageSpeed Insights](https://pagespeed.web.dev), on the production address.
+
+- [public/.htaccess](../public/.htaccess) lets browsers keep images 30 days, and Vite's CSS, JS and fonts (`public/build/assets`) a year. Vite gives those files a new name at each build, so a deploy is picked up at once. An image in `public/images` is not renamed: replaced under the same name, it can show its old version to a returning visitor for up to 30 days, so give a changed image a new file name.
+- The same file sends `www.sherbrooke.university-bible-fellowship.ca` to `sherbrooke.university-bible-fellowship.ca` (301), so the site has one address.
+- Images are WebP in several widths (`srcset`), and the browser picks the one that fits the screen. The homepage illustration is loaded first (`loading="eager"`, `fetchpriority="high"`, in [illustration-band](../resources/views/components/ui/illustration-band.blade.php)); images further down load when they are scrolled to (`loading="lazy"`).
+- The body font is preloaded (`@fonts`), and the server compresses CSS and JS.
+
+The `.htaccess` rules run only on the production server (Apache); Herd serves the local site with nginx, which ignores them.
+
 ## Not done yet
 
 - **Structured data (JSON-LD):** event dates and places for Google, with the events calendar (Feature 03). The Montreal UBF site has an example in its `seo` component and `Event::structuredData()`.
-- **Page speed:** measure with [PageSpeed Insights](https://pagespeed.web.dev). Montreal UBF lets browsers keep images and Vite's files longer through `public/.htaccess`, and preloads its banner image.
