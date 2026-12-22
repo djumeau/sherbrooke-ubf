@@ -35,12 +35,15 @@ class StructuredData
             'url' => route('home'),
             'logo' => asset('favicons/'.BrandLogo::variantForLocale($locale).'-apple-touch-icon.png'),
             'description' => __('pages/home.descriptionLabel'),
-            'address' => [
+            'address' => array_filter([
                 '@type' => 'PostalAddress',
+                // Only when the owner has chosen to publish it (config/ministry.php).
+                'streetAddress' => config('ministry.organization_street_address'),
+                'postalCode' => config('ministry.organization_postal_code'),
                 'addressLocality' => 'Sherbrooke',
                 'addressRegion' => 'QC',
                 'addressCountry' => 'CA',
-            ],
+            ], fn (?string $value): bool => filled($value)),
             'sameAs' => array_values(array_filter([config('ministry.instagram_url'), config('ministry.whatsapp_url')])),
         ], fn (mixed $value): bool => filled($value));
 

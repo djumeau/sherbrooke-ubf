@@ -39,4 +39,14 @@ return [
 
     'whatsapp_url' => null,
 
+    /*
+     * The ministry's own mailing address, given to search engines only (structured data, docs/SEO.md), never
+     * shown on a page. Empty by default: it may be a private home, so it is set in the server's .env only once
+     * the owner decides to publish it, and is never written in this file or in Git. The meeting place above
+     * is not the ministry's address.
+     */
+    'organization_street_address' => env('MINISTRY_ORGANIZATION_STREET_ADDRESS'),
+
+    'organization_postal_code' => env('MINISTRY_ORGANIZATION_POSTAL_CODE'),
+
 ];

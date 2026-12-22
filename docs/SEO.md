@@ -27,7 +27,7 @@ The homepage gives, in its language:
 - **WebSite**: the site's name ("CBU Sherbrooke" in French, "Sherbrooke UBF" in English), the other language's name as `alternateName`, and the site's address. Google can show this name in search results instead of the address.
 - **Organization**: the same names, the homepage address, the logo of the page language (`favicons/cbu-apple-touch-icon.png` or `favicons/ubf-apple-touch-icon.png`), the home page description, the city (Sherbrooke, QC), and the public pages in `config/ministry.php` (Instagram, WhatsApp) as `sameAs`.
 
-It gives no street address: the ministry meets in a public venue but has no premises of its own.
+It gives no street or postal code by default: the meeting place (Caffucino, in `config/ministry.php`) is not the ministry's address, and its own address is a private home, published only when the owner decides to. To publish it, add `MINISTRY_ORGANIZATION_STREET_ADDRESS` and `MINISTRY_ORGANIZATION_POSTAL_CODE` to the production `.env` (in quotes), then click **Clear caches**. Never write it in Git. The Rich Results Test then stops warning about the missing `streetAddress` and `postalCode`, which are optional.
 
 Check it with Google's [Rich Results Test](https://search.google.com/test/rich-results) or the [Schema Markup Validator](https://validator.schema.org), on the production address.
 

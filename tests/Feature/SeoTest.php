@@ -93,6 +93,19 @@ test('the homepage tells search engines the site\'s name in each language, its l
     'English' => ['en', 'Sherbrooke UBF', 'CBU Sherbrooke', 'ubf'],
 ]);
 
+test('the ministry\'s street address is given to search engines only once it is set', function (?string $street, ?string $postalCode, array $address) {
+    config(['ministry.organization_street_address' => $street, 'ministry.organization_postal_code' => $postalCode]);
+
+    $response = $this->get('/en');
+
+    $response->assertOk();
+    $organization = collect(structuredDataOf($response->getContent())['@graph'])->firstWhere('@type', 'Organization');
+    expect($organization['address'])->toBe($address);
+})->with([
+    'not set' => [null, null, ['@type' => 'PostalAddress', 'addressLocality' => 'Sherbrooke', 'addressRegion' => 'QC', 'addressCountry' => 'CA']],
+    'set' => ['123 Example Street', 'J1A 1A1', ['@type' => 'PostalAddress', 'streetAddress' => '123 Example Street', 'postalCode' => 'J1A 1A1', 'addressLocality' => 'Sherbrooke', 'addressRegion' => 'QC', 'addressCountry' => 'CA']],
+]);
+
 test('structured data can\'t end its script tag early and is left out of pages kept out of search engines', function () {
     $data = ['@context' => 'https://schema.org', '@type' => 'Thing', 'name' => '</script><script>alert(1)</script>'];
 
