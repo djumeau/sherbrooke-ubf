@@ -13,6 +13,7 @@ return [
     'inquirySentLabel' => 'Thank you! Your message has been sent. We will reply by email soon.',
     'introductionLabel' => 'We would be glad to hear from you, whether you have a question about the Bible, our activities or the life of our ministry.',
     'messageUsOnWhatsAppLabel' => 'Message us on WhatsApp',
+    'sendingLabel' => 'Sending…',
     'tooManyInquiriesLabel' => 'You have sent several messages in a short time. Please try again in an hour.',
     'writeToUsLabel' => 'Write to us',
 

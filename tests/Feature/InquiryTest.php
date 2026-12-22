@@ -183,7 +183,10 @@ test('sending a reply emails the visitor in their language and records when it w
         ->set('reply', 'We meet every Wednesday.')
         ->call('sendReply')
         ->assertHasNoErrors()
-        ->assertSee('We meet every Wednesday.');
+        ->assertSee('We meet every Wednesday.')
+        ->assertSeeHtml('data-test="reply-sent"')
+        ->call('openInquiry', $inquiry->id)
+        ->assertDontSeeHtml('data-test="reply-sent"');
 
     $inquiry->refresh();
     expect($inquiry->responded)->toBeTrue()

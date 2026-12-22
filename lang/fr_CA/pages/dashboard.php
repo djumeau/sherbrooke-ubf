@@ -18,6 +18,7 @@ return [
     'receivedLabel' => 'Reçue le',
     'replyLabel' => 'Réponse',
     'replyNotSentLabel' => 'La réponse n’a pas pu être envoyée. Vérifiez les paramètres de courriel et réessayez.',
+    'replySentLabel' => 'Réponse envoyée.',
     'respondedLabel' => 'Répondue',
     'respondedOnLabel' => 'Répondu le :date',
     'statusLabel' => 'État',

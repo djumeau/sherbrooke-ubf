@@ -31,6 +31,11 @@ new class extends Component {
 
     public string $reply = '';
 
+    /**
+     * Whether the reply to the open inquiry was just sent, to confirm it in the modal.
+     */
+    public bool $replySent = false;
+
     public function mount(): void
     {
         Gate::authorize('manage-inquiries');
@@ -62,13 +67,14 @@ new class extends Component {
         }
 
         $this->viewingId = $inquiry->id;
-        $this->reset('reply');
+        $this->reset('reply', 'replySent');
         $this->resetValidation();
     }
 
     public function closeInquiry(): void
     {
         $this->viewingId = null;
+        $this->replySent = false;
     }
 
     /**
@@ -93,6 +99,7 @@ new class extends Component {
 
         $inquiry->forceFill(['responded' => true, 'responded_at' => now(), 'response' => $this->reply])->save();
         $this->reset('reply');
+        $this->replySent = true;
     }
 
     public function delete(int $inquiryId): void
@@ -229,6 +236,10 @@ new class extends Component {
                 <div class="mt-6 whitespace-pre-line rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-700 dark:bg-zinc-900">{{ $viewing->message }}</div>
 
                 @if ($viewing->responded)
+                    @if ($replySent)
+                        <flux:callout variant="success" icon="check-circle" class="mt-6" data-test="reply-sent" :heading="__('pages/dashboard.replySentLabel')" />
+                    @endif
+
                     <div class="mt-6" data-test="inquiry-response">
                         <flux:heading level="3">
                             {{ __('pages/dashboard.respondedOnLabel', ['date' => $viewing->responded_at?->timezone('America/Toronto')->isoFormat('lll')]) }}

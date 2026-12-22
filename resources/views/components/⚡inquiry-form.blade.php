@@ -110,7 +110,13 @@ new class extends Component {
             </div>
 
             <div>
-                <x-ui.button type="submit" icon="fa-solid fa-paper-plane" wire:loading.attr="disabled">{{ __('sendLabel') }}</x-ui.button>
+                <x-ui.button type="submit" icon="fa-solid fa-paper-plane" wire:loading.remove wire:target="send">{{ __('sendLabel') }}</x-ui.button>
+
+                {{-- Replaces the Send button while the inquiry is being sent. --}}
+                <div wire:loading.flex wire:target="send" role="status" class="items-center gap-3 py-3 font-semibold text-primary-ink" data-test="inquiry-sending">
+                    <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+                    <span>{{ __('pages/contact.sendingLabel') }}</span>
+                </div>
             </div>
         </form>
     @endif

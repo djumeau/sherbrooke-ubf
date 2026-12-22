@@ -18,6 +18,7 @@ return [
     'receivedLabel' => 'Received',
     'replyLabel' => 'Reply',
     'replyNotSentLabel' => 'The reply could not be sent. Check the mail settings and try again.',
+    'replySentLabel' => 'Reply sent.',
     'respondedLabel' => 'Responded',
     'respondedOnLabel' => 'Responded on :date',
     'statusLabel' => 'Status',
