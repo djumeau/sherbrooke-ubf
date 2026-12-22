@@ -66,6 +66,12 @@ Measure with [PageSpeed Insights](https://pagespeed.web.dev), on the production 
 
 The `.htaccess` rules run only on the production server (Apache); Herd serves the local site with nginx, which ignores them.
 
+## Cookies and consent
+
+The site has no cookie banner, and doesn't need one as built. It sets only first-party cookies it needs to work: the session, the form protection against forged requests, and "Remember me" when ticked. Under Law 25 these need no consent, only disclosure, which the privacy policy's "Cookies" item gives. The site calls no outside service: no analytics, maps, videos or social widgets.
+
+A banner, with a "Cookie preferences" link in the footer, becomes necessary as soon as a page loads an outside service: an embedded Google Map (for example of the meeting place), a YouTube or Vimeo video, an analytics service or a social media widget. The outside service must then load only after the visitor accepts, and the privacy policy must name it. The Montreal UBF site has such a banner, because its event pages show Google Maps. A plain link to Google Maps needs no consent.
+
 ## Not done yet
 
 - **Event structured data:** event dates and places for Google, with the event pages of the events calendar (Feature 03). Google reads events from a page about each event, so the homepage's hand-written events have none. The Montreal UBF site has an example in `Event::structuredData()`.
