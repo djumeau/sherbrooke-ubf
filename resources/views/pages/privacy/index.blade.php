@@ -1,10 +1,11 @@
 {{--
     Privacy policy required by Quebec's Law 25 (Feature 07): /fr/confidentialite, /en/privacy. Its text is in
-    lang/*/pages/privacy.php and must stay true to what the site does. Change $lastUpdated with every edit.
+    lang/*/pages/privacy.php and must stay true to what the site does. Change its date (privacy_policy_updated in
+    config/site-features.php) with every edit: it also clears the "update needed" flags on the Maintenance page.
     The person in charge of protecting personal information comes from config/ministry.php.
 --}}
 @php
-    $lastUpdated = \Illuminate\Support\Carbon::parse('2026-12-22')->locale(app()->getLocale());
+    $lastUpdated = \App\Support\SiteFeatures::privacyPolicyUpdated()->locale(app()->getLocale());
 
     /** @var list<array{heading: string, text: string, items: list<string>}> $sections */
     $sections = [

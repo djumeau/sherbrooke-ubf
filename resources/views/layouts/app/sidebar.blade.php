@@ -25,8 +25,12 @@
             </flux:sidebar.group>
 
             @can('use-maintenance-routes')
+                {{-- The badge counts the live features the privacy policy doesn't describe yet (config/site-features.php) --}}
+                @php($privacyUpdatesNeeded = \App\Support\SiteFeatures::privacyUpdatesNeededCount())
                 <flux:sidebar.group :heading="__('adminLabel')" class="grid">
-                    <flux:sidebar.item icon="wrench-screwdriver" :href="route('maintenance')" :current="request()->routeIs('maintenance')" wire:navigate>
+                    <flux:sidebar.item icon="wrench-screwdriver" :href="route('maintenance')" :current="request()->routeIs('maintenance')" wire:navigate
+                        :badge="$privacyUpdatesNeeded > 0 ? $privacyUpdatesNeeded : null" badge:color="amber"
+                        :title="$privacyUpdatesNeeded > 0 ? __('privacyUpdateNeededLabel') : null" data-test="maintenance-link">
                         {{ __('maintenanceLabel') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>

@@ -73,6 +73,8 @@ The server has no shell, so Artisan runs from the **Maintenance** page: `/fr/mai
 
 - **Clear caches**: runs `optimize:clear`; the page reloads and shows the result.
 - **Run migrations**: active only when a migration file has not been run yet; the page then lists the waiting files. It asks for confirmation, then runs `config:clear` and `migrate --force`. Back up the database first (see above). When every migration has run, the button is greyed out with a note that it becomes active once a new migration file is deployed.
+- **Site features**: a table of the site's features, from [config/site-features.php](../config/site-features.php) (names and descriptions in `lang/*/pages/admin/maintenance.php`, `featureListLabel`), with **Download (Word)** for a `.docx` copy in the page language. Add a feature to that file when it is planned or built.
+- **Privacy policy flag**: a live feature that handles personal data (`personal_data`) and went live after the privacy policy's date (`privacy_policy_updated` in the same file, also shown at the top of the policy page) is marked **Update needed**, with a warning on the page and a badge on the sidebar's Maintenance link. It clears once the policy text is updated together with its date, or once the feature gets a `privacy_reviewed` date because the policy needed no change.
 - **Migration status**: always shown on the page, listing migrations as Ran / Pending.
 
 The buttons send a form request with a CSRF token, so a link alone cannot run them. They replace the `/clear-all`, `/migration-status` and `/run-migrations` links (2026-12-18), which now return 404. The page is defined in [resources/views/pages/admin/⚡maintenance.blade.php](../resources/views/pages/admin/⚡maintenance.blade.php).

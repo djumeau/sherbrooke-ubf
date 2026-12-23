@@ -75,6 +75,7 @@
     "passwordIncorrectLabel": "Le mot de passe fourni est incorrect.",
     "passwordLabel": "Mot de passe",
     "privacyPolicyLabel": "Politique de confidentialité",
+    "privacyUpdateNeededLabel": "Mise à jour de la politique de confidentialité requise",
     "profileLabel": "Profil",
     "recoveryCodeInvalidLabel": "Le code de récupération fourni est invalide.",
     "regardsLabel": "Bien cordialement,",
