@@ -240,14 +240,14 @@ new class extends Component {
                         <flux:table.cell>
                             <div class="flex items-center gap-2">
                                 @if ($inquiry->isRead())
-                                    <flux:icon.envelope-open variant="outline" class="size-5 text-zinc-400" :title="__('pages/dashboard.readLabel')" />
+                                    <flux:icon.envelope-open variant="outline" class="size-5 text-muted dark:text-zinc-400" :title="__('pages/dashboard.readLabel')" />
                                     <span class="sr-only">{{ __('pages/dashboard.readLabel') }}</span>
                                 @else
                                     <flux:icon.envelope variant="solid" class="size-5 text-accent" :title="__('pages/dashboard.unreadLabel')" />
                                     <span class="sr-only">{{ __('pages/dashboard.unreadLabel') }}</span>
                                 @endif
                                 @if ($inquiry->responded)
-                                    <flux:icon.check-circle variant="solid" class="size-5 text-green-600" :title="__('pages/dashboard.respondedLabel')" />
+                                    <flux:icon.check-circle variant="solid" class="size-5 text-success dark:text-green-500" :title="__('pages/dashboard.respondedLabel')" />
                                     <span class="sr-only">{{ __('pages/dashboard.respondedLabel') }}</span>
                                 @endif
                             </div>
@@ -299,14 +299,14 @@ new class extends Component {
         x-transition.opacity
         x-on:keydown.escape.window="$wire.closeInquiry()"
         x-on:click.self="$wire.closeInquiry()"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/60 p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
     >
         <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="inquiry-modal-heading"
             x-trap.noscroll="$wire.viewingId !== null"
-            class="max-h-full w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-zinc-800"
+            class="max-h-full w-full max-w-2xl overflow-y-auto rounded-xl bg-surface p-6 shadow-xl dark:bg-zinc-800"
         >
             @if ($viewing)
                 <div class="flex items-start justify-between gap-4" data-test="inquiry-details">
@@ -324,7 +324,7 @@ new class extends Component {
                     <flux:button variant="ghost" size="sm" icon="x-mark" wire:click="closeInquiry" :aria-label="__('closeLabel')" />
                 </div>
 
-                <div class="mt-6 whitespace-pre-line rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-700 dark:bg-zinc-900">{{ $viewing->message }}</div>
+                <div class="mt-6 whitespace-pre-line rounded-lg border border-line bg-paper p-4 text-sm dark:border-zinc-700 dark:bg-zinc-900">{{ $viewing->message }}</div>
 
                 @if ($viewing->responded)
                     @if ($replySent)
@@ -335,7 +335,7 @@ new class extends Component {
                         <flux:heading level="3">
                             {{ __('pages/dashboard.respondedOnLabel', ['date' => $viewing->responded_at?->timezone('America/Toronto')->isoFormat('lll')]) }}
                         </flux:heading>
-                        <div class="mt-2 whitespace-pre-line rounded-lg border border-green-200 bg-green-50 p-4 text-sm dark:border-green-900 dark:bg-green-950">{{ $viewing->response }}</div>
+                        <div class="mt-2 whitespace-pre-line rounded-lg border border-success/30 bg-success/10 p-4 text-sm dark:border-green-900 dark:bg-green-950">{{ $viewing->response }}</div>
                     </div>
                 @else
                     <form wire:submit="sendReply" class="mt-6 flex flex-col gap-3">
@@ -357,14 +357,14 @@ new class extends Component {
         x-transition.opacity
         x-on:keydown.escape.window="$wire.addingUserForId !== null && $wire.cancelAddingUser()"
         x-on:click.self="$wire.cancelAddingUser()"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/60 p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
     >
         <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="add-user-modal-heading"
             x-trap.noscroll="$wire.addingUserForId !== null"
-            class="max-h-full w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-zinc-800"
+            class="max-h-full w-full max-w-lg overflow-y-auto rounded-xl bg-surface p-6 shadow-xl dark:bg-zinc-800"
         >
             @if ($addingUserForId !== null)
                 <form wire:submit="createUser" class="flex flex-col gap-6" data-test="add-user-form">

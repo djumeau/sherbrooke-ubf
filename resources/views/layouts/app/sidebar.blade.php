@@ -1,5 +1,5 @@
-<x-layout :title="$title ?? null" noindex class="min-h-screen bg-white dark:bg-zinc-800">
-    <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+<x-layout :title="$title ?? null" noindex class="min-h-screen bg-paper text-ink dark:bg-zinc-800 dark:text-white">
+    <flux:sidebar sticky collapsible="mobile" class="border-e border-line bg-surface dark:border-zinc-700 dark:bg-zinc-900">
         <flux:sidebar.header>
             <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
             <flux:sidebar.collapse class="lg:hidden" />
@@ -45,7 +45,7 @@
     </flux:sidebar>
 
     <!-- Mobile User Menu -->
-    <flux:header class="lg:hidden">
+    <flux:header class="border-b border-line bg-surface lg:hidden dark:border-zinc-700 dark:bg-zinc-900">
         <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
         <flux:spacer />
