@@ -201,8 +201,8 @@ new #[Title('maintenanceLabel')] class extends Component {
 
     @if ($output !== '')
         <div class="flex flex-col gap-2">
-            <flux:heading level="2">{{ __('pages/admin/maintenance.resultLabel') }}</flux:heading>
-            <pre class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-700 dark:bg-zinc-900" data-test="maintenance-output">{{ $output }}</pre>
+            <flux:heading level="2" id="maintenance-output-heading">{{ __('pages/admin/maintenance.resultLabel') }}</flux:heading>
+            <pre tabindex="0" aria-labelledby="maintenance-output-heading" class="overflow-x-auto rounded-lg border border-line bg-surface p-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900" data-test="maintenance-output">{{ $output }}</pre>
         </div>
     @endif
 
@@ -210,7 +210,7 @@ new #[Title('maintenanceLabel')] class extends Component {
     <div class="flex flex-col gap-4" data-test="site-features">
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="max-w-3xl">
-                <flux:heading level="2">{{ __('pages/admin/maintenance.featuresHeadingLabel') }}</flux:heading>
+                <flux:heading level="2" id="site-features-heading">{{ __('pages/admin/maintenance.featuresHeadingLabel') }}</flux:heading>
                 <flux:text class="mt-1">{{ __('pages/admin/maintenance.featuresIntroductionLabel') }}</flux:text>
             </div>
 
@@ -236,38 +236,41 @@ new #[Title('maintenanceLabel')] class extends Component {
             </flux:callout>
         @endif
 
-        <flux:table>
-            <flux:table.columns>
-                <flux:table.column>{{ __('pages/admin/maintenance.featureLabel') }}</flux:table.column>
-                <flux:table.column>{{ __('pages/admin/maintenance.areaLabel') }}</flux:table.column>
-                <flux:table.column>{{ __('pages/admin/maintenance.featureStatusLabel') }}</flux:table.column>
-                <flux:table.column>{{ __('pages/admin/maintenance.liveSinceLabel') }}</flux:table.column>
-                <flux:table.column>{{ __('pages/admin/maintenance.personalDataLabel') }}</flux:table.column>
-                <flux:table.column>{{ __('privacyPolicyLabel') }}</flux:table.column>
-            </flux:table.columns>
+        {{-- The wrapper scrolls instead of Flux's own scroll area, so keyboard users can focus it and scroll (WCAG 2.1.1) --}}
+        <div tabindex="0" role="region" aria-labelledby="site-features-heading" class="overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&_ui-table-scroll-area]:overflow-visible">
+            <flux:table>
+                <flux:table.columns>
+                    <flux:table.column>{{ __('pages/admin/maintenance.featureLabel') }}</flux:table.column>
+                    <flux:table.column>{{ __('pages/admin/maintenance.areaLabel') }}</flux:table.column>
+                    <flux:table.column>{{ __('pages/admin/maintenance.featureStatusLabel') }}</flux:table.column>
+                    <flux:table.column>{{ __('pages/admin/maintenance.liveSinceLabel') }}</flux:table.column>
+                    <flux:table.column>{{ __('pages/admin/maintenance.personalDataLabel') }}</flux:table.column>
+                    <flux:table.column>{{ __('privacyPolicyLabel') }}</flux:table.column>
+                </flux:table.columns>
 
-            <flux:table.rows>
-                @foreach ($features as $feature)
-                    <flux:table.row :key="'feature-'.$feature['key']" data-feature="{{ $feature['key'] }}">
-                        <flux:table.cell class="whitespace-normal! min-w-64">
-                            <span class="font-medium text-zinc-800 dark:text-white">{{ $feature['name'] }}</span>
-                            <span class="block text-xs text-zinc-500 dark:text-zinc-400">{{ $feature['description'] }}</span>
-                        </flux:table.cell>
-                        <flux:table.cell>{{ __("pages/admin/maintenance.areaListLabel.{$feature['area']}") }}</flux:table.cell>
-                        <flux:table.cell>{{ __("pages/admin/maintenance.statusListLabel.{$feature['status']}") }}</flux:table.cell>
-                        <flux:table.cell class="whitespace-nowrap">{{ $this->formatDate($feature['liveSince']) }}</flux:table.cell>
-                        <flux:table.cell>{{ $feature['handlesPersonalData'] ? __('pages/admin/maintenance.yesLabel') : __('pages/admin/maintenance.noLabel') }}</flux:table.cell>
-                        <flux:table.cell>
-                            <flux:badge size="sm" :color="$feature['privacy']->badgeColor()">{{ $feature['privacy']->label() }}</flux:badge>
-                        </flux:table.cell>
-                    </flux:table.row>
-                @endforeach
-            </flux:table.rows>
-        </flux:table>
+                <flux:table.rows>
+                    @foreach ($features as $feature)
+                        <flux:table.row :key="'feature-'.$feature['key']" data-feature="{{ $feature['key'] }}">
+                            <flux:table.cell class="whitespace-normal! min-w-64">
+                                <span class="font-medium text-ink dark:text-white">{{ $feature['name'] }}</span>
+                                <span class="block text-xs text-muted dark:text-zinc-400">{{ $feature['description'] }}</span>
+                            </flux:table.cell>
+                            <flux:table.cell>{{ __("pages/admin/maintenance.areaListLabel.{$feature['area']}") }}</flux:table.cell>
+                            <flux:table.cell>{{ __("pages/admin/maintenance.statusListLabel.{$feature['status']}") }}</flux:table.cell>
+                            <flux:table.cell class="whitespace-nowrap">{{ $this->formatDate($feature['liveSince']) }}</flux:table.cell>
+                            <flux:table.cell>{{ $feature['handlesPersonalData'] ? __('pages/admin/maintenance.yesLabel') : __('pages/admin/maintenance.noLabel') }}</flux:table.cell>
+                            <flux:table.cell>
+                                <flux:badge size="sm" :color="$feature['privacy']->badgeColor()">{{ $feature['privacy']->label() }}</flux:badge>
+                            </flux:table.cell>
+                        </flux:table.row>
+                    @endforeach
+                </flux:table.rows>
+            </flux:table>
+        </div>
     </div>
 
     <div class="flex flex-col gap-2">
-        <flux:heading level="2">{{ __('pages/admin/maintenance.migrationStatusLabel') }}</flux:heading>
-        <pre class="overflow-x-auto rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-700 dark:bg-zinc-900">{{ $migrationStatus }}</pre>
+        <flux:heading level="2" id="migration-status-heading">{{ __('pages/admin/maintenance.migrationStatusLabel') }}</flux:heading>
+        <pre tabindex="0" aria-labelledby="migration-status-heading" class="overflow-x-auto rounded-lg border border-line bg-surface p-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900">{{ $migrationStatus }}</pre>
     </div>
 </section>

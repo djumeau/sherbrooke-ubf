@@ -23,7 +23,7 @@
             </flux:button>
         </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-400">
+        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-muted dark:text-zinc-400">
             <span>{{ __('pages/auth/forgot-password.orReturnToLabel') }}</span>
             <flux:link :href="route('login')" wire:navigate>{{ __('pages/auth/forgot-password.logInLinkLabel') }}</flux:link>
         </div>

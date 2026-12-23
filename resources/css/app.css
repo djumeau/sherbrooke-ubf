@@ -82,6 +82,29 @@
         --color-accent-content: var(--color-white);
         --color-accent-foreground: var(--color-neutral-800);
     }
+
+    /*
+     * WCAG AA in light mode, on the paper backgrounds: Flux's built-in greys, reds and ambers were made for white and
+     * fall below 4.5:1 on paper. Light mode only; dark mode keeps Flux's own colours.
+     */
+    :root:not(.dark) {
+        --color-zinc-400: #6b665d;                 /* group headings, placeholders: 4.9:1 on paper (was 2.2:1) */
+        --color-zinc-500: var(--color-muted);      /* secondary text, table cells, sidebar links: 6.0:1 (was 4.0:1) */
+        --color-red-500: var(--color-error);       /* error messages, danger buttons: 5.9:1, white on it 6.9:1 */
+        --color-red-600: #8a2b23;                  /* danger hover, red menu items: white on it 8.6:1 */
+        --color-amber-700: var(--color-warning);   /* amber badge text: 5.2:1 on its tint (was 3.8:1) */
+        --color-green-600: var(--color-success);   /* success callouts and status text: 5.9:1 on green-50 (was 3.1:1) */
+        --color-yellow-600: var(--color-warning);  /* warning callout headings: 6.6:1 on yellow-50 (was 2.8:1) */
+    }
+}
+
+/* Form field outlines need 3:1 against the page (WCAG 1.4.11); Flux's pale greys give about 1.1:1 on paper. */
+@layer base {
+    :root:not(.dark) :is(input, textarea, select)[data-flux-control]:not([data-invalid]),
+    :root:not(.dark) [data-flux-checkbox-indicator],
+    :root:not(.dark) [data-flux-radio-indicator] {
+        border-color: var(--color-line-strong) !important;
+    }
 }
 
 @layer base {

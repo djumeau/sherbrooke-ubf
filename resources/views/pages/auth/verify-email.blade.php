@@ -5,7 +5,7 @@
         </flux:text>
 
         @if (session('status') == 'verification-link-sent')
-            <flux:text class="text-center font-medium !dark:text-green-400 !text-green-600">
+            <flux:text class="text-center font-medium !dark:text-green-400 !text-success">
                 {{ __('pages/auth/verify-email.verificationLinkResentLabel') }}
             </flux:text>
         @endif

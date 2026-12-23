@@ -300,14 +300,14 @@ new #[Title('usersLabel')] class extends Component {
         x-transition.opacity
         x-on:keydown.escape.window="$wire.addingUser && $wire.cancelAddingUser()"
         x-on:click.self="$wire.cancelAddingUser()"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/60 p-4"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4"
     >
         <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="add-user-modal-heading"
             x-trap.noscroll="$wire.addingUser"
-            class="max-h-full w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl dark:bg-zinc-800"
+            class="max-h-full w-full max-w-lg overflow-y-auto rounded-xl bg-surface p-6 shadow-xl dark:bg-zinc-800"
         >
             @if ($addingUser)
                 <form wire:submit="createUser" class="flex flex-col gap-6" data-test="add-user-form">

@@ -61,7 +61,7 @@
             </div>
         </form>
 
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
+        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-muted dark:text-zinc-400">
             <span>{{ __('pages/auth/register.alreadyHaveAccountLabel') }}</span>
             <flux:link :href="route('login')" wire:navigate>{{ __('logInLabel') }}</flux:link>
         </div>
