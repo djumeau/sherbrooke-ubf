@@ -31,23 +31,23 @@ class InviteUser
     }
 
     /**
-     * Emails the user a link to choose their password, in their language: Fortify's password-reset page, valid
+     * Emails the user, in French then English, a link to choose their password: Fortify's password-reset page, valid
      * for config auth.passwords.*.expire minutes. False when the email could not be sent (the error is reported).
      */
     public function sendSetPasswordLink(User $user): bool
     {
-        $locale = $user->locale ?? Locales::defaultLocale();
         $broker = config('fortify.passwords');
+        $token = Password::broker($broker)->createToken($user);
 
-        $setPasswordUrl = route('password.reset', [
-            'locale' => Locales::segmentForLocale($locale),
-            'token' => Password::broker($broker)->createToken($user),
-            'email' => $user->email,
-        ]);
+        $setPasswordUrls = [];
+
+        foreach (Locales::supported() as $segment => $locale) {
+            $setPasswordUrls[$locale] = route('password.reset', ['locale' => $segment, 'token' => $token, 'email' => $user->email]);
+        }
 
         try {
-            Mail::to($user->email, $user->name)->locale($locale)
-                ->send(new AccountCreated($user, $setPasswordUrl, (int) config("auth.passwords.{$broker}.expire")));
+            Mail::to($user->email, $user->name)->locale(Locales::defaultLocale())
+                ->send(new AccountCreated($user, $setPasswordUrls, (int) config("auth.passwords.{$broker}.expire")));
         } catch (Throwable $exception) {
             report($exception);
 

@@ -6,6 +6,7 @@ use App\Mail\InquiryReply;
 use App\Models\Inquiry;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\Locales;
 use Flux\Flux;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Gate;
@@ -143,7 +144,7 @@ new class extends Component {
     }
 
     /**
-     * Emails the reply to the visitor, in the language they wrote in, then marks the inquiry as responded.
+     * Emails the reply to the visitor (the rest of the email in French then English), then marks the inquiry as responded.
      */
     public function sendReply(): void
     {
@@ -154,7 +155,7 @@ new class extends Component {
         $inquiry = Inquiry::findOrFail($this->viewingId);
 
         try {
-            Mail::to($inquiry->email, $inquiry->name)->locale($inquiry->locale)->send(new InquiryReply($inquiry, $this->reply));
+            Mail::to($inquiry->email, $inquiry->name)->locale(Locales::defaultLocale())->send(new InquiryReply($inquiry, $this->reply));
         } catch (Throwable $exception) {
             report($exception);
             $this->addError('reply', __('pages/dashboard.replyNotSentLabel'));

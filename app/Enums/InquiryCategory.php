@@ -13,15 +13,15 @@ enum InquiryCategory: string
     case Other = 'other';
 
     /**
-     * The category's name in the page language, on the contact form, the dashboard and in emails.
+     * The category's name in the page language, or in the given locale (bilingual emails), on the contact form, the dashboard and in emails.
      */
-    public function label(): string
+    public function label(?string $locale = null): string
     {
         return match ($this) {
-            self::BibleStudyGroup => __('bibleStudyGroupLabel'),
-            self::BibleStudyIndividual => __('bibleStudyIndividualLabel'),
-            self::SundayService => __('sundayServiceLabel'),
-            self::Other => __('otherLabel'),
+            self::BibleStudyGroup => __('bibleStudyGroupLabel', locale: $locale),
+            self::BibleStudyIndividual => __('bibleStudyIndividualLabel', locale: $locale),
+            self::SundayService => __('sundayServiceLabel', locale: $locale),
+            self::Other => __('otherLabel', locale: $locale),
         };
     }
 }

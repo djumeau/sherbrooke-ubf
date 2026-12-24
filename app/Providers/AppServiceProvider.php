@@ -57,8 +57,8 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * Emails sent from the site's own address carry the site title in the email's language as the sender
-     * name ("CBU Sherbrooke" in French, "Sherbrooke UBF" in English) instead of MAIL_FROM_NAME.
+     * Emails are bilingual, French first. Those sent from the site's own address carry the site title in both
+     * languages as the sender name ("CBU Sherbrooke / Sherbrooke UBF") instead of MAIL_FROM_NAME.
      */
     protected function configureMail(): void
     {
@@ -67,7 +67,7 @@ class AppServiceProvider extends ServiceProvider
 
             $senders = array_map(
                 fn (Address $sender): Address => $sender->getAddress() === $siteAddress
-                    ? new Address($sender->getAddress(), __('siteTitle'))
+                    ? new Address($sender->getAddress(), Locales::inEachLanguage(fn (string $locale): string => __('siteTitle', [], $locale)))
                     : $sender,
                 $event->message->getFrom(),
             );
@@ -80,39 +80,40 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
-     * The password-reset email, built here so its text uses the site's own keys (reset…, noResetRequested).
-     * Otherwise identical to Laravel's, including the reset link.
+     * The password-reset email, in French then English (resources/views/mail/reset-password.blade.php), with the
+     * reset page in each language. The token is Laravel's.
      */
     protected function configurePasswordResetEmail(): void
     {
         ResetPassword::toMailUsing(function (User $notifiable, string $token): MailMessage {
-            $resetUrl = url(route('password.reset', [
-                'token' => $token,
-                'email' => $notifiable->getEmailForPasswordReset(),
-            ], false));
+            $resetUrls = [];
+
+            foreach (Locales::supported() as $segment => $locale) {
+                $resetUrls[$locale] = url(route('password.reset', [
+                    'locale' => $segment,
+                    'token' => $token,
+                    'email' => $notifiable->getEmailForPasswordReset(),
+                ], false));
+            }
 
             return (new MailMessage)
-                ->subject(__('resetEmailSubjectLabel'))
-                ->line(__('resetRequestReceivedLabel'))
-                ->action(__('resetPasswordButtonLabel'), $resetUrl)
-                ->line(__('resetLinkExpiryLabel', [
-                    'count' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire'),
-                ]))
-                ->line(__('noResetRequestedLabel'));
+                ->subject(Locales::inEachLanguage(fn (string $locale): string => __('resetEmailSubjectLabel', [], $locale)))
+                ->markdown('mail.reset-password', [
+                    'resetUrls' => $resetUrls,
+                    'expiresInMinutes' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire'),
+                ]);
         });
     }
 
     /**
-     * The email-verification email, built here so its text uses the site's own keys (verifyEmail…,
-     * noActionRequired). Otherwise identical to Laravel's.
+     * The email-verification email, in French then English (resources/views/mail/verify-email.blade.php).
+     * The signed link is Laravel's.
      */
     protected function configureVerificationEmail(): void
     {
         VerifyEmail::toMailUsing(fn (object $notifiable, string $verificationUrl): MailMessage => (new MailMessage)
-            ->subject(__('verifyEmailSubjectLabel'))
-            ->line(__('verifyEmailInstructionsLabel'))
-            ->action(__('verifyEmailButtonLabel'), $verificationUrl)
-            ->line(__('noActionRequiredLabel')));
+            ->subject(Locales::inEachLanguage(fn (string $locale): string => __('verifyEmailSubjectLabel', [], $locale)))
+            ->markdown('mail.verify-email', ['verificationUrl' => $verificationUrl]));
     }
 
     /**

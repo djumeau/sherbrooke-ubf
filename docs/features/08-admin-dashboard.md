@@ -53,9 +53,9 @@ A page of its own in the dashboard sidebar, **Users** (`/fr/users`, `/en/users`)
 Gates in `App\Providers\AppServiceProvider`: `view-users` (Leader, Admin) for the page, `manage-users` (Admin) for every action. Each action checks the gate itself, so it is refused even when called directly.
 
 1. The list: name, email address, profile, status (Active or Suspended), date created, 25 a page, sorted by name, with a search by name or email address.
-2. **Add User**: creates an account without a contact-form request: name, email address, profile (Guest by default) and the language of its emails (the page language by default). The new user receives the set-password email, as with Add User in the inbox (Feature 07 §4). Both use `App\Actions\InviteUser`.
+2. **Add User**: creates an account without a contact-form request: name, email address and profile (Guest by default). There is no language field: emails are bilingual, French first. The new user receives the set-password email, as with Add User in the inbox (Feature 07 §4). Both use `App\Actions\InviteUser`.
 3. **Profile**: a drop-down on the row: Guest, Member, Leader or Admin.
-4. **Send set-password link**: emails the user a new 60-minute link to choose their password, in the account's language (`users.locale`), for a user who lost theirs or whose link expired.
+4. **Send set-password link**: emails the user a new 60-minute link to choose their password, in French then English, for a user who lost theirs or whose link expired.
 5. **Suspend** (after a confirmation) and **Reactivate**: a suspended account (`users.suspended_at`) is signed out at its next request and cannot sign in, by password, passkey or "Remember me" (`App\Http\Middleware\EnsureAccountIsActive`, on every web request). The sign-in page then says the account is suspended. Nothing else about the account changes.
 6. **Delete**: after a confirmation.
 7. An Admin cannot change, suspend or delete their own account on this page; their own is managed from their settings. In the settings, the only active Admin (a suspended Admin doesn't count, `User::isOnlyAdmin()`) cannot delete their account: instead of the button, a message says "You are the only administrator. Create a new user and assign the Administrator profile to them." So the site always keeps at least one Admin (owner, 2026-12-22).
@@ -80,6 +80,8 @@ Gates in `App\Providers\AppServiceProvider`: `view-users` (Leader, Admin) for th
 |---|---|---|
 | 2026-12-18 | Admin dashboard is Feature 08 (content-first order), after the public content it manages. | Confirmed by owner |
 | 2026-12-22 | User management built ahead (§4): a Users page; Leaders and Admins see the list; only Admins add accounts, change profiles, send set-password links, suspend and delete. Leaders ask an Admin for changes. | Requested by owner; built |
+| 2026-12-24 | Add User has no language field: the account takes the language of the page the Admin is on. | Requested by owner |
+| 2026-12-24 | Every email is bilingual, French first then English: subject, sender name, header and footer in both languages; each language has its own section and button, linking to the page in that language. | Requested by owner |
 
 ---
 

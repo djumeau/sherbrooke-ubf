@@ -1,14 +1,22 @@
+{{-- Bilingual, French first: each language has its own button, to the permission page in that language. --}}
 <x-mail::message>
-# {{ __('permissionEmailHeadingLabel', ['name' => $person->name]) }}
+@foreach (\App\Support\Locales::supported() as $locale)
+@unless ($loop->first)
+<hr>
 
-{{ __('permissionEmailIntroductionLabel', ['siteTitle' => __('siteTitle')]) }}
+@endunless
+# {{ __('permissionEmailHeadingLabel', ['name' => $person->name], $locale) }}
 
-<x-mail::button :url="$answerUrl">
-{{ __('permissionEmailButtonLabel') }}
+{{ __('permissionEmailIntroductionLabel', ['siteTitle' => __('siteTitle', [], $locale)], $locale) }}
+
+<x-mail::button :url="$answerUrls[$locale]">
+{{ __('permissionEmailButtonLabel', [], $locale) }}
 </x-mail::button>
 
-{{ __('permissionEmailWithdrawLabel') }}
+{{ __('permissionEmailWithdrawLabel', [], $locale) }}
 
-{{ __('regardsLabel') }}<br>
-{{ __('siteTitle') }}
+{{ __('regardsLabel', [], $locale) }}<br>
+{{ __('siteTitle', [], $locale) }}
+
+@endforeach
 </x-mail::message>

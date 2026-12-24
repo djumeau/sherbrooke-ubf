@@ -55,7 +55,7 @@ Let visitors contact Sherbrooke UBF through a form in French and English, and pu
 1. A text field sets the email address that receives a copy of each new inquiry (`settings` table, key `inquiry_copy_email`). Empty sends the copy to the site's sending address (`MAIL_FROM_ADDRESS`). Replying to the copy from a mail app writes to the visitor.
 2. Each inquiry is a row: name, email, category, date received, and an icon showing whether it has been opened (visited).
 3. A **View** button opens an Alpine.js modal with the details; the first opening marks the inquiry as read (`read_at`).
-4. Under the details, a reply field and a **Send** button email the reply to the visitor, in the language they wrote in. Sending sets `responded` to true and records `responded_at` (date and time) and the reply text. A responded inquiry shows its reply instead of the reply field.
+4. Under the details, a reply field and a **Send** button email the reply to the visitor, as written; the rest of the email is in French then English. Sending sets `responded` to true and records `responded_at` (date and time) and the reply text. A responded inquiry shows its reply instead of the reply field.
 5. A **Delete** button removes the inquiry, after a confirmation.
 
 ### Privacy policy (2026-12-22)
@@ -79,7 +79,7 @@ Only an Admin enrols a new user: accounts are not open to public registration. E
 
 3. An inquiry with a registration request is flagged with an **Account request** badge in the inbox list and in its details, and the copy email says so, so the Admins see it without opening the inquiry.
 4. Its row has an **Add User** button, with a person icon (Flux's `user-plus`), next to **View** and **Delete**. Rows without a request have no such button.
-5. **Add User** opens a confirmation filled in from the inquiry: name, email address and profile (Guest by default), which the Admin can change. **Create account** creates the account, already verified, with a random password no one knows. The new user receives an email (`App\Mail\AccountCreated`, sent by `App\Actions\InviteUser`, which the Users page also uses: Feature 08 §4), in the language of their inquiry (kept as the account's language, `users.locale`), with a link to choose their own password: Fortify's password-reset page, so the link expires after 60 minutes (`auth.passwords.users.expire`), and after that they use "Forgot your password?" on the sign-in page (owner, 2026-12-22). No password is ever sent or seen. The button then shows **Account created** (disabled). An email address that already has an account is refused. If the email can't be sent, the account is still created and the Admin is told that the user can use "Forgot your password?".
+5. **Add User** opens a confirmation filled in from the inquiry: name, email address and profile (Guest by default), which the Admin can change. **Create account** creates the account, already verified, with a random password no one knows. The new user receives an email (`App\Mail\AccountCreated`, sent by `App\Actions\InviteUser`, which the Users page also uses: Feature 08 §4), in French then English, with a link in each language to choose their own password: Fortify's password-reset page, so the link expires after 60 minutes (`auth.passwords.users.expire`), and after that they use "Forgot your password?" on the sign-in page (owner, 2026-12-22). No password is ever sent or seen. The button then shows **Account created** (disabled). An email address that already has an account is refused. If the email can't be sent, the account is still created and the Admin is told that the user can use "Forgot your password?".
 6. Creating the account doesn't reply to the inquiry, mark it as responded or delete it: the Admin still handles the message itself as in §4.
 
 **Follows from this**
@@ -120,6 +120,7 @@ Only an Admin enrols a new user: accounts are not open to public registration. E
 | 2026-12-22 | Registration requests: an "I would like to register" option on the contact form, flagged in the inbox, with an **Add User** button (person icon) on the row. Only an Admin enrols a new user (§4). | Requested by owner; details proposed, owner to confirm (§6) |
 | 2026-12-22 | Public registration off. "I would like to register" is a checkbox, not a category (`wants_account`), flagged as **Account request** in the inbox and the copy email. Profile names unchanged: "User" and "Guest" are the same. Privacy policy updated. | Decided by owner; built |
 | 2026-12-22 | **Add User** built: confirmation with name, email and profile (Guest by default), a verified account with an unknown random password, and a set-password email in the inquiry's language using the 60-minute password-reset link. One account per email address. | Decided by owner; built |
+| 2026-12-24 | Every email is bilingual, French first then English: subject, sender name, header and footer in both languages; each language has its own section and button, linking to the page in that language. | Requested by owner |
 
 ---
 

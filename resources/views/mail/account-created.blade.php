@@ -1,14 +1,22 @@
+{{-- Bilingual, French first: each language has its own button, to the set-password page in that language. --}}
 <x-mail::message>
-# {{ __('accountCreatedHeadingLabel', ['name' => $user->name]) }}
+@foreach (\App\Support\Locales::supported() as $locale)
+@unless ($loop->first)
+<hr>
 
-{{ __('accountCreatedIntroductionLabel', ['siteTitle' => __('siteTitle')]) }}
+@endunless
+# {{ __('accountCreatedHeadingLabel', ['name' => $user->name], $locale) }}
 
-<x-mail::button :url="$setPasswordUrl">
-{{ __('choosePasswordButtonLabel') }}
+{{ __('accountCreatedIntroductionLabel', ['siteTitle' => __('siteTitle', [], $locale)], $locale) }}
+
+<x-mail::button :url="$setPasswordUrls[$locale]">
+{{ __('choosePasswordButtonLabel', [], $locale) }}
 </x-mail::button>
 
-{{ __('choosePasswordExpiryLabel', ['count' => $expiresInMinutes]) }}
+{{ __('choosePasswordExpiryLabel', ['count' => $expiresInMinutes], $locale) }}
 
-{{ __('regardsLabel') }}<br>
-{{ __('siteTitle') }}
+{{ __('regardsLabel', [], $locale) }}<br>
+{{ __('siteTitle', [], $locale) }}
+
+@endforeach
 </x-mail::message>

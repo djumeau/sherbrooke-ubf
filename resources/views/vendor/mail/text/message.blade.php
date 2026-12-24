@@ -2,7 +2,7 @@
     {{-- Header --}}
     <x-slot:header>
         <x-mail::header :url="config('app.url')">
-            {{ __('siteTitle') }}
+            {{ \App\Support\Locales::inEachLanguage(fn (string $locale): string => __('siteTitle', locale: $locale)) }}
         </x-mail::header>
     </x-slot:header>
 
@@ -21,7 +21,7 @@
     {{-- Footer --}}
     <x-slot:footer>
         <x-mail::footer>
-            © {{ date('Y') }} {{ __('siteTitle') }}. @lang('allRightsReservedLabel')
+            {{ \App\Support\Locales::inEachLanguage(fn (string $locale): string => '© '.date('Y').' '.__('siteTitle', locale: $locale).'. '.__('allRightsReservedLabel', locale: $locale)) }}
         </x-mail::footer>
     </x-slot:footer>
 </x-mail::layout>

@@ -45,7 +45,7 @@ test('members cannot open the people dialog', function () {
     Livewire::test('media-people', ['itemId' => MediaItem::factory()->create()->id])->assertForbidden();
 });
 
-test('the request is emailed in the person\'s language, with a link that shows the media and records the answer', function () {
+test('the request is emailed in French then English, with a link in each language that shows the media and records the answer', function () {
     Mail::fake();
     Storage::fake('local');
     $this->actingAs(User::factory()->leader()->create());
@@ -56,9 +56,11 @@ test('the request is emailed in the person\'s language, with a link that shows t
 
     $answerUrl = '';
     Mail::assertSent(MediaPermissionRequest::class, function (MediaPermissionRequest $mail) use (&$answerUrl): bool {
-        $answerUrl = $mail->answerUrl;
+        $answerUrl = $mail->answerUrls['en_CA'];
+        $mail->assertSeeInOrderInHtml([url('/fr/media-permission/'), url('/en/media-permission/')]);
 
-        return $mail->hasTo('jane@example.com') && $mail->locale === 'en_CA';
+        return $mail->hasTo('jane@example.com')
+            && basename($mail->answerUrls['fr_CA']) === basename($mail->answerUrls['en_CA']);
     });
     expect($answerUrl)->toStartWith(url('/en/media-permission/'))
         ->and($person->fresh()->requested_at)->not->toBeNull();
@@ -77,17 +79,16 @@ test('the request is emailed in the person\'s language, with a link that shows t
     expect($person->fresh()->permission)->toBe(MediaPermission::Refused);
 });
 
-test('the request email is written in the person\'s language', function (string $locale, string $subject, string $text) {
+test('the request email is written in French then English, whatever the person\'s language', function (string $locale) {
     $person = MediaPerson::factory()->create(['name' => 'Jane Doe', 'locale' => $locale]);
 
-    $mail = (new MediaPermissionRequest($person, 'https://example.com/answer'))->locale($locale);
+    $mail = new MediaPermissionRequest($person, ['fr_CA' => 'https://example.com/fr/answer', 'en_CA' => 'https://example.com/en/answer']);
 
-    $mail->assertHasSubject($subject);
-    $mail->assertSeeInHtml($text);
-    $mail->assertSeeInHtml('https://example.com/answer');
+    $mail->assertHasSubject('Votre permission d’utiliser une photo ou une vidéo – CBU Sherbrooke / Your permission to use a photo or video – Sherbrooke UBF');
+    $mail->assertSeeInOrderInHtml(['Bonjour, Jane Doe', 'https://example.com/fr/answer', 'Hello, Jane Doe', 'https://example.com/en/answer']);
 })->with([
-    'French' => ['fr_CA', 'Votre permission d’utiliser une photo ou une vidéo – CBU Sherbrooke', 'Bonjour, Jane Doe'],
-    'English' => ['en_CA', 'Your permission to use a photo or video – Sherbrooke UBF', 'Hello, Jane Doe'],
+    'French person' => ['fr_CA'],
+    'English person' => ['en_CA'],
 ]);
 
 test('an unknown link, or one replaced by a newer request, gives a 404', function () {

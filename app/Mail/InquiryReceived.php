@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Inquiry;
+use App\Support\Locales;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -11,7 +12,7 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 /**
- * Copy of a new contact-form inquiry, sent to the address set on the dashboard.
+ * Copy of a new contact-form inquiry, in French then English, sent to the address set on the dashboard.
  * Replying to it from a mail app writes to the visitor.
  */
 class InquiryReceived extends Mailable
@@ -24,7 +25,7 @@ class InquiryReceived extends Mailable
     {
         return new Envelope(
             replyTo: [new Address($this->inquiry->email, $this->inquiry->name)],
-            subject: __('newInquirySubjectLabel', ['category' => $this->inquiry->category->label()]),
+            subject: Locales::inEachLanguage(fn (string $locale): string => __('newInquirySubjectLabel', ['category' => $this->inquiry->category->label($locale)], $locale)),
         );
     }
 

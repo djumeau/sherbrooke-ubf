@@ -3,7 +3,6 @@
 use App\Actions\InviteUser;
 use App\Enums\UserRole;
 use App\Models\User;
-use App\Support\Locales;
 use Flux\Flux;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Gate;
@@ -39,11 +38,6 @@ new #[Title('usersLabel')] class extends Component {
 
     public string $newUserRole = 'guest';
 
-    /**
-     * The language of the set-password email and of later emails to the account.
-     */
-    public string $newUserLocale = 'fr_CA';
-
     public function mount(): void
     {
         Gate::authorize('view-users');
@@ -59,7 +53,6 @@ new #[Title('usersLabel')] class extends Component {
         Gate::authorize('manage-users');
 
         $this->reset('newUserName', 'newUserEmail', 'newUserRole');
-        $this->newUserLocale = app()->getLocale();
         $this->resetValidation();
         $this->addingUser = true;
     }
@@ -71,6 +64,7 @@ new #[Title('usersLabel')] class extends Component {
 
     /**
      * Creates an account without a registration request, then emails the new user a link to choose their password.
+     * The account gets the language of the page the Admin is using, for that email and later ones.
      */
     public function createUser(InviteUser $inviteUser): void
     {
@@ -82,10 +76,9 @@ new #[Title('usersLabel')] class extends Component {
             'newUserName' => ['required', 'string', 'max:255'],
             'newUserEmail' => ['required', 'string', 'email', 'max:255', Rule::unique(User::class, 'email')],
             'newUserRole' => ['required', Rule::enum(UserRole::class)],
-            'newUserLocale' => ['required', Rule::in(Locales::supported())],
         ]);
 
-        $user = $inviteUser->create($validated['newUserName'], $validated['newUserEmail'], UserRole::from($validated['newUserRole']), $validated['newUserLocale']);
+        $user = $inviteUser->create($validated['newUserName'], $validated['newUserEmail'], UserRole::from($validated['newUserRole']), app()->getLocale());
 
         $inviteUser->sendSetPasswordLink($user)
             ? Flux::toast(variant: 'success', text: __('userCreatedLabel', ['email' => $user->email]))
@@ -165,7 +158,7 @@ new #[Title('usersLabel')] class extends Component {
     }
 
     /**
-     * @return array{users: LengthAwarePaginator<int, User>, canManageUsers: bool, languages: array<string, string>}
+     * @return array{users: LengthAwarePaginator<int, User>, canManageUsers: bool}
      */
     public function with(): array
     {
@@ -180,10 +173,6 @@ new #[Title('usersLabel')] class extends Component {
                 ->orderBy('id')
                 ->paginate(25),
             'canManageUsers' => Gate::allows('manage-users'),
-            // Each language named in its own language, as in the language switch.
-            'languages' => collect(Locales::supported())
-                ->mapWithKeys(fn (string $locale): array => [$locale => Str::ucfirst(Locale::getDisplayLanguage($locale, $locale) ?: $locale)])
-                ->all(),
         ];
     }
 }; ?>
@@ -322,12 +311,6 @@ new #[Title('usersLabel')] class extends Component {
                     <flux:select wire:model="newUserRole" :label="__('profileLabel')">
                         @foreach (UserRole::cases() as $role)
                             <flux:select.option :value="$role->value" wire:key="new-role-{{ $role->value }}">{{ $role->label() }}</flux:select.option>
-                        @endforeach
-                    </flux:select>
-
-                    <flux:select wire:model="newUserLocale" :label="__('languageLabel')">
-                        @foreach ($languages as $locale => $languageName)
-                            <flux:select.option :value="$locale" wire:key="language-{{ $locale }}">{{ $languageName }}</flux:select.option>
                         @endforeach
                     </flux:select>
 

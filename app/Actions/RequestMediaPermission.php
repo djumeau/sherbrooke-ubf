@@ -15,18 +15,20 @@ use Throwable;
 class RequestMediaPermission
 {
     /**
-     * Emails the person, in their language, a private link to see the element and answer. A new request replaces the
+     * Emails the person, in French then English, a private link to see the element and answer. A new request replaces the
      * link of the previous one. False when the email could not be sent (the error is reported).
      */
     public function send(MediaPerson $person): bool
     {
-        $answerUrl = route('media.permission', [
-            'locale' => Locales::segmentForLocale($person->locale),
-            'token' => $person->issueToken(),
-        ]);
+        $token = $person->issueToken();
+        $answerUrls = [];
+
+        foreach (Locales::supported() as $segment => $locale) {
+            $answerUrls[$locale] = route('media.permission', ['locale' => $segment, 'token' => $token]);
+        }
 
         try {
-            Mail::to($person->email, $person->name)->locale($person->locale)->send(new MediaPermissionRequest($person, $answerUrl));
+            Mail::to($person->email, $person->name)->locale(Locales::defaultLocale())->send(new MediaPermissionRequest($person, $answerUrls));
         } catch (Throwable $exception) {
             report($exception);
 

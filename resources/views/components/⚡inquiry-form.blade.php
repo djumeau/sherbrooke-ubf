@@ -4,6 +4,7 @@ use App\Enums\InquiryCategory;
 use App\Mail\InquiryReceived;
 use App\Models\Inquiry;
 use App\Models\Setting;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
@@ -83,7 +84,7 @@ new class extends Component {
         if (filled($copyEmail)) {
             // The inquiry is stored either way: a mail server failure must not lose it or show the visitor an error.
             try {
-                Mail::to($copyEmail)->send(new InquiryReceived($inquiry));
+                Mail::to($copyEmail)->locale(Locales::defaultLocale())->send(new InquiryReceived($inquiry));
             } catch (Throwable $exception) {
                 report($exception);
             }

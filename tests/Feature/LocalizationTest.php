@@ -142,21 +142,23 @@ test('validation messages use the page language, including field names', functio
     'English' => ['en', 'The email field is required.'],
 ]);
 
-test('the password reset link keeps the language it was requested in', function () {
+test('the password reset email links to the reset page in each language', function () {
     Notification::fake();
     $user = User::factory()->create();
 
     $this->post('/en/forgot-password', ['email' => $user->email]);
 
-    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user) {
-        return str_contains($notification->toMail($user)->actionUrl, '/en/reset-password/');
+    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user): bool {
+        $resetUrls = $notification->toMail($user)->viewData['resetUrls'];
+
+        return str_contains($resetUrls['fr_CA'], '/fr/reset-password/') && str_contains($resetUrls['en_CA'], '/en/reset-password/');
     });
 });
 
-test('emails carry the site title in their language as sender name and in their text', function (string $segment, string $locale) {
+test('emails carry the site title in both languages as sender name and in their text, whichever language they were requested in', function (string $segment) {
     // APP_NAME can match the English title (as in .env.example), so give the app a name of its own.
     config(['app.name' => 'Internal App Name']);
-    $siteTitle = __('siteTitle', locale: $locale);
+    $siteTitle = 'CBU Sherbrooke / Sherbrooke UBF';
     $user = User::factory()->create();
 
     $this->post("/{$segment}/forgot-password", ['email' => $user->email]);
@@ -172,31 +174,43 @@ test('emails carry the site title in their language as sender name and in their 
         ->and($email->getHtmlBody())->toContain($siteTitle)->not->toContain(config('app.name'))
         ->and($email->getTextBody())->toContain($siteTitle)->not->toContain(config('app.name'));
 })->with([
-    'French' => ['fr', 'fr_CA'],
-    'English' => ['en', 'en_CA'],
+    'French page' => ['fr'],
+    'English page' => ['en'],
 ]);
 
-test('the password reset and verification emails are written in the language they were requested in', function (string $segment, string $resetSubject, string $verifySubject, array $texts, string $resetClosingLine, string $verifyClosingLine) {
+test('the password reset and verification emails are in French then English, whichever language they were requested in', function (string $segment) {
     $this->post("/{$segment}/forgot-password", ['email' => User::factory()->create()->email]);
 
     $this->actingAs(User::factory()->unverified()->create())
         ->post("/{$segment}/email/verification-notification");
 
     $emails = app('mailer')->getSymfonyTransport()->messages()
-        ->map(fn ($sentMessage): Email => $sentMessage->getOriginalMessage());
+        ->map(fn ($sentMessage): Email => $sentMessage->getOriginalMessage())
+        ->values();
 
-    expect($emails->map(fn (Email $email): ?string => $email->getSubject())->all())->toBe([$resetSubject, $verifySubject]);
+    expect($emails->map(fn (Email $email): ?string => $email->getSubject())->all())->toBe([
+        'Réinitialisez votre mot de passe / Reset your password',
+        'Confirmez votre adresse courriel / Verify your email address',
+    ]);
 
-    foreach ($emails as $email) {
-        expect($email->getHtmlBody())->toContain(...$texts)
-            ->and($email->getTextBody())->toContain(...$texts);
+    $sharedTexts = ['Bonjour,', 'Cordialement,', 'ne fonctionne pas', 'Hello!', 'Regards,', 'having trouble clicking', 'Tous droits réservés.', 'All rights reserved.'];
+    $closingLines = [
+        ['Si vous n’avez pas demandé de réinitialisation, vous n’avez rien à faire.', 'If you did not request a password reset, no further action is required.'],
+        ['Si vous n’avez pas créé de compte, vous n’avez rien à faire.', 'If you did not create an account, no further action is required.'],
+    ];
+
+    foreach ($emails as $index => $email) {
+        foreach ([$email->getHtmlBody(), $email->getTextBody()] as $body) {
+            expect($body)->toContain(...$sharedTexts)
+                ->and(strpos($body, 'Bonjour,'))->toBeLessThan(strpos($body, 'Hello!'));
+        }
+
+        [$frenchClosingLine, $englishClosingLine] = $closingLines[$index];
+        expect(strpos($email->getTextBody(), $frenchClosingLine))->toBeLessThan(strpos($email->getTextBody(), $englishClosingLine));
     }
-
-    expect($emails->first()->getTextBody())->toContain($resetClosingLine)
-        ->and($emails->last()->getTextBody())->toContain($verifyClosingLine);
 })->with([
-    'French' => ['fr', 'Réinitialisez votre mot de passe', 'Confirmez votre adresse courriel', ['Bonjour,', 'Cordialement,', 'ne fonctionne pas', 'Tous droits réservés.'], 'Si vous n’avez pas demandé de réinitialisation, vous n’avez rien à faire.', 'Si vous n’avez pas créé de compte, vous n’avez rien à faire.'],
-    'English' => ['en', 'Reset your password', 'Verify your email address', ['Hello!', 'Regards,', 'having trouble clicking', 'All rights reserved.'], 'If you did not request a password reset, no further action is required.', 'If you did not create an account, no further action is required.'],
+    'French page' => ['fr'],
+    'English page' => ['en'],
 ]);
 
 test('numbers are formatted for the page language', function () {

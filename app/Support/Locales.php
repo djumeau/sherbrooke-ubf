@@ -48,6 +48,17 @@ class Locales
     }
 
     /**
+     * A text in every supported language, in the site's order (French first), e.g. for a bilingual email subject:
+     * inEachLanguage(fn (string $locale): string => __('siteTitle', locale: $locale)) is "CBU Sherbrooke / Sherbrooke UBF".
+     *
+     * @param  callable(string): string  $text  Given each locale, e.g. "fr_CA".
+     */
+    public static function inEachLanguage(callable $text, string $separator = ' / '): string
+    {
+        return implode($separator, array_unique(array_map($text, array_values(self::supported()))));
+    }
+
+    /**
      * The route pattern that matches a supported URL segment, e.g. "fr|en".
      */
     public static function segmentPattern(): string

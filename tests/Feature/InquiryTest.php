@@ -204,7 +204,7 @@ test('viewing an inquiry shows its details and marks it as read the first time',
         ->and($inquiry->fresh()->read_at->equalTo($firstReadAt))->toBeTrue();
 });
 
-test('sending a reply emails the visitor in their language and records when it was sent', function () {
+test('sending a reply emails it to the visitor, signed in French then English, and records when it was sent', function () {
     Mail::fake();
     $this->freezeSecond();
     $inquiry = Inquiry::factory()->create(['email' => 'jane@example.com', 'locale' => 'en_CA']);
@@ -225,9 +225,12 @@ test('sending a reply emails the visitor in their language and records when it w
         ->and($inquiry->responded_at->equalTo(now()))->toBeTrue()
         ->and($inquiry->response)->toBe('We meet every Wednesday.');
 
-    Mail::assertSent(InquiryReply::class, fn (InquiryReply $mail): bool => $mail->hasTo('jane@example.com')
-        && $mail->locale === 'en_CA'
-        && $mail->reply === 'We meet every Wednesday.');
+    Mail::assertSent(InquiryReply::class, function (InquiryReply $mail): bool {
+        $mail->assertHasSubject('Réponse à votre message à CBU Sherbrooke / Reply to your message to Sherbrooke UBF')
+            ->assertSeeInOrderInHtml(['We meet every Wednesday.', 'Bien cordialement,', 'Kind regards,', 'Votre message / Your message']);
+
+        return $mail->hasTo('jane@example.com') && $mail->reply === 'We meet every Wednesday.';
+    });
 });
 
 test('an empty reply is not sent', function () {
@@ -258,7 +261,7 @@ test('an inquiry asking for an account is flagged in the inbox, and the others a
         ->assertSeeInOrder(['inquiry-details', 'Account request'], false);
 });
 
-test('an admin creates the account asked for, and the new user is emailed a link to choose their password in the language of the inquiry', function () {
+test('an admin creates the account asked for, and the new user is emailed a link to choose their password, in French then English', function () {
     Mail::fake();
     $inquiry = Inquiry::factory()->wantsAccount()->create(['name' => 'Jane Doe', 'email' => 'Jane@Example.com', 'locale' => 'en_CA']);
     $this->actingAs(User::factory()->admin()->create());
@@ -283,12 +286,14 @@ test('an admin creates the account asked for, and the new user is emailed a link
 
     Mail::assertSent(AccountCreated::class, function (AccountCreated $mail) use ($user): bool {
         $query = [];
-        parse_str((string) parse_url($mail->setPasswordUrl, PHP_URL_QUERY), $query);
-        $token = basename((string) parse_url($mail->setPasswordUrl, PHP_URL_PATH));
+        parse_str((string) parse_url($mail->setPasswordUrls['fr_CA'], PHP_URL_QUERY), $query);
+        $token = basename((string) parse_url($mail->setPasswordUrls['fr_CA'], PHP_URL_PATH));
 
         return $mail->hasTo('jane@example.com')
-            && $mail->locale === 'en_CA'
-            && str_starts_with($mail->setPasswordUrl, url('/en/reset-password/'))
+            && $mail->setPasswordUrls === [
+                'fr_CA' => url("/fr/reset-password/{$token}?email=jane%40example.com"),
+                'en_CA' => url("/en/reset-password/{$token}?email=jane%40example.com"),
+            ]
             && $query['email'] === 'jane@example.com'
             && Password::broker()->tokenExists($user, $token);
     });
@@ -301,7 +306,7 @@ test('the new user can choose their password from the link and sign in with it',
     Livewire::test('inquiry-inbox')->call('startAddingUser', $inquiry->id)->call('createUser');
     $setPasswordUrl = '';
     Mail::assertSent(AccountCreated::class, function (AccountCreated $mail) use (&$setPasswordUrl): bool {
-        $setPasswordUrl = $mail->setPasswordUrl;
+        $setPasswordUrl = $mail->setPasswordUrls['fr_CA'];
 
         return true;
     });

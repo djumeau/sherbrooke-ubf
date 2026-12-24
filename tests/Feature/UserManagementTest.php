@@ -134,16 +134,16 @@ test('an admin cannot change, suspend or delete their own account here, so the s
     'delete' => ['delete', []],
 ]);
 
-test('an admin adds an account directly, and the new user is emailed a set-password link in the chosen language', function () {
+test('an admin adds an account directly, and the new user is emailed a set-password link', function () {
     Mail::fake();
     $this->actingAs(User::factory()->admin()->create());
+    app()->setLocale('en_CA');
 
     Livewire::test('pages::admin.users')
         ->call('startAddingUser')
         ->set('newUserName', 'Jane Doe')
         ->set('newUserEmail', ' Jane@Example.com ')
         ->set('newUserRole', 'leader')
-        ->set('newUserLocale', 'en_CA')
         ->call('createUser')
         ->assertHasNoErrors()
         ->assertSet('addingUser', false);
@@ -155,11 +155,11 @@ test('an admin adds an account directly, and the new user is emailed a set-passw
         ->locale->toBe('en_CA')
         ->hasVerifiedEmail()->toBeTrue();
     Mail::assertSent(AccountCreated::class, fn (AccountCreated $mail): bool => $mail->hasTo('jane@example.com')
-        && $mail->locale === 'en_CA'
-        && str_starts_with($mail->setPasswordUrl, url('/en/reset-password/')));
+        && str_starts_with($mail->setPasswordUrls['fr_CA'], url('/fr/reset-password/'))
+        && str_starts_with($mail->setPasswordUrls['en_CA'], url('/en/reset-password/')));
 });
 
-test('an account added directly must have a valid, unused email address and a supported language', function () {
+test('an account added directly must have a valid, unused email address', function () {
     Mail::fake();
     $this->actingAs(User::factory()->admin()->create());
     User::factory()->create(['email' => 'taken@example.com']);
@@ -168,22 +168,26 @@ test('an account added directly must have a valid, unused email address and a su
         ->call('startAddingUser')
         ->set('newUserName', 'Jane Doe')
         ->set('newUserEmail', 'Taken@example.com')
-        ->set('newUserLocale', 'de_DE')
         ->call('createUser')
-        ->assertHasErrors(['newUserEmail' => 'unique', 'newUserLocale' => 'in']);
+        ->assertHasErrors(['newUserEmail' => 'unique']);
 
     expect(User::count())->toBe(2);
     Mail::assertNothingSent();
 });
 
-test('an admin sends a new set-password link in the account\'s language', function () {
+test('an admin sends a new set-password link, in French then English', function () {
     Mail::fake();
     $this->actingAs(User::factory()->admin()->create());
     $other = User::factory()->create(['locale' => 'en_CA']);
 
     Livewire::test('pages::admin.users')->call('sendSetPasswordLink', $other->id);
 
-    Mail::assertSent(AccountCreated::class, fn (AccountCreated $mail): bool => $mail->hasTo($other->email) && $mail->locale === 'en_CA');
+    Mail::assertSent(AccountCreated::class, function (AccountCreated $mail) use ($other): bool {
+        $mail->assertHasSubject('Votre compte CBU Sherbrooke / Your Sherbrooke UBF account')
+            ->assertSeeInOrderInHtml(['/fr/reset-password/', 'Choisir mon mot de passe', '/en/reset-password/', 'Choose my password']);
+
+        return $mail->hasTo($other->email);
+    });
 });
 
 test('a suspended account is signed out at its next request and sent to the sign-in page with a message', function () {
