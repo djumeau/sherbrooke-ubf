@@ -146,17 +146,17 @@ new class extends Component {
                         </flux:text>
                         <div class="flex flex-wrap gap-2">
                             @if ($person->permission === MediaPermission::Pending)
-                                <flux:button size="sm" variant="primary" icon="envelope" wire:click="sendRequest({{ $person->id }})" data-test="send-request">{{ __('pages/gallery/category.sendRequestLabel') }}</flux:button>
-                                <flux:button size="sm" icon="check" wire:click="recordAnswer({{ $person->id }}, 'granted')">{{ __('pages/gallery/category.markGrantedLabel') }}</flux:button>
-                                <flux:button size="sm" icon="x-mark" wire:click="recordAnswer({{ $person->id }}, 'refused')">{{ __('pages/gallery/category.markRefusedLabel') }}</flux:button>
+                                <flux:button size="sm" variant="primary" icon="envelope" wire:key="person-{{ $person->id }}-send" wire:click="sendRequest({{ $person->id }})" data-test="send-request">{{ __('pages/gallery/category.sendRequestLabel') }}</flux:button>
+                                <flux:button size="sm" icon="check" wire:key="person-{{ $person->id }}-granted" wire:click="recordAnswer({{ $person->id }}, 'granted')">{{ __('pages/gallery/category.markGrantedLabel') }}</flux:button>
+                                <flux:button size="sm" icon="x-mark" wire:key="person-{{ $person->id }}-refused" wire:click="recordAnswer({{ $person->id }}, 'refused')">{{ __('pages/gallery/category.markRefusedLabel') }}</flux:button>
                             @elseif ($person->permission === MediaPermission::Granted)
                                 {{-- Someone who withdraws their permission in person or by email. --}}
-                                <flux:button size="sm" icon="x-mark" wire:click="recordAnswer({{ $person->id }}, 'refused')">{{ __('pages/gallery/category.markRefusedLabel') }}</flux:button>
+                                <flux:button size="sm" icon="x-mark" wire:key="person-{{ $person->id }}-refused" wire:click="recordAnswer({{ $person->id }}, 'refused')">{{ __('pages/gallery/category.markRefusedLabel') }}</flux:button>
                             @endif
                             @if ($person->permission !== MediaPermission::Pending && $person->recorded_by_hand)
-                                <flux:button size="sm" icon="arrow-uturn-left" wire:click="recordAnswer({{ $person->id }}, 'pending')">{{ __('pages/gallery/category.markPendingLabel') }}</flux:button>
+                                <flux:button size="sm" icon="arrow-uturn-left" wire:key="person-{{ $person->id }}-pending" wire:click="recordAnswer({{ $person->id }}, 'pending')">{{ __('pages/gallery/category.markPendingLabel') }}</flux:button>
                             @endif
-                            <flux:button size="sm" variant="danger" icon="trash" wire:click="removePerson({{ $person->id }})" wire:confirm="{{ __('pages/gallery/category.confirmRemovePersonLabel', ['name' => $person->name]) }}">{{ __('deleteLabel') }}</flux:button>
+                            <flux:button size="sm" variant="danger" icon="trash" wire:key="person-{{ $person->id }}-remove" wire:click="removePerson({{ $person->id }})" wire:confirm="{{ __('pages/gallery/category.confirmRemovePersonLabel', ['name' => $person->name]) }}">{{ __('deleteLabel') }}</flux:button>
                         </div>
                     </li>
                 @endforeach

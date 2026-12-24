@@ -1,9 +1,9 @@
 # Feature 05 — Media Library
 
-> **Status:** Draft outline — not started; owner decisions required (see §5)
+> **Status:** Media gallery built (§4) — owner review pending. PDFs and other files are not started
 > **Feature type:** Admin tool and storage
 > **Depends on:** Feature 04 (Bible studies)
-> **Implementation rule:** Do not begin application changes until Feature 04 is accepted, the owner has made the decisions in §5, and the implementation plan is approved.
+> **Implementation rule:** The media gallery (§4) was built ahead of Feature 04, at the owner's request. Do not begin the rest until the owner has made the decisions in §6.
 
 ## 1. Purpose
 
@@ -37,7 +37,25 @@ Let Admins upload, organize and reuse images and files (photos, PDFs) for the si
 - Video hosting (link to an external service instead).
 - The rest of the admin dashboard (Feature 08).
 
-## 4. Acceptance criteria (draft)
+## 4. Media gallery (owner's instructions, 2026-12-24)
+
+**Media gallery** in the dashboard sidebar: `/fr/gallery`, `/en/gallery`.
+
+| Who | Sees | Manages |
+|---|---|---|
+| Visitor | Media featured on the homepage | No |
+| Guest, Member | Media every tagged person allows, never the people's names or email addresses | No |
+| Leader, Admin (`manage-media` gate) | Everything | Yes |
+
+1. **Categories**, titled in French and English, with an Add category card. A category is deleted only once it is empty.
+2. **Media**: a photo (JPEG, PNG, WebP), an illustration (SVG) or a video (a link to YouTube or Vimeo, with a thumbnail picture). Each has alternative text in both languages, a credit (name), a category and tags. Files are 7 MB at most and pictures 20 megapixels at most. The file can't be replaced afterwards, because permissions are given for it.
+3. **Tags** in both languages (UBF / CBU), added and ticked in the category form and in the media form. The list under the categories renames or deletes them. A category's tags are its own: its media don't inherit them.
+4. **People**: each recognizable person is tagged by name and email address (a parent's, for a child). The site emails them a private link, in their language, to allow or refuse public use; they can change their answer with the same link. An answer given in person can be recorded by hand.
+5. **Homepage**: media can be featured only when every tagged person allows it, and leaves the homepage as soon as one withdraws. The six chosen last are shown, under "In pictures" / "En images". Videos are plain links, so no cookie banner is needed (docs/SEO.md).
+
+Storage: files are on the private disk (`storage/app/private/media`) and sent by `App\Http\Controllers\MediaFileController`, which checks who may see each one. No public storage link is needed. Pictures are saved again as WebP (1600 px and 640 px) without the camera's data, such as GPS position. SVG files with scripts or outside links are refused (`App\Rules\SafeSvg`).
+
+## 5. Acceptance criteria (draft)
 
 1. An Admin can upload an image or file; others cannot.
 2. Invalid files are rejected.
@@ -45,19 +63,21 @@ Let Admins upload, organize and reuse images and files (photos, PDFs) for the si
 4. The storage link works on the production host.
 5. The owner has reviewed and approved the feature.
 
-## 5. Questions for the owner
+## 6. Questions for the owner
 
-1. Which file types and maximum sizes?
+1. Which file types and maximum sizes? Answered for the gallery (§4); **open** for PDFs.
 2. How much disk space does the HostPapa plan allow?
-3. Can the public storage link be created through cPanel, or is another approach needed?
-4. Should Leaders be able to upload, or Admins only?
+3. ~~Can the public storage link be created through cPanel, or is another approach needed?~~ Not needed (§4).
+4. ~~Should Leaders be able to upload, or Admins only?~~ Leaders and Admins (owner, 2026-12-24).
 
-## 6. Decision log
+## 7. Decision log
 
 | Date | Decision | Status / notes |
 |---|---|---|
 | 2026-12-18 | Media library is Feature 07 (content-first order). | Confirmed by owner; moved to Feature 05 the same day (below) |
 | 2026-12-18 | Order changed: Resources needs uploads, so Media library moved before it. New order: 05 Media library, 06 Resources, 07 Inquiries. | Confirmed by owner |
+| 2026-12-24 | Media gallery built (§4). Leaders and Admins manage it; videos are links to YouTube or Vimeo; permission is requested by email. | Requested by owner; built |
+| 2026-12-24 | Tags are added in the category and media forms, not with a separate button. | Requested by owner; built |
 
 ---
 

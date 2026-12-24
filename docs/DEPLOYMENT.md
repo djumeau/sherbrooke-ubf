@@ -26,6 +26,8 @@ The production `.env` is not in Git, so **Update from Remote** never touches it.
 
 When replacing `vendor/` or `public/build/`, rename the old folder (`vendor_old`, `build_old`) instead of deleting it until the site is checked. To undo a bad deploy, see [ROLLBACK.md](ROLLBACK.md).
 
+**Never replace `storage/app/` on the server.** `storage/app/private/media` holds the media gallery's files, which exist nowhere else. Its folder must be writable, and PHP needs the GD extension with WebP support, and `upload_max_filesize` and `post_max_size` of at least 8M (cPanel → **Select PHP Version**).
+
 ## Database changes
 
 Before a deploy that includes migrations, back up the production database (cPanel → **phpMyAdmin** → Export).

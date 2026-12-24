@@ -47,7 +47,7 @@ test('every account can open the gallery, and only leaders and admins see the co
     $gallery = $this->get('/en/gallery')->assertOk()->assertSee('href="'.url('/en/gallery').'"', false);
     $category = $this->get("/en/gallery/{$item->media_category_id}")->assertOk()->assertSee($item->alt_en);
 
-    foreach ([[$gallery, 'add-category'], [$gallery, 'add-tag'], [$category, 'add-media'], [$category, 'people'], [$category, 'feature'], [$category, 'delete-media']] as [$page, $control]) {
+    foreach ([[$gallery, 'add-category'], [$category, 'add-media'], [$category, 'people'], [$category, 'feature'], [$category, 'delete-media']] as [$page, $control]) {
         $manages ? $page->assertSee("data-test=\"{$control}\"", false) : $page->assertDontSee("data-test=\"{$control}\"", false);
     }
 })->with([
@@ -74,6 +74,7 @@ test('members cannot use the gallery\'s actions, even by calling them directly',
     'edit category' => ['pages::gallery.categories', 'editCategory', []],
     'save category' => ['pages::gallery.categories', 'saveCategory', []],
     'delete category' => ['pages::gallery.categories', 'deleteCategory', ['category']],
+    'add tag to category' => ['pages::gallery.categories', 'addTag', []],
     'save tag' => ['pages::gallery.categories', 'saveTag', []],
     'delete tag' => ['pages::gallery.categories', 'deleteTag', ['tag']],
     'edit media' => ['pages::gallery.category', 'edit', ['item']],
@@ -116,6 +117,60 @@ test('a category needs a title in both languages and is shown in the page langua
     $this->get('/fr/gallery')->assertSeeInOrder(['Culte', 'Worship']);
     $this->get('/en/gallery')->assertSeeInOrder(['Worship', 'Culte']);
     $this->get("/fr/gallery/{$category->id}")->assertSee('Culte - CBU Sherbrooke');
+});
+
+test('tags are added and chosen in the category form, and shown on the category in the page language', function () {
+    $this->actingAs(User::factory()->leader()->create());
+    $existing = MediaTag::factory()->create();
+
+    Livewire::test('pages::gallery.categories')
+        ->assertDontSeeHtml('data-test="add-tag"')
+        ->call('editCategory')
+        ->assertSeeHtml('data-test="add-tag"')
+        ->set('titleEn', 'Worship')
+        ->set('titleFr', 'Culte')
+        ->set('tagIds', [(string) $existing->id])
+        ->set('nameEn', 'Prayer')
+        ->call('addTag')
+        ->assertHasErrors(['nameFr' => 'required'])
+        ->set('nameFr', 'Prière')
+        ->call('addTag')
+        ->call('saveCategory')
+        ->assertHasNoErrors();
+
+    $category = MediaCategory::sole();
+    expect($category->tags->pluck('name_en')->all())->toEqualCanonicalizing([$existing->name_en, 'Prayer']);
+    $this->actingAs(User::factory()->member()->create());
+    $this->get('/fr/gallery')->assertSee('Prière')->assertDontSee('Prayer')->assertSee($existing->name_fr);
+
+    $this->actingAs(User::factory()->leader()->create());
+    Livewire::test('pages::gallery.categories')->call('editCategory', $category->id)->set('tagIds', [])->call('saveCategory');
+    expect($category->tags()->count())->toBe(0)->and(MediaTag::count())->toBe(2);
+});
+
+test('adding a tag that already exists ticks it instead of making a second one', function () {
+    $this->actingAs(User::factory()->leader()->create());
+    $tag = MediaTag::factory()->create(['name_en' => 'UBF', 'name_fr' => 'CBU']);
+
+    Livewire::test('pages::gallery.categories')
+        ->call('editCategory')
+        ->set('nameEn', 'UBF')
+        ->set('nameFr', 'CBU')
+        ->call('addTag')
+        ->assertSet('tagIds', [(string) $tag->id]);
+
+    expect(MediaTag::count())->toBe(1);
+});
+
+test('a leader renames and deletes a tag', function () {
+    $this->actingAs(User::factory()->leader()->create());
+    $tag = MediaTag::factory()->create();
+
+    $component = Livewire::test('pages::gallery.categories')->call('editTag', $tag->id)->set('nameFr', 'Prière')->call('saveTag')->assertHasNoErrors();
+    expect($tag->fresh()->name_fr)->toBe('Prière');
+
+    $component->call('deleteTag', $tag->id);
+    $this->assertModelMissing($tag);
 });
 
 test('a leader renames a category, and deletes it only once it is empty', function () {

@@ -7,6 +7,7 @@ These steps follow the [deployment process](DEPLOYMENT.md) and have not been tes
 ## Before every deploy
 
 - **Database**: before a deploy that includes migrations, export the database in cPanel → **phpMyAdmin** → `mont8773_sherbrookeubf` → **Export** (Quick, SQL), and keep the file on your computer.
+- **Media gallery files**: regularly, and with each database export, zip and download `storage/app/private/media` in File Manager. The database and this folder go together: restoring one without the other leaves media without a picture.
 - **`vendor/` or `public/build/`**: when replacing either folder, rename the old one (`vendor_old`, `build_old`) in File Manager instead of deleting it. Delete the `_old` folder only once the site has been checked.
 
 ## Undoing a deploy

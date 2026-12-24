@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
 
 /**
- * A key word on gallery media, in French and English: "CBU" and "UBF". See docs/features/05-media-library.md.
+ * A key word on gallery categories and media, in French and English: "CBU" and "UBF". See docs/features/05-media-library.md.
  *
  * @property int $id
  * @property string $name_en

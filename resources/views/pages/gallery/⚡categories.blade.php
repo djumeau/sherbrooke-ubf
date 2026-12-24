@@ -1,19 +1,20 @@
 <?php
 
+use App\Livewire\ComponentWithMediaTags;
 use App\Models\MediaCategory;
 use App\Models\MediaTag;
 use Flux\Flux;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Title;
-use Livewire\Component;
 
 /*
- * The media gallery's dashboard: its categories, each titled in French and English, and its bilingual tags. Every
- * account can open it; only Leaders and Admins (manage-media) add, edit or delete categories and tags.
+ * The media gallery's dashboard: its categories, each titled in French and English, with bilingual tags. Every account
+ * can open it; only Leaders and Admins (manage-media) add, edit or delete categories. Tags are added in the category
+ * and media forms; the list under the categories only renames or deletes them.
  * See docs/features/05-media-library.md.
  */
-new #[Title('galleryLabel')] class extends Component {
+new #[Title('galleryLabel')] class extends ComponentWithMediaTags {
     public bool $editingCategory = false;
 
     /**
@@ -28,13 +29,9 @@ new #[Title('galleryLabel')] class extends Component {
     public bool $editingTag = false;
 
     /**
-     * The tag open in the dialog; null while adding a new one.
+     * The tag open in the dialog, if any; it uses the name fields of ComponentWithMediaTags.
      */
     public ?int $tagId = null;
-
-    public string $nameEn = '';
-
-    public string $nameFr = '';
 
     public function editCategory(?int $categoryId = null): void
     {
@@ -42,6 +39,8 @@ new #[Title('galleryLabel')] class extends Component {
 
         $category = $categoryId === null ? new MediaCategory : MediaCategory::findOrFail($categoryId);
 
+        $this->reset('nameEn', 'nameFr');
+        $this->tagIds = $category->tags->map(fn (MediaTag $tag): string => (string) $tag->id)->all();
         $this->categoryId = $categoryId;
         $this->titleEn = (string) $category->title_en;
         $this->titleFr = (string) $category->title_fr;
@@ -51,7 +50,7 @@ new #[Title('galleryLabel')] class extends Component {
 
     public function closeCategory(): void
     {
-        $this->reset('editingCategory', 'categoryId', 'titleEn', 'titleFr');
+        $this->reset('editingCategory', 'categoryId', 'titleEn', 'titleFr', 'tagIds', 'nameEn', 'nameFr');
     }
 
     public function saveCategory(): void
@@ -61,10 +60,12 @@ new #[Title('galleryLabel')] class extends Component {
         $validated = $this->validate([
             'titleEn' => ['required', 'string', 'max:255'],
             'titleFr' => ['required', 'string', 'max:255'],
+            ...$this->tagIdRules(),
         ]);
 
         $category = $this->categoryId === null ? new MediaCategory : MediaCategory::findOrFail($this->categoryId);
         $category->fill(['title_en' => trim($validated['titleEn']), 'title_fr' => trim($validated['titleFr'])])->save();
+        $category->tags()->sync($validated['tagIds'] ?? []);
 
         $this->closeCategory();
         Flux::toast(variant: 'success', text: __('pages/gallery/categories.categorySavedLabel'));
@@ -85,15 +86,15 @@ new #[Title('galleryLabel')] class extends Component {
         $category->delete();
     }
 
-    public function editTag(?int $tagId = null): void
+    public function editTag(int $tagId): void
     {
         Gate::authorize('manage-media');
 
-        $tag = $tagId === null ? new MediaTag : MediaTag::findOrFail($tagId);
+        $tag = MediaTag::findOrFail($tagId);
 
         $this->tagId = $tagId;
-        $this->nameEn = (string) $tag->name_en;
-        $this->nameFr = (string) $tag->name_fr;
+        $this->nameEn = $tag->name_en;
+        $this->nameFr = $tag->name_fr;
         $this->resetValidation();
         $this->editingTag = true;
     }
@@ -107,13 +108,9 @@ new #[Title('galleryLabel')] class extends Component {
     {
         Gate::authorize('manage-media');
 
-        $validated = $this->validate([
-            'nameEn' => ['required', 'string', 'max:100'],
-            'nameFr' => ['required', 'string', 'max:100'],
-        ]);
+        $validated = $this->validate($this->tagNameRules());
 
-        $tag = $this->tagId === null ? new MediaTag : MediaTag::findOrFail($this->tagId);
-        $tag->fill(['name_en' => trim($validated['nameEn']), 'name_fr' => trim($validated['nameFr'])])->save();
+        MediaTag::findOrFail($this->tagId)->fill(['name_en' => trim($validated['nameEn']), 'name_fr' => trim($validated['nameFr'])])->save();
 
         $this->closeTag();
         Flux::toast(variant: 'success', text: __('pages/gallery/categories.tagSavedLabel'));
@@ -137,7 +134,7 @@ new #[Title('galleryLabel')] class extends Component {
         return [
             // Each category shows its newest element, and counts only what the account can see.
             'categories' => MediaCategory::query()
-                ->with(['items' => fn ($items) => $items->visibleTo($user)->latest('id')->limit(1)])
+                ->with(['tags', 'items' => fn ($items) => $items->visibleTo($user)->latest('id')->limit(1)])
                 ->withCount(['items' => fn ($items) => $items->visibleTo($user)])
                 ->orderBy("title_{$language}")
                 ->orderBy('id')
@@ -180,6 +177,13 @@ new #[Title('galleryLabel')] class extends Component {
                             <span class="font-semibold group-hover:text-primary-ink dark:group-hover:text-white">{{ $title }}</span>
                             <span lang="{{ $otherLanguage }}" class="text-sm text-muted dark:text-zinc-400">{{ $category->{"title_{$otherLanguage}"} }}</span>
                             <span class="text-sm text-muted dark:text-zinc-400">{{ trans_choice('pages/gallery/categories.mediaCountLabel', $category->items_count) }}</span>
+                            @if ($category->tags->isNotEmpty())
+                                <span class="mt-1 flex flex-wrap gap-2">
+                                    @foreach ($category->tags as $tag)
+                                        <flux:badge size="sm" icon="tag" wire:key="category-{{ $category->id }}-tag-{{ $tag->id }}">{{ $tag->textInPageLanguage('name') }}</flux:badge>
+                                    @endforeach
+                                </span>
+                            @endif
                         </span>
                     </a>
                     @can('manage-media')
@@ -208,18 +212,13 @@ new #[Title('galleryLabel')] class extends Component {
     </div>
 
     @can('manage-media')
-        <div class="flex flex-col gap-4" data-test="tags">
-            <div class="flex flex-wrap items-start justify-between gap-4">
+        @if ($tags->isNotEmpty())
+            <div class="flex flex-col gap-4" data-test="tags">
                 <div>
                     <flux:heading size="lg" level="2">{{ __('tagsLabel') }}</flux:heading>
                     <flux:subheading>{{ __('pages/gallery/categories.tagsDescriptionLabel') }}</flux:subheading>
                 </div>
-                <flux:button icon="plus" wire:click="editTag" data-test="add-tag">{{ __('pages/gallery/categories.addTagLabel') }}</flux:button>
-            </div>
 
-            @if ($tags->isEmpty())
-                <flux:text>{{ __('pages/gallery/categories.noTagsLabel') }}</flux:text>
-            @else
                 <ul class="flex flex-wrap gap-3">
                     @foreach ($tags as $tag)
                         @php($name = $tag->textInPageLanguage('name'))
@@ -232,8 +231,8 @@ new #[Title('galleryLabel')] class extends Component {
                         </li>
                     @endforeach
                 </ul>
-            @endif
-        </div>
+            </div>
+        @endif
 
         <x-gallery-modal open="$wire.editingCategory" close="closeCategory" labelledby="category-modal-heading" class="max-w-lg!">
             @if ($editingCategory)
@@ -241,6 +240,7 @@ new #[Title('galleryLabel')] class extends Component {
                     <flux:heading size="lg" level="2" id="category-modal-heading">{{ $categoryId === null ? __('pages/gallery/categories.addCategoryLabel') : __('pages/gallery/categories.editCategoryLabel') }}</flux:heading>
                     <flux:input wire:model="titleFr" :label="__('pages/gallery/categories.titleFrLabel')" lang="fr" required />
                     <flux:input wire:model="titleEn" :label="__('pages/gallery/categories.titleEnLabel')" lang="en" required />
+                    <x-media-tag-picker :tags="$tags" />
                     <div class="flex justify-end gap-2">
                         <flux:button variant="ghost" wire:click="closeCategory">{{ __('cancelLabel') }}</flux:button>
                         <flux:button type="submit" variant="primary">{{ __('saveLabel') }}</flux:button>
@@ -252,7 +252,7 @@ new #[Title('galleryLabel')] class extends Component {
         <x-gallery-modal open="$wire.editingTag" close="closeTag" labelledby="tag-modal-heading" class="max-w-lg!">
             @if ($editingTag)
                 <form wire:submit="saveTag" class="flex flex-col gap-6" data-test="tag-form">
-                    <flux:heading size="lg" level="2" id="tag-modal-heading">{{ $tagId === null ? __('pages/gallery/categories.addTagLabel') : __('pages/gallery/categories.editTagLabel') }}</flux:heading>
+                    <flux:heading size="lg" level="2" id="tag-modal-heading">{{ __('pages/gallery/categories.editTagLabel') }}</flux:heading>
                     <flux:input wire:model="nameFr" :label="__('pages/gallery/categories.nameFrLabel')" lang="fr" required />
                     <flux:input wire:model="nameEn" :label="__('pages/gallery/categories.nameEnLabel')" lang="en" required />
                     <div class="flex justify-end gap-2">

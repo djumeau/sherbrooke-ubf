@@ -24,7 +24,7 @@ All project documentation lives in [`docs/`](docs/).
   - [02 — Homepage](docs/features/02-homepage.md) — draft outline
   - [03 — Events and Calendar](docs/features/03-events-calendar.md) — draft outline
   - [04 — Bible Studies](docs/features/04-bible-studies.md) — draft outline
-  - [05 — Media Library](docs/features/05-media-library.md) — draft outline
+  - [05 — Media Library](docs/features/05-media-library.md) — media gallery built, owner review pending
   - [06 — Resources](docs/features/06-resources.md) — draft outline
   - [07 — Inquiries and Privacy Notice](docs/features/07-inquiries.md) — draft outline
   - [08 — Admin Dashboard](docs/features/08-admin-dashboard.md) — draft outline

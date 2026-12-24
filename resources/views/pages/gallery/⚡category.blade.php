@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\MediaType;
+use App\Livewire\ComponentWithMediaTags;
 use App\Models\MediaCategory;
 use App\Models\MediaItem;
 use App\Models\MediaTag;
@@ -12,7 +13,6 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\On;
-use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -22,7 +22,7 @@ use Livewire\WithPagination;
  * people and choose what the homepage shows; other accounts browse the media every tagged person allows.
  * See docs/features/05-media-library.md.
  */
-new class extends Component {
+new class extends ComponentWithMediaTags {
     use WithFileUploads;
     use WithPagination;
 
@@ -63,15 +63,6 @@ new class extends Component {
      * The element's category, changed to move it to another.
      */
     public string $categoryId = '';
-
-    /**
-     * @var array<int, string>
-     */
-    public array $tagIds = [];
-
-    public string $nameEn = '';
-
-    public string $nameFr = '';
 
     /**
      * The element whose people are open in the dialog, if any.
@@ -124,24 +115,6 @@ new class extends Component {
         $this->resetValidation();
     }
 
-    /**
-     * Creates a tag from the form and ticks it.
-     */
-    public function addTag(): void
-    {
-        Gate::authorize('manage-media');
-
-        $validated = $this->validate([
-            'nameEn' => ['required', 'string', 'max:100'],
-            'nameFr' => ['required', 'string', 'max:100'],
-        ]);
-
-        $tag = MediaTag::create(['name_en' => trim($validated['nameEn']), 'name_fr' => trim($validated['nameFr'])]);
-
-        $this->tagIds[] = (string) $tag->id;
-        $this->reset('nameEn', 'nameFr');
-    }
-
     public function save(): void
     {
         Gate::authorize('manage-media');
@@ -154,8 +127,7 @@ new class extends Component {
             'altFr' => ['required', 'string', 'max:500'],
             'credit' => ['required', 'string', 'max:255'],
             'categoryId' => ['required', Rule::exists(MediaCategory::class, 'id')],
-            'tagIds' => ['array'],
-            'tagIds.*' => [Rule::exists(MediaTag::class, 'id')],
+            ...$this->tagIdRules(),
             ...($isNew ? $this->fileRules() : []),
         ], ['videoUrl.regex' => __('pages/gallery/category.videoUrlInvalidLabel')]);
 
@@ -337,14 +309,15 @@ new class extends Component {
 
                         @if ($canManage)
                             <div class="mt-auto flex flex-wrap gap-2 pt-2">
+                                {{-- Each version has its own key: a reused button would keep the confirmation of the previous one. --}}
                                 @if ($item->isFeatured())
-                                    <flux:button size="sm" icon="home" wire:click="toggleFeatured({{ $item->id }})" data-test="unfeature">{{ __('pages/gallery/category.unfeatureLabel') }}</flux:button>
+                                    <flux:button size="sm" icon="home" wire:key="unfeature-{{ $item->id }}" wire:click="toggleFeatured({{ $item->id }})" data-test="unfeature">{{ __('pages/gallery/category.unfeatureLabel') }}</flux:button>
                                 @elseif (! $item->isPermitted())
-                                    <flux:button size="sm" icon="home" disabled aria-describedby="feature-note-{{ $item->id }}" data-test="feature">{{ __('pages/gallery/category.featureLabel') }}</flux:button>
+                                    <flux:button size="sm" icon="home" wire:key="feature-blocked-{{ $item->id }}" disabled aria-describedby="feature-note-{{ $item->id }}" data-test="feature">{{ __('pages/gallery/category.featureLabel') }}</flux:button>
                                 @elseif ($item->people->isEmpty() && $item->type !== MediaType::Illustration)
-                                    <flux:button size="sm" icon="home" wire:click="toggleFeatured({{ $item->id }})" wire:confirm="{{ __('pages/gallery/category.confirmFeatureLabel') }}" data-test="feature">{{ __('pages/gallery/category.featureLabel') }}</flux:button>
+                                    <flux:button size="sm" icon="home" wire:key="feature-confirm-{{ $item->id }}" wire:click="toggleFeatured({{ $item->id }})" wire:confirm="{{ __('pages/gallery/category.confirmFeatureLabel') }}" data-test="feature">{{ __('pages/gallery/category.featureLabel') }}</flux:button>
                                 @else
-                                    <flux:button size="sm" icon="home" wire:click="toggleFeatured({{ $item->id }})" data-test="feature">{{ __('pages/gallery/category.featureLabel') }}</flux:button>
+                                    <flux:button size="sm" icon="home" wire:key="feature-{{ $item->id }}" wire:click="toggleFeatured({{ $item->id }})" data-test="feature">{{ __('pages/gallery/category.featureLabel') }}</flux:button>
                                 @endif
                                 <flux:button size="sm" icon="user-plus" wire:click="openPeople({{ $item->id }})" :aria-label="__('pages/gallery/category.peopleOfLabel', ['count' => $item->people->count(), 'alt' => $alt])" data-test="people">{{ __('pages/gallery/category.peopleLabel') }} ({{ $item->people->count() }})</flux:button>
                                 <flux:button size="sm" icon="pencil-square" wire:click="edit({{ $item->id }})" data-test="edit-media">{{ __('editLabel') }}</flux:button>
@@ -416,23 +389,7 @@ new class extends Component {
                         @endforeach
                     </flux:select>
 
-                    <fieldset class="flex flex-col gap-3">
-                        <legend class="mb-2 text-sm font-medium">{{ __('tagsLabel') }}</legend>
-                        <div class="flex flex-wrap gap-4">
-                            @foreach ($tags as $tag)
-                                <flux:checkbox wire:model="tagIds" :value="(string) $tag->id" :label="$tag->textInPageLanguage('name')" wire:key="tag-{{ $tag->id }}" />
-                            @endforeach
-                        </div>
-                        <details class="text-sm" @if ($errors->hasAny('nameFr', 'nameEn')) open @endif>
-                            <summary class="cursor-pointer font-medium">{{ __('pages/gallery/category.newTagLabel') }}</summary>
-                            {{-- Enter adds the tag instead of saving the whole form. --}}
-                            <div class="mt-3 flex flex-wrap items-end gap-3" x-on:keydown.enter.prevent="$wire.addTag()">
-                                <flux:input wire:model="nameFr" :label="__('pages/gallery/category.tagFrLabel')" lang="fr" placeholder="CBU" />
-                                <flux:input wire:model="nameEn" :label="__('pages/gallery/category.tagEnLabel')" lang="en" placeholder="UBF" />
-                                <flux:button wire:click="addTag" data-test="add-tag">{{ __('addLabel') }}</flux:button>
-                            </div>
-                        </details>
-                    </fieldset>
+                    <x-media-tag-picker :tags="$tags" />
 
                     <div class="flex justify-end gap-2">
                         <flux:button variant="ghost" wire:click="close">{{ __('cancelLabel') }}</flux:button>

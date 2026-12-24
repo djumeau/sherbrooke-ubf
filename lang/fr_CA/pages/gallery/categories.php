@@ -8,12 +8,11 @@
 return [
 
     'addCategoryLabel' => 'Ajouter une catégorie',
-    'addTagLabel' => 'Ajouter un mot-clé',
     'categoriesLabel' => 'Catégories',
     'categoryNotEmptyLabel' => 'Cette catégorie contient encore des médias. Déplacez-les ou supprimez-les d’abord.',
     'categorySavedLabel' => 'Catégorie enregistrée.',
     'confirmDeleteCategoryLabel' => 'Supprimer la catégorie « :title »? Cette action est irréversible.',
-    'confirmDeleteTagLabel' => 'Supprimer le mot-clé « :name »? Il est retiré de tous les médias; les médias restent.',
+    'confirmDeleteTagLabel' => 'Supprimer le mot-clé « :name »? Il est retiré des catégories et des médias, qui restent.',
     'deleteItemLabel' => 'Supprimer :name',
     'descriptionLabel' => 'Photos, illustrations et vidéos du ministère, par catégorie.',
     'editCategoryLabel' => 'Modifier la catégorie',
@@ -23,9 +22,8 @@ return [
     'nameEnLabel' => 'Mot-clé en anglais',
     'nameFrLabel' => 'Mot-clé en français',
     'noCategoriesLabel' => 'Aucune catégorie pour le moment.',
-    'noTagsLabel' => 'Aucun mot-clé pour le moment.',
     'tagSavedLabel' => 'Mot-clé enregistré.',
-    'tagsDescriptionLabel' => 'Mots-clés des médias, dans les deux langues, comme « CBU » en français et « UBF » en anglais.',
+    'tagsDescriptionLabel' => 'Les mots-clés s’ajoutent en créant ou en modifiant une catégorie ou un média. Renommez-les ou supprimez-les ici.',
     'titleEnLabel' => 'Titre en anglais',
     'titleFrLabel' => 'Titre en français',
 
