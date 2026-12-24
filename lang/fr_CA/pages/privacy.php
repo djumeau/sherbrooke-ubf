@@ -20,7 +20,7 @@ return [
         'Témoins (cookies) : seulement ceux dont le site a besoin. L’un garde votre visite ouverte et protège les formulaires contre les requêtes falsifiées; il expire après 2 heures d’inactivité. Si vous cochez « Se souvenir de moi » en vous connectant, un second vous garde connecté jusqu’à ce que vous vous déconnectiez. Aucun témoin ne sert à la publicité ni aux statistiques.',
         'Préférence d’affichage : sur les pages du compte, votre choix d’affichage clair ou sombre est enregistré dans votre propre navigateur, et non sur nos serveurs.',
         'Données techniques : chaque visite ouvre une session sur notre serveur, qui enregistre votre adresse IP et le type de navigateur, et qui est supprimée lorsqu’elle expire. Notre hébergeur conserve aussi les journaux habituels du serveur (adresse IP, pages demandées, erreurs) pour assurer le bon fonctionnement et la sécurité du site.',
-        'Galerie de médias : lorsque vous, ou un enfant dont vous êtes le parent, êtes reconnaissable sur une photo ou une vidéo du ministère, nous notons votre nom, votre adresse courriel, la langue de notre demande et votre réponse (accordée ou refusée) avec sa date. Les photos sont enregistrées sans les données inscrites par l’appareil, comme le lieu de la prise de vue.',
+        'Galerie de médias : lorsque vous, ou un enfant dont vous êtes le parent, êtes reconnaissable sur une photo, une vidéo ou un document du ministère, nous notons votre nom, votre adresse courriel, la langue de notre demande et votre réponse (accordée ou refusée) avec sa date. Les photos sont enregistrées sans les données inscrites par l’appareil, comme le lieu de la prise de vue.',
     ],
 
     'purposesHeadingLabel' => '2. Pourquoi nous utilisons vos renseignements',
@@ -28,13 +28,13 @@ return [
     'purposesItemsLabel' => [
         'répondre par courriel aux messages que vous nous envoyez avec le formulaire de contact, dans la langue dans laquelle vous avez écrit;',
         'créer le compte que vous avez demandé, vous y connecter et envoyer les courriels dont il a besoin : un lien pour choisir votre mot de passe lors de sa création, et la réinitialisation du mot de passe. Aucun mot de passe n’est jamais envoyé par courriel;',
-        'vous demander la permission avant d’utiliser publiquement une photo ou une vidéo qui vous montre, et conserver votre réponse;',
+        'vous demander la permission avant d’utiliser publiquement une photo, une vidéo ou un document qui vous montre, et conserver votre réponse;',
         'afficher le site dans la langue que vous avez choisie;',
         'protéger le site contre le pourriel et les abus : le formulaire de contact utilise un champ caché et une limite de 5 messages par heure, sans service de vérification externe (CAPTCHA).',
     ],
 
     'accessHeadingLabel' => '3. Qui peut voir vos renseignements',
-    'accessTextLabel' => 'Seuls les administrateurs du site peuvent voir les messages envoyés avec le formulaire de contact. Les responsables et les administrateurs peuvent voir la liste des comptes (nom, adresse courriel, profil et si le compte est suspendu); seuls les administrateurs peuvent changer un profil, suspendre un compte ou le supprimer. Vos messages ne sont jamais publiés sur le site. Les responsables et les administrateurs peuvent voir les noms, adresses courriel et réponses des personnes de la galerie de médias. Les autres comptes connectés n’y voient une photo ou une vidéo que si toutes les personnes que nous y avons identifiées ont donné leur permission, et le public, seulement si elle est aussi choisie pour la page d’accueil.',
+    'accessTextLabel' => 'Seuls les administrateurs du site peuvent voir les messages envoyés avec le formulaire de contact. Les responsables et les administrateurs peuvent voir la liste des comptes (nom, adresse courriel, profil et si le compte est suspendu); seuls les administrateurs peuvent changer un profil, suspendre un compte ou le supprimer. Vos messages ne sont jamais publiés sur le site. Les responsables et les administrateurs peuvent voir les noms, adresses courriel et réponses des personnes de la galerie de médias. Les autres comptes connectés n’y voient une photo, une vidéo ou un document que si toutes les personnes que nous y avons identifiées ont donné leur permission, et le public, seulement si cet élément est aussi choisi pour la page d’accueil.',
 
     'retentionHeadingLabel' => '4. Où vos renseignements sont conservés, et pendant combien de temps',
     'retentionIntroductionLabel' => 'Vos messages et votre compte sont conservés chez notre hébergeur Web, HostPapa, qui envoie aussi les courriels du site; ses serveurs peuvent se trouver à l’extérieur du Québec. Une copie de chaque message, avec votre nom et votre adresse courriel, est aussi envoyée à la boîte de réception de notre ministère, un compte Gmail fourni par Google, dont les serveurs se trouvent à l’extérieur du Québec.',
@@ -42,7 +42,7 @@ return [
         'Messages du formulaire de contact, et leur copie dans notre boîte de réception : conservés seulement le temps nécessaire pour y répondre et en assurer le suivi, puis supprimés par un administrateur. Vous pouvez nous demander de les supprimer plus tôt (voir la section 7).',
         'Compte : conservé tant qu’il est ouvert, y compris pendant une suspension. Vous pouvez le supprimer vous-même en tout temps dans les paramètres de votre compte, ou un administrateur peut le supprimer.',
         'Sessions : supprimées après 2 heures d’inactivité. L’adresse IP utilisée pour limiter les messages : une heure.',
-        'Galerie de médias : votre nom, votre adresse courriel et votre réponse sont conservés tant que la photo ou la vidéo est dans la galerie, comme preuve de votre permission, et sont supprimés avec elle. Vous pouvez retirer votre permission en tout temps, avec le lien de notre courriel ou en nous écrivant; la photo ou la vidéo n’est alors plus montrée publiquement.',
+        'Galerie de médias : votre nom, votre adresse courriel et votre réponse sont conservés tant que la photo, la vidéo ou le document est dans la galerie, comme preuve de votre permission, et sont supprimés en même temps. Vous pouvez retirer votre permission en tout temps, avec le lien de notre courriel ou en nous écrivant; cet élément n’est alors plus montré publiquement.',
     ],
 
     'sharingHeadingLabel' => '5. Services externes et liens',

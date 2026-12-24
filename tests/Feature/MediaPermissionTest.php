@@ -84,7 +84,7 @@ test('the request email is written in French then English, whatever the person\'
 
     $mail = new MediaPermissionRequest($person, ['fr_CA' => 'https://example.com/fr/answer', 'en_CA' => 'https://example.com/en/answer']);
 
-    $mail->assertHasSubject('Votre permission d’utiliser une photo ou une vidéo – CBU Sherbrooke / Your permission to use a photo or video – Sherbrooke UBF');
+    $mail->assertHasSubject('Votre permission d’utiliser une photo, une vidéo ou un document – CBU Sherbrooke / Your permission to use a photo, video or document – Sherbrooke UBF');
     $mail->assertSeeInOrderInHtml(['Bonjour, Jane Doe', 'https://example.com/fr/answer', 'Hello, Jane Doe', 'https://example.com/en/answer']);
 })->with([
     'French person' => ['fr_CA'],
@@ -168,6 +168,29 @@ test('the homepage shows featured media with their alternative text and credit i
     'French' => ['fr', 'alt_fr', 'En images', 'Crédit : Jane Doe'],
     'English' => ['en', 'alt_en', 'In pictures', 'Credit: Jane Doe'],
 ]);
+
+test('a featured document opens on the homepage in the page language', function (string $segment, string $otherSegment) {
+    $document = MediaItem::factory()->document()->featured()->create();
+
+    $this->get("/{$segment}")
+        ->assertSee("/media/{$document->id}/document-{$segment}\"", false)
+        ->assertDontSee("/media/{$document->id}/document-{$otherSegment}", false);
+})->with([
+    'French' => ['fr', 'en'],
+    'English' => ['en', 'fr'],
+]);
+
+test('a person tagged on a document can open it from their permission link', function () {
+    Storage::fake('local');
+    $document = MediaItem::factory()->document()->create();
+    $token = MediaPerson::factory()->for($document, 'item')->create()->issueToken();
+    Storage::disk('local')->put($document->document_path_fr, '%PDF-1.4 fr');
+
+    $address = "/media/{$document->id}/document-fr?permission={$token}";
+    $this->get("/fr/media-permission/{$token}")->assertOk()->assertSee($address, false);
+    $this->get($address)->assertOk();
+    $this->get("/media/{$document->id}/document-fr")->assertNotFound();
+});
 
 test('featured media leaves the homepage as soon as a person withdraws their permission', function () {
     $item = MediaItem::factory()->featured()->create();

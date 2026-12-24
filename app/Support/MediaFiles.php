@@ -85,6 +85,17 @@ class MediaFiles
         return ['path' => $path, 'thumbnail_path' => $path, 'width' => null, 'height' => null];
     }
 
+    /**
+     * Saves a PDF as it is, with whatever its author's software wrote in it, and gives its path.
+     */
+    public static function storeDocument(UploadedFile $file): string
+    {
+        $path = self::DIRECTORY.'/'.Str::uuid().'.pdf';
+        self::put($path, (string) $file->get());
+
+        return $path;
+    }
+
     public static function delete(string ...$paths): void
     {
         Storage::disk(self::DISK)->delete(array_values(array_unique($paths)));

@@ -58,10 +58,10 @@ Route::get('/', fn () => redirect()->route('home'))->name('root');
 // The public pages in both languages, for search engines; robots.txt gives its address. See docs/SEO.md.
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
-// The gallery's pictures, the same in both languages; the controller checks who may see each one.
+// The gallery's pictures, the same in both languages, and its PDF documents, one per language; the controller checks who may see each one.
 Route::get('media/{mediaItem}/{size}', MediaFileController::class)
     ->whereNumber('mediaItem')
-    ->whereIn('size', ['full', 'thumbnail'])
+    ->whereIn('size', ['full', 'thumbnail', 'document-fr', 'document-en'])
     ->name('media.file');
 
 Route::get('.well-known/passkey-endpoints', function () {

@@ -32,7 +32,7 @@ return [
         'homepage' => ['name' => 'Homepage', 'description' => 'Welcome, Sunday worship, featured events and the ministry\'s introduction.'],
         'inquiries' => ['name' => 'Inquiry inbox', 'description' => 'Messages from the contact form: open, reply by email, delete (Admins).'],
         'maintenance' => ['name' => 'Maintenance', 'description' => 'Clear caches, run migrations, this feature list (Admins).'],
-        'media-library' => ['name' => 'Media gallery', 'description' => 'Photos, illustrations and videos by category, with permission requests to the people shown, and media featured on the homepage (Feature 05).'],
+        'media-library' => ['name' => 'Media gallery', 'description' => 'Photos, illustrations, videos and PDF documents by category, with permission requests to the people shown, and media featured on the homepage (Feature 05).'],
         'privacy-policy' => ['name' => 'Privacy policy', 'description' => 'Law 25 privacy policy, /fr/confidentialite and /en/privacy.'],
         'resources' => ['name' => 'Resources', 'description' => 'Documents and links for members and visitors (Feature 06).'],
         'seo' => ['name' => 'Search engines (SEO)', 'description' => 'Page titles and descriptions, link previews, hreflang links, sitemap and structured data.'],

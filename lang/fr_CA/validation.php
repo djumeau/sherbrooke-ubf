@@ -201,6 +201,8 @@ return [
         'altEn' => 'texte de remplacement anglais',
         'altFr' => 'texte de remplacement français',
         'credit' => 'crédit',
+        'documentEn' => 'PDF en anglais',
+        'documentFr' => 'PDF en français',
         'nameEn' => 'mot-clé anglais',
         'nameFr' => 'mot-clé français',
         'personEmail' => 'adresse courriel',

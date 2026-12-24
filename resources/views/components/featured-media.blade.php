@@ -28,6 +28,10 @@
                             <x-ui.button variant="text" :href="$item->video_url" icon="fa-solid fa-play" rel="noopener">
                                 {{ __('mediaWatchVideoLabel', ['provider' => $item->videoProvider()]) }}<span class="sr-only"> – {{ $item->textInPageLanguage('alt') }}</span>
                             </x-ui.button>
+                        @elseif ($item->type === \App\Enums\MediaType::Document)
+                            <x-ui.button variant="text" :href="$item->documentUrl()" icon="fa-solid fa-file-pdf">
+                                {{ __('mediaOpenDocumentLabel') }}<span class="sr-only"> – {{ $item->textInPageLanguage('alt') }}</span>
+                            </x-ui.button>
                         @endif
                     </figcaption>
                 </figure>

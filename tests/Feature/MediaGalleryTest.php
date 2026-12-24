@@ -33,6 +33,11 @@ function svgFile(string $content): UploadedFile
     return UploadedFile::fake()->createWithContent('drawing.svg', $content);
 }
 
+function pdfFile(string $language): UploadedFile
+{
+    return UploadedFile::fake()->createWithContent("flyer-{$language}.pdf", "%PDF-1.4\n% {$language}\n%%EOF");
+}
+
 test('visitors who are not signed in are sent to the login page', function () {
     $category = MediaCategory::factory()->create();
 
@@ -288,6 +293,52 @@ test('a video is a link to YouTube or Vimeo with a thumbnail', function (string 
     'another site' => ['https://example.com/watch?v=abc123', false],
     'a lookalike' => ['https://youtube.com.example.com/watch', false],
     'a script' => ['javascript:alert("https://youtu.be/x")', false],
+]);
+
+test('a document is saved with a PDF in each language, and opens in the page language', function () {
+    Storage::fake('local');
+    $this->actingAs(User::factory()->leader()->create());
+
+    newMediaForm(MediaCategory::factory()->create(), 'document')
+        ->set('upload', UploadedFile::fake()->image('thumbnail.jpg', 640, 360))
+        ->set('documentEn', pdfFile('en'))
+        ->set('documentFr', pdfFile('fr'))
+        ->call('save')
+        ->assertHasNoErrors();
+
+    $item = MediaItem::sole();
+    expect($item->type)->toBe(MediaType::Document);
+
+    foreach (['en' => 'a-river-in-winter.pdf', 'fr' => 'une-riviere-en-hiver.pdf'] as $segment => $name) {
+        $this->get("/{$segment}/gallery/{$item->media_category_id}")->assertSee("/media/{$item->id}/document-{$segment}\"", false);
+
+        $response = $this->get("/media/{$item->id}/document-{$segment}")->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        expect($response->streamedContent())->toContain("% {$segment}")
+            ->and($response->headers->get('Content-Disposition'))->toStartWith('inline')->toContain($name);
+    }
+
+    $paths = [$item->path, $item->thumbnail_path, $item->document_path_en, $item->document_path_fr];
+    $item->delete();
+    Storage::disk('local')->assertMissing($paths);
+});
+
+test('a document needs a real PDF in both languages', function (?Closure $french) {
+    Storage::fake('local');
+    $this->actingAs(User::factory()->leader()->create());
+
+    newMediaForm(MediaCategory::factory()->create(), 'document')
+        ->set('upload', UploadedFile::fake()->image('thumbnail.jpg'))
+        ->set('documentEn', pdfFile('en'))
+        ->set('documentFr', $french ? $french() : null)
+        ->call('save')
+        ->assertHasErrors('documentFr')
+        ->assertHasNoErrors('documentEn');
+
+    expect(MediaItem::count())->toBe(0);
+})->with([
+    'missing' => [null],
+    'another type' => [fn () => UploadedFile::fake()->image('flyer.jpg')],
+    'over 7 MB' => [fn () => pdfFile('fr')->size(7169)],
 ]);
 
 test('alternative text in both languages and a credit are required', function () {

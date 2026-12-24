@@ -58,6 +58,18 @@ class MediaItemFactory extends Factory
     }
 
     /**
+     * Indicate that the element is a document, with a PDF in each language.
+     */
+    public function document(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => MediaType::Document,
+            'document_path_en' => 'media/'.fake()->uuid().'.pdf',
+            'document_path_fr' => 'media/'.fake()->uuid().'.pdf',
+        ]);
+    }
+
+    /**
      * Indicate that the element was chosen for the homepage.
      */
     public function featured(): static

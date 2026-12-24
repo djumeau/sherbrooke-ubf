@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\MediaPermission;
 use App\Enums\MediaType;
 use App\Models\Concerns\HasBilingualText;
+use App\Support\Locales;
 use App\Support\MediaFiles;
 use Database\Factories\MediaItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -18,8 +19,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 /**
- * An element of the media gallery: a photo, an SVG illustration or a video. Its file never changes once added, because
- * the permission of the people in it is given for that file. See docs/features/05-media-library.md.
+ * An element of the media gallery: a photo, an SVG illustration, a video or a PDF document. Its files never change
+ * once added, because the permission of the people in it is given for them. See docs/features/05-media-library.md.
  *
  * @property int $id
  * @property int $media_category_id
@@ -29,6 +30,8 @@ use Illuminate\Support\Carbon;
  * @property int|null $width
  * @property int|null $height
  * @property string|null $video_url
+ * @property string|null $document_path_en The PDF in each language; null for other types.
+ * @property string|null $document_path_fr
  * @property string $alt_en
  * @property string $alt_fr
  * @property string $credit
@@ -38,7 +41,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, MediaPerson> $people
  * @property-read Collection<int, MediaTag> $tags
  */
-#[Fillable(['type', 'path', 'thumbnail_path', 'width', 'height', 'video_url', 'alt_en', 'alt_fr', 'credit'])]
+#[Fillable(['type', 'path', 'thumbnail_path', 'width', 'height', 'video_url', 'document_path_en', 'document_path_fr', 'alt_en', 'alt_fr', 'credit'])]
 class MediaItem extends Model
 {
     /** @use HasFactory<MediaItemFactory> */
@@ -49,7 +52,12 @@ class MediaItem extends Model
      */
     protected static function booted(): void
     {
-        static::deleted(fn (MediaItem $item) => MediaFiles::delete($item->path, $item->thumbnail_path));
+        static::deleted(fn (MediaItem $item) => MediaFiles::delete(...array_filter([
+            $item->path,
+            $item->thumbnail_path,
+            $item->document_path_en,
+            $item->document_path_fr,
+        ])));
     }
 
     /**
@@ -144,11 +152,19 @@ class MediaItem extends Model
     }
 
     /**
-     * The address of the full picture; a video's is its thumbnail in full size.
+     * The address of the full picture; a video's or document's is its thumbnail in full size.
      */
     public function fileUrl(): string
     {
         return route('media.file', ['mediaItem' => $this, 'size' => 'full']);
+    }
+
+    /**
+     * The address of a document's PDF in the page language.
+     */
+    public function documentUrl(): string
+    {
+        return route('media.file', ['mediaItem' => $this, 'size' => 'document-'.Locales::segmentForLocale(app()->getLocale())]);
     }
 
     /**

@@ -32,7 +32,7 @@ return [
         'homepage' => ['name' => 'Page d’accueil', 'description' => 'Accueil, culte du dimanche, événements en vedette et présentation du ministère.'],
         'inquiries' => ['name' => 'Boîte des demandes', 'description' => 'Messages du formulaire de contact : ouvrir, répondre par courriel, supprimer (administrateurs).'],
         'maintenance' => ['name' => 'Maintenance', 'description' => 'Vider les caches, lancer les migrations, cette liste des fonctionnalités (administrateurs).'],
-        'media-library' => ['name' => 'Galerie de médias', 'description' => 'Photos, illustrations et vidéos par catégorie, avec les demandes de permission aux personnes montrées et les médias affichés sur la page d’accueil (Fonctionnalité 05).'],
+        'media-library' => ['name' => 'Galerie de médias', 'description' => 'Photos, illustrations, vidéos et documents PDF par catégorie, avec les demandes de permission aux personnes montrées et les médias affichés sur la page d’accueil (Fonctionnalité 05).'],
         'privacy-policy' => ['name' => 'Politique de confidentialité', 'description' => 'Politique de confidentialité selon la Loi 25, /fr/confidentialite et /en/privacy.'],
         'resources' => ['name' => 'Ressources', 'description' => 'Documents et liens pour les membres et les visiteurs (Fonctionnalité 06).'],
         'seo' => ['name' => 'Moteurs de recherche (SEO)', 'description' => 'Titres et descriptions des pages, aperçus des liens, liens hreflang, plan du site et données structurées.'],

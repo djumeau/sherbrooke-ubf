@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\MediaPermission;
+use App\Enums\MediaType;
 use App\Models\MediaPerson;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -48,6 +49,8 @@ new class extends Component {
             {{ __('mediaCreditLabel', ['name' => $person->item->credit]) }}
             @if ($person->item->video_url)
                 · <x-ui.button variant="text" :href="$person->item->video_url" rel="noopener">{{ __('mediaWatchVideoLabel', ['provider' => $person->item->videoProvider()]) }}</x-ui.button>
+            @elseif ($person->item->type === MediaType::Document)
+                · <x-ui.button variant="text" :href="$person->item->documentUrl().'?permission='.$token">{{ __('mediaOpenDocumentLabel') }}</x-ui.button>
             @endif
         </figcaption>
     </figure>

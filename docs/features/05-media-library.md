@@ -48,12 +48,12 @@ Let Admins upload, organize and reuse images and files (photos, PDFs) for the si
 | Leader, Admin (`manage-media` gate) | Everything | Yes |
 
 1. **Categories**, titled in French and English, with an Add category card. A category is deleted only once it is empty.
-2. **Media**: a photo (JPEG, PNG, WebP), an illustration (SVG) or a video (a link to YouTube or Vimeo, with a thumbnail picture). Each has alternative text in both languages, a credit (name), a category and tags. Files are 7 MB at most and pictures 20 megapixels at most. The file can't be replaced afterwards, because permissions are given for it.
+2. **Media**: a photo (JPEG, PNG, WebP), an illustration (SVG), a video (a link to YouTube or Vimeo, with a thumbnail picture) or a document (a PDF in French and one in English, both required, with a thumbnail picture). A document opens in the language the visitor is viewing the site in. Each has alternative text in both languages, a credit (name), a category and tags. Files are 7 MB at most and pictures 20 megapixels at most. Files can't be replaced afterwards, because permissions are given for them.
 3. **Tags** in both languages (UBF / CBU), added and ticked in the category form and in the media form. The list under the categories renames or deletes them. A category's tags are its own: its media don't inherit them.
 4. **People**: each recognizable person is tagged by name and email address (a parent's, for a child). The site emails them a private link, in French then English, to allow or refuse public use; they can change their answer with the same link. An answer given in person can be recorded by hand.
 5. **Homepage**: media can be featured only when every tagged person allows it, and leaves the homepage as soon as one withdraws. The six chosen last are shown, under "In pictures" / "En images". Videos are plain links, so no cookie banner is needed (docs/SEO.md).
 
-Storage: files are on the private disk (`storage/app/private/media`) and sent by `App\Http\Controllers\MediaFileController`, which checks who may see each one. No public storage link is needed. Pictures are saved again as WebP (1600 px and 640 px) without the camera's data, such as GPS position. SVG files with scripts or outside links are refused (`App\Rules\SafeSvg`).
+Storage: files are on the private disk (`storage/app/private/media`) and sent by `App\Http\Controllers\MediaFileController`, which checks who may see each one. No public storage link is needed. Pictures are saved again as WebP (1600 px and 640 px) without the camera's data, such as GPS position. SVG files with scripts or outside links are refused (`App\Rules\SafeSvg`). PDFs are kept as they are, including their properties (author), and must be made accessible before they are uploaded (WCAG).
 
 ## 5. Acceptance criteria (draft)
 
@@ -65,7 +65,7 @@ Storage: files are on the private disk (`storage/app/private/media`) and sent by
 
 ## 6. Questions for the owner
 
-1. Which file types and maximum sizes? Answered for the gallery (§4); **open** for PDFs.
+1. Which file types and maximum sizes? Answered (§4), PDFs included.
 2. How much disk space does the HostPapa plan allow?
 3. ~~Can the public storage link be created through cPanel, or is another approach needed?~~ Not needed (§4).
 4. ~~Should Leaders be able to upload, or Admins only?~~ Leaders and Admins (owner, 2026-12-24).
@@ -78,6 +78,7 @@ Storage: files are on the private disk (`storage/app/private/media`) and sent by
 | 2026-12-18 | Order changed: Resources needs uploads, so Media library moved before it. New order: 05 Media library, 06 Resources, 07 Inquiries. | Confirmed by owner |
 | 2026-12-24 | Media gallery built (§4). Leaders and Admins manage it; videos are links to YouTube or Vimeo; permission is requested by email. | Requested by owner; built |
 | 2026-12-24 | Tags are added in the category and media forms, not with a separate button. | Requested by owner; built |
+| 2026-12-24 | PDF documents added to the gallery, with a file in each language; the page language decides which one opens. | Requested by owner; built |
 
 ---
 

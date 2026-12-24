@@ -45,11 +45,23 @@ new class extends ComponentWithMediaTags {
     public string $type = 'photo';
 
     /**
-     * The photo, the SVG file, or the video's thumbnail picture.
+     * The photo, the SVG file, or the thumbnail picture of a video or document.
      *
      * @var TemporaryUploadedFile|null
      */
     public $upload = null;
+
+    /**
+     * A document's PDF in each language.
+     *
+     * @var TemporaryUploadedFile|null
+     */
+    public $documentEn = null;
+
+    /**
+     * @var TemporaryUploadedFile|null
+     */
+    public $documentFr = null;
 
     public string $videoUrl = '';
 
@@ -84,8 +96,8 @@ new class extends ComponentWithMediaTags {
      */
     public function updatedType(): void
     {
-        $this->reset('upload');
-        $this->resetValidation('upload');
+        $this->reset('upload', 'documentEn', 'documentFr');
+        $this->resetValidation(['upload', 'documentEn', 'documentFr']);
     }
 
     public function edit(?int $itemId = null): void
@@ -111,7 +123,7 @@ new class extends ComponentWithMediaTags {
 
     public function close(): void
     {
-        $this->reset('editing', 'itemId', 'type', 'upload', 'videoUrl', 'altEn', 'altFr', 'credit', 'categoryId', 'tagIds', 'nameEn', 'nameFr');
+        $this->reset('editing', 'itemId', 'type', 'upload', 'documentEn', 'documentFr', 'videoUrl', 'altEn', 'altFr', 'credit', 'categoryId', 'tagIds', 'nameEn', 'nameFr');
         $this->resetValidation();
     }
 
@@ -142,6 +154,13 @@ new class extends ComponentWithMediaTags {
             }
 
             $item->fill([...$files, 'type' => $type, 'video_url' => $type === MediaType::Video ? $validated['videoUrl'] : null]);
+
+            if ($type === MediaType::Document) {
+                $item->fill([
+                    'document_path_en' => MediaFiles::storeDocument($this->documentEn),
+                    'document_path_fr' => MediaFiles::storeDocument($this->documentFr),
+                ]);
+            }
         }
 
         $item->fill(['alt_en' => trim($validated['altEn']), 'alt_fr' => trim($validated['altFr']), 'credit' => trim($validated['credit'])]);
@@ -154,12 +173,16 @@ new class extends ComponentWithMediaTags {
     }
 
     /**
-     * Rules for a new element's file; once saved, the file doesn't change.
+     * Rules for a new element's files; once saved, they don't change.
      *
      * @return array<string, list<mixed>>
      */
     private function fileRules(): array
     {
+        $documentRules = $this->type === MediaType::Document->value
+            ? ['bail', 'required', 'file', 'extensions:pdf', 'mimes:pdf', 'max:7168']
+            : ['exclude'];
+
         return [
             'type' => ['required', Rule::enum(MediaType::class)],
             'upload' => $this->type === MediaType::Illustration->value
@@ -168,6 +191,8 @@ new class extends ComponentWithMediaTags {
             'videoUrl' => $this->type === MediaType::Video->value
                 ? ['bail', 'required', 'string', 'max:500', 'regex:#^https://((www\.|m\.)?youtube\.com|youtu\.be|(www\.|player\.)?vimeo\.com)/\S+$#i']
                 : ['exclude'],
+            'documentEn' => $documentRules,
+            'documentFr' => $documentRules,
         ];
     }
 
@@ -273,13 +298,20 @@ new class extends ComponentWithMediaTags {
     @else
         <ul class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             @foreach ($items as $item)
-                @php($alt = $item->textInPageLanguage('alt'))
+                @php
+                    $alt = $item->textInPageLanguage('alt');
+                    [$linkUrl, $linkLabel] = match ($item->type) {
+                        MediaType::Video => [$item->video_url, __('mediaWatchVideoLabel', ['provider' => $item->videoProvider()]).' – '.$alt],
+                        MediaType::Document => [$item->documentUrl(), __('mediaOpenDocumentLabel').' – '.$alt],
+                        default => [$item->fileUrl(), __('pages/gallery/category.openFileLabel', ['alt' => $alt])],
+                    };
+                @endphp
                 <li wire:key="item-{{ $item->id }}" class="flex flex-col overflow-hidden rounded-xl border border-line bg-surface dark:border-zinc-700 dark:bg-zinc-900" data-test="media-item">
                     <a
-                        href="{{ $item->video_url ?? $item->fileUrl() }}"
+                        href="{{ $linkUrl }}"
                         target="_blank"
                         rel="noopener"
-                        aria-label="{{ $item->video_url ? __('mediaWatchVideoLabel', ['provider' => $item->videoProvider()]).' – '.$alt : __('pages/gallery/category.openFileLabel', ['alt' => $alt]) }}"
+                        aria-label="{{ $linkLabel }}"
                         class="relative block aspect-video bg-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent dark:bg-zinc-800"
                     >
                         <img src="{{ $item->thumbnailUrl() }}" alt="{{ $alt }}" loading="lazy" class="absolute inset-0 size-full object-contain p-1">
@@ -352,28 +384,22 @@ new class extends ComponentWithMediaTags {
                             <flux:input wire:model="videoUrl" type="url" :label="__('pages/gallery/category.videoUrlLabel')" placeholder="https://www.youtube.com/watch?v=…" required />
                         @endif
 
-                        {{-- The browser's own file field: it is in the visitor's language and works with a keyboard. --}}
-                        <div class="flex flex-col gap-2" wire:key="upload-{{ $type }}">
-                            <label for="media-upload" class="text-sm font-medium">
-                                {{ match ($type) {
-                                    'illustration' => __('pages/gallery/category.illustrationFileLabel'),
-                                    'video' => __('pages/gallery/category.videoThumbnailLabel'),
-                                    default => __('pages/gallery/category.photoFileLabel'),
-                                } }}
-                            </label>
-                            <input
-                                id="media-upload"
-                                type="file"
-                                wire:model="upload"
-                                accept="{{ $type === 'illustration' ? '.svg,image/svg+xml' : 'image/jpeg,image/png,image/webp' }}"
-                                aria-describedby="media-upload-status"
-                                class="rounded-lg border border-line-strong p-2 text-sm file:me-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-zinc-500"
-                            >
-                            <div id="media-upload-status" role="status">
-                                <flux:text size="sm" wire:loading wire:target="upload">{{ __('pages/gallery/category.uploadingLabel') }}</flux:text>
-                                <flux:error name="upload" />
-                            </div>
-                        </div>
+                        @if ($type === MediaType::Document->value)
+                            <flux:text>{{ __('pages/gallery/category.documentDescriptionLabel') }}</flux:text>
+                            <x-media-file-field name="documentFr" :label="__('pages/gallery/category.documentFrLabel')" accept=".pdf,application/pdf" wire:key="document-fr" />
+                            <x-media-file-field name="documentEn" :label="__('pages/gallery/category.documentEnLabel')" accept=".pdf,application/pdf" wire:key="document-en" />
+                        @endif
+
+                        <x-media-file-field
+                            name="upload"
+                            :label="match ($type) {
+                                'illustration' => __('pages/gallery/category.illustrationFileLabel'),
+                                'video', 'document' => __('pages/gallery/category.thumbnailFileLabel'),
+                                default => __('pages/gallery/category.photoFileLabel'),
+                            }"
+                            :accept="$type === 'illustration' ? '.svg,image/svg+xml' : 'image/jpeg,image/png,image/webp'"
+                            wire:key="upload-{{ $type }}"
+                        />
                     @else
                         <flux:text>{{ __('pages/gallery/category.fileFixedLabel') }}</flux:text>
                     @endif
@@ -393,7 +419,7 @@ new class extends ComponentWithMediaTags {
 
                     <div class="flex justify-end gap-2">
                         <flux:button variant="ghost" wire:click="close">{{ __('cancelLabel') }}</flux:button>
-                        <flux:button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="upload" data-test="save-media">{{ __('saveLabel') }}</flux:button>
+                        <flux:button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="upload, documentEn, documentFr" data-test="save-media">{{ __('saveLabel') }}</flux:button>
                     </div>
                 </form>
             @endif

@@ -201,6 +201,8 @@ return [
         'altEn' => 'English alternative text',
         'altFr' => 'French alternative text',
         'credit' => 'credit',
+        'documentEn' => 'PDF in English',
+        'documentFr' => 'PDF in French',
         'nameEn' => 'English tag',
         'nameFr' => 'French tag',
         'personEmail' => 'email',

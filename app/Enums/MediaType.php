@@ -3,14 +3,15 @@
 namespace App\Enums;
 
 /**
- * What a gallery element is. A photo is an uploaded picture, an illustration an uploaded SVG drawing, and a video a
- * link to YouTube or Vimeo with an uploaded thumbnail. See docs/features/05-media-library.md.
+ * What a gallery element is. A photo is an uploaded picture, an illustration an uploaded SVG drawing, a video a link
+ * to YouTube or Vimeo with an uploaded thumbnail, and a document a PDF in each language with an uploaded thumbnail. See docs/features/05-media-library.md.
  */
 enum MediaType: string
 {
     case Photo = 'photo';
     case Illustration = 'illustration';
     case Video = 'video';
+    case Document = 'document';
 
     /**
      * The type's name in the page language.
@@ -21,6 +22,7 @@ enum MediaType: string
             self::Photo => __('mediaPhotoLabel'),
             self::Illustration => __('mediaIllustrationLabel'),
             self::Video => __('mediaVideoLabel'),
+            self::Document => __('mediaDocumentLabel'),
         };
     }
 
@@ -33,6 +35,7 @@ enum MediaType: string
             self::Photo => 'camera',
             self::Illustration => 'paint-brush',
             self::Video => 'film',
+            self::Document => 'document-text',
         };
     }
 }
