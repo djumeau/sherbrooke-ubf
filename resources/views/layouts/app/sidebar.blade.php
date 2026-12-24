@@ -17,6 +17,9 @@
                         {{ __('dashboardLabel') }}
                     </flux:sidebar.item>
                 @endcan
+                <flux:sidebar.item icon="photo" :href="route('gallery')" :current="request()->routeIs('gallery', 'gallery.*')" wire:navigate>
+                    {{ __('galleryLabel') }}
+                </flux:sidebar.item>
                 @can('view-users')
                     <flux:sidebar.item icon="users" :href="route('users')" :current="request()->routeIs('users')" wire:navigate>
                         {{ __('usersLabel') }}

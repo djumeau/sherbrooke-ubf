@@ -198,6 +198,17 @@ return [
     */
 
     'attributes' => [
+        'altEn' => 'English alternative text',
+        'altFr' => 'French alternative text',
+        'credit' => 'credit',
+        'nameEn' => 'English tag',
+        'nameFr' => 'French tag',
+        'personEmail' => 'email',
+        'personName' => 'name',
+        'titleEn' => 'English title',
+        'titleFr' => 'French title',
+        'upload' => 'file',
+        'videoUrl' => 'video address',
         'category' => 'category',
         'copyEmail' => 'email',
         'newUserName' => 'name',

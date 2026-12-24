@@ -174,6 +174,9 @@
         </section>
     @endif
 
+    {{-- Media chosen in the gallery (docs/features/05-media-library.md); nothing while there are none --}}
+    <x-featured-media />
+
     {{-- Invitation --}}
     <section aria-labelledby="visit-heading" class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
         <x-ui.heading id="visit-heading">{{ __('pages/home.comeAndSeeLabel') }}</x-ui.heading>

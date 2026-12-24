@@ -27,7 +27,7 @@ return [
      * Date of the current privacy policy, shown at the top of /fr/confidentialite and /en/privacy. Change it with
      * every edit of the policy (lang/{locale}/pages/privacy.php): it also clears the flags on the Maintenance page.
      */
-    'privacy_policy_updated' => '2026-12-22',
+    'privacy_policy_updated' => '2026-12-24',
 
     'features' => [
         'appearance' => ['area' => 'accounts', 'status' => 'live', 'live_since' => '2026-12-09', 'personal_data' => true],
@@ -43,7 +43,7 @@ return [
         'design-system' => ['area' => 'public', 'status' => 'in_progress', 'live_since' => null, 'personal_data' => false],
         'events-calendar' => ['area' => 'public', 'status' => 'planned', 'live_since' => null, 'personal_data' => false],
         'bible-studies' => ['area' => 'public', 'status' => 'planned', 'live_since' => null, 'personal_data' => false],
-        'media-library' => ['area' => 'public', 'status' => 'planned', 'live_since' => null, 'personal_data' => false],
+        'media-library' => ['area' => 'dashboard', 'status' => 'live', 'live_since' => '2026-12-24', 'personal_data' => true],
         'resources' => ['area' => 'public', 'status' => 'planned', 'live_since' => null, 'personal_data' => false],
         'admin-dashboard' => ['area' => 'dashboard', 'status' => 'planned', 'live_since' => null, 'personal_data' => false],
     ],

@@ -26,6 +26,7 @@ return [
     'growthDescription' => 'We help one another grow as disciples of Jesus.',
     'growthLabel' => 'Growth',
     'inMembersHomeLabel' => 'At David and Connie’s home',
+    'inPicturesLabel' => 'In pictures',
     'invitationWithTimeLabel' => 'Everyone is welcome. Join us for Sunday worship at :time.',
     'ministryIntroductionLabel' => 'University Bible Fellowship (UBF) is an international Christian ministry in Sherbrooke, Quebec. We study the Bible together, worship together and help one another grow as disciples of Jesus.',
     'nativityAltLabel' => 'Nativity scene: Mary and Joseph beside the baby Jesus in the manger, under a star, framed by pine branches',

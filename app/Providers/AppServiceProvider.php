@@ -52,6 +52,8 @@ class AppServiceProvider extends ServiceProvider
         // The Users page: Leaders and Admins see the list; only Admins add, change, suspend or delete accounts.
         Gate::define('view-users', fn (User $user): bool => in_array($user->role, [UserRole::Leader, UserRole::Admin], true));
         Gate::define('manage-users', fn (User $user): bool => $user->isAdmin());
+        // The media gallery: every account can browse it; Leaders and Admins manage it and see the tagged people.
+        Gate::define('manage-media', fn (User $user): bool => in_array($user->role, [UserRole::Leader, UserRole::Admin], true));
     }
 
     /**

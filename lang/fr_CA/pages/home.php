@@ -26,6 +26,7 @@ return [
     'growthDescription' => 'Nous nous aidons les uns les autres à grandir comme disciples de Jésus.',
     'growthLabel' => 'La croissance',
     'inMembersHomeLabel' => 'Chez David et Connie',
+    'inPicturesLabel' => 'En images',
     'invitationWithTimeLabel' => 'Tout le monde est le bienvenu. Joignez-vous à nous pour l’adoration du dimanche à :time.',
     'ministryIntroductionLabel' => 'La Communion biblique universitaire (CBU) est un ministère chrétien international. À Sherbrooke, nous étudions la Bible, nous adorons Dieu ensemble et nous nous aidons les uns les autres à grandir comme disciples de Jésus.',
     'nativityAltLabel' => 'Scène de la Nativité : Marie et Joseph près de l’enfant Jésus dans la crèche, sous une étoile, entre des branches de pin',
